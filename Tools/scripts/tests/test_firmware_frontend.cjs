@@ -40,7 +40,7 @@ function raw(rev=18){
   assert.equal(live.normalize({...raw(),assets:[]},"inav"),null);
   const partial=await live.refresh({releases:[old]},async url=>{
     if(url.includes("MYBOXES_Ardupilot"))throw Error("offline");
-    return {ok:true,json:async()=>[raw()]};
+    return {ok:true,json:async()=>url.includes("/git/matching-refs/")?[]:[raw()]};
   });
   assert.equal(partial.releases.length,1);
   assert.equal(partial.releases[0].tag,current.tag); // withdrawn releases do not linger
@@ -49,9 +49,22 @@ function raw(rev=18){
   let pages=0;
   const paged=await live.refresh({releases:[]},async url=>{
     if(url.includes("MYBOXES_Ardupilot"))return {ok:true,json:async()=>[]};
+    if(url.includes("/git/matching-refs/"))return {ok:true,json:async()=>[]};
     pages++;
     return {ok:true,json:async()=>url.endsWith("page=1")?Array.from({length:100},(_,i)=>raw(i+1)):[raw(101)]};
   });
   assert.equal(pages,2);assert.equal(paged.releases.length,101);
+  const missing=raw(19);
+  const recovered=await live.refresh({releases:[]},async url=>{
+    if(url.includes("MYBOXES_Ardupilot"))return {ok:true,json:async()=>[]};
+    if(url.includes("/git/matching-refs/"))return {ok:true,json:async()=>[
+      {ref:"refs/tags/"+raw().tag_name},{ref:"refs/tags/"+missing.tag_name},
+      {ref:"refs/tags/myboxh743-mini-9.1.0-r99-dev"},{ref:"refs/tags/unrelated"}]};
+    if(url.includes("/releases/tags/myboxh743-mini-9.1.0-r99"))return {ok:false,status:404};
+    if(url.includes("/releases/tags/"))return {ok:true,json:async()=>missing};
+    return {ok:true,json:async()=>[raw()]};
+  });
+  assert.equal(recovered.releases.length,2);
+  assert.equal(recovered.releases[0].revision,19);
   console.log("Frontend selection, compatibility, permanent links, pagination and offline fallback: passed");
 })().catch(e=>{console.error(e);process.exitCode=1;});

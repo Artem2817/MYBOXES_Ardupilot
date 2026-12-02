@@ -116,6 +116,20 @@ class FirmwareCatalogTests(unittest.TestCase):
         self.assertIsNone(SITE.normalize_release(release, 'inav'))
         self.assertIsNone(SITE.normalize_release(self.release('pro'), 'inav'))
 
+
+    def test_release_listing_recovers_missing_published_tags(self):
+        listed = self.inav_release('mini')
+        recovered = self.inav_release('mini-v2')
+        missing = self.inav_release('mini-v2-vib')
+        refs = [{'ref': 'refs/tags/' + r['tag_name']} for r in (listed, recovered, missing)]
+        refs.append({'ref': 'refs/tags/unrelated'})
+        with patch.object(SITE, 'github_get', side_effect=[
+                ([listed], {}), (refs, {}), (recovered, {}), (None, {})]) as get:
+            releases = SITE.load_releases('example/inav', '')
+        self.assertEqual(releases, [listed, recovered])
+        self.assertEqual(get.call_count, 4)
+        self.assertTrue(get.call_args.kwargs['allow_missing'])
+
     def test_catalog_preserves_both_repositories(self):
         """The same board appears separately for ArduPilot and INAV."""
         with patch.object(SITE, 'load_releases', side_effect=[[self.release('mini-v2')], [self.inav_release('mini-v2')]]):

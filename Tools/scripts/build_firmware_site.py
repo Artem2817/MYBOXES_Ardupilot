@@ -13,6 +13,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 
 RELEASE_TAG = re.compile(
@@ -33,7 +34,7 @@ INAV_TARGETS = {
 }
 
 
-def github_get(url: str, token: str) -> tuple[Any, dict[str, str]]:
+def github_get(url: str, token: str, *, allow_missing: bool = False) -> tuple[Any, dict[str, str]]:
     headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": "MYBOXES-firmware-site-builder",
@@ -46,6 +47,8 @@ def github_get(url: str, token: str) -> tuple[Any, dict[str, str]]:
         with urllib.request.urlopen(request, timeout=30) as response:
             return json.load(response), dict(response.headers.items())
     except urllib.error.HTTPError as error:
+        if allow_missing and error.code == 404:
+            return None, {}
         body = error.read().decode("utf-8", errors="replace")
         raise RuntimeError(f"GitHub API returned {error.code}: {body}") from error
 
@@ -63,8 +66,25 @@ def load_releases(repository: str, token: str) -> list[dict[str, Any]]:
             raise TypeError("GitHub releases response is not a list")
         releases.extend(batch)
         if len(batch) < 100:
-            return releases
+            break
         page += 1
+
+    # The releases listing can lag behind a published release's tag endpoint.
+    refs, _ = github_get(f"https://api.github.com/repos/{repository}/git/matching-refs/tags/myboxh743-", token)
+    if not isinstance(refs, list):
+        raise TypeError("GitHub tag refs response is not a list")
+    known = {release.get("tag_name") for release in releases}
+    for ref in refs:
+        tag = ref.get("ref", "").removeprefix("refs/tags/")
+        if tag in known or RELEASE_TAG.fullmatch(tag) is None:
+            continue
+        release, _ = github_get(
+            f"https://api.github.com/repos/{repository}/releases/tags/{quote(tag, safe='')}", token, allow_missing=True
+        )
+        if release is not None:
+            releases.append(release)
+            known.add(tag)
+    return releases
 
 
 def classify_asset(asset: dict[str, Any]) -> dict[str, Any]:

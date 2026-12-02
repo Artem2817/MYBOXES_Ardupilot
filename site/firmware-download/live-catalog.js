@@ -47,9 +47,27 @@ const liveCatalog = (() => {
         const batch = await response.json();
         if (!Array.isArray(batch)) throw new Error("Invalid releases response");
         releases.push(...batch);
-        if (batch.length < 100) return releases.map(r => normalize(r, firmware)).filter(Boolean);
+        if (batch.length < 100) break;
+        if (page === 20) throw new Error("Release pagination limit reached");
       }
-      throw new Error("Release pagination limit reached");
+      // Recover newly published releases missing from GitHub's general listing.
+      const refsResponse = await request("https://api.github.com/repos/" + repo + "/git/matching-refs/tags/myboxh743-",
+        { cache: "no-store", headers: { Accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(12000) });
+      if (!refsResponse.ok) throw new Error("HTTP " + refsResponse.status);
+      const refs = await refsResponse.json();
+      if (!Array.isArray(refs)) throw new Error("Invalid tag refs response");
+      const known = new Set(releases.map(r => r.tag_name));
+      for (const ref of refs) {
+        const tag = String(ref.ref || "").replace(/^refs\/tags\//, "");
+        if (known.has(tag) || !/^myboxh743-(mini-v2-vib|mini-v2|mini|pro)-[0-9]+\.[0-9]+\.[0-9]+-r[1-9][0-9]*(?:-(dev|beta))?$/.test(tag)) continue;
+        const response = await request("https://api.github.com/repos/" + repo + "/releases/tags/" + encodeURIComponent(tag),
+          { cache: "no-store", headers: { Accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(12000) });
+        if (response.status === 404) continue; // A source tag need not have a release.
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        releases.push(await response.json());
+        known.add(tag);
+      }
+      return releases.map(r => normalize(r, firmware)).filter(Boolean);
     }));
     if (!results.some(r => r.status === "fulfilled")) return null;
     const successful = results.flatMap((r, i) => r.status === "fulfilled" ? [entries[i][0]] : []);
