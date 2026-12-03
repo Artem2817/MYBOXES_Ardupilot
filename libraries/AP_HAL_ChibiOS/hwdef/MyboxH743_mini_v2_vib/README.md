@@ -11,19 +11,21 @@ Verify the isolated IMU orientation before using this configuration in flight.
 AT7456E uses the MAX7456-compatible OSD driver on SPI4.
 
 Do not populate main-board R35-R38. Populate module heater resistors; feedback is IMU1.
-Both versions use PA15, active HIGH. BRD_HEAT_TARG=-1 disables heating by default;
-set BRD_HEAT_TARG to the required temperature to enable it. Bootloader heater state is LOW.
+Both versions use PA15, active HIGH. BRD_HEAT_TARG=40 enables the populated IMU heater by default.
+Saved user settings are preserved; an existing -1 must be changed to 40 explicitly.
+Set BRD_HEAT_TARG=-1 to disable heating. Bootloader heater state is LOW.
 
 ## Ports
 
 | Parameter | Hardware | Connector | Default |
 |---|---|---|---|
-| SERIAL0 | USB | J6 | USB |
+| SERIAL0 | USB CDC 1 | J6 | MAVLink2 |
 | SERIAL1 | USART2, RTS/CTS | J13 | MAVLink2 |
 | SERIAL2 | UART7, RTS/CTS | J7 | MAVLink2 |
 | SERIAL3 | USART1 | J4 GPS1 | GPS |
 | SERIAL4 | UART8 | J11 GPS2 | GPS |
 | SERIAL5 | USART3 | J14 | disabled |
+| SERIAL6 | USB CDC 2 | J6 | MAVLink2 |
 
 USART3 PD8=TX, PD9=RX. SwapTXRX is not required. SERIAL5 RX uses interrupts;
 the other UART RX paths use DMA. Serial protocol selection remains configurable.
@@ -63,3 +65,10 @@ Private board ID: 1480; bootloader/application offset 128 KiB.
 Use the matching v2 bootloader, not the original Mini ID 1478.
 The current revision has 13 outputs and I2C4 on PD12; recheck saved SERVO assignments.
 Build validation does not replace physical signal and sensor-orientation checks.
+
+## USB identity and status LED
+
+USB manufacturer MYBOX; product MYBOX-V2VIB. Bootloader product MYBOX-V2VIB-BL.
+Both application USB CDC ports default to MAVLink2. Physical UART numbering is unchanged.
+PE4 uses the stock GPIO_LED_1 notifier, active LOW: initialising, not ready, ready, armed and failsafe patterns.
+Windows may retain the ArduPilot label from its installed driver. No PC helper or driver installation is required or supplied.

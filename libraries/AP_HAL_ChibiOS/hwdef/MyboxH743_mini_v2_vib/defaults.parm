@@ -1,5 +1,5 @@
 # Default port protocols. BRD_HEAT_TARG controls the populated heater.
-BRD_HEAT_TARG -1
+BRD_HEAT_TARG 40
 # Use the isolated J19 sensors first.
 EK3_PRIMARY 1
 BARO_PRIMARY 1
@@ -8,3 +8,4 @@ SERIAL2_PROTOCOL 2
 SERIAL3_PROTOCOL 5
 SERIAL4_PROTOCOL 5
 SERIAL5_PROTOCOL -1
+SERIAL6_PROTOCOL 2
