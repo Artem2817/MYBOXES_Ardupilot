@@ -1,0 +1,14 @@
+{
+  "archived_releases": [
+    {
+      "firmware": "inav",
+      "tag": "myboxh743-mini-9.1.0-r17-dev",
+      "reason": "Дублирующий выпуск v1 из обновления v2; для v1 сохраняется INAV 9 r15."
+    },
+    {
+      "firmware": "inav",
+      "tag": "myboxh743-mini-10.0.0-r19-dev",
+      "reason": "Дублирующий выпуск v1 из обновления v2; для v1 сохраняется INAV 10 r17."
+    }
+  ]
+}

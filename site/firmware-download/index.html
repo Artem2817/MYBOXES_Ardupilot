@@ -74,7 +74,7 @@
           </button>
           <button class="board-button" type="button" data-board="mini">
             <span class="board-icon">M</span>
-            <span><strong>MyboxH743 Mini</strong><small>Первая версия платы</small></span>
+            <span><strong>MyboxH743 Mini v1</strong><small>Первая версия платы</small></span>
           </button>
           <button class="board-button" type="button" data-board="pro">
             <span class="board-icon">P</span>
@@ -103,22 +103,22 @@
             </select>
           </label>
           <label>
-            <span>Канал</span>
+            <span>Статус выпуска</span>
             <select id="channel-select">
-              <option value="all">Все, включая Dev</option>
-              <option value="stable">Stable</option>
-              <option value="beta">Beta</option>
-              <option value="dev">Dev</option>
+              <option value="all">Все статусы, включая Dev</option>
+              <option value="stable">Stable — проверенные</option>
+              <option value="beta">Beta — предварительные</option>
+              <option value="dev">Dev — новые изменения</option>
             </select>
           </label>
 
         </div>
         <p id="selection-note" class="selection-note"></p>
         <details id="release-archive" class="release-archive">
-          <summary>Архив и выбор конкретной версии</summary>
-          <p>Старые выпуски сохранены для возврата и сравнения. Для текущего выпуска оставьте первый пункт.</p>
-          <label for="version-select">Версия выбранной линии и канала</label>
-          <select id="version-select"><option value="latest">Последний выпуск выбранного канала</option></select>
+          <summary>Архив прошивок</summary>
+          <p>По умолчанию показан последний выпуск для выбранной платы. Для возврата к предыдущей версии выберите её здесь.</p>
+          <label for="version-select">Версия прошивки</label>
+          <select id="version-select"><option value="latest">Последний подходящий выпуск</option></select>
         </details>
       </section>
 
@@ -341,10 +341,10 @@ status</code></pre>
       </article>
     </template>
 
-    <script src="catalog-model.js?v=1" defer></script>
+    <script src="catalog-model.js?v=2" defer></script>
     <script src="release-notes.js?v=1" defer></script>
-    <script src="live-catalog.js?v=4" defer></script>
-    <script src="app.js?v=8" defer></script>
+    <script src="live-catalog.js?v=5" defer></script>
+    <script src="app.js?v=9" defer></script>
     <script src="hardware-reference.js?v=3" defer></script>
     <script src="copy-commands.js?v=1" defer></script>
     <script src="guide-navigation.js?v=1" defer></script>

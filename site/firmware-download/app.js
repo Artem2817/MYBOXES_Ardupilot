@@ -1,4 +1,5 @@
 const firmwareNames = { ardupilot: "ArduPilot", inav: "INAV" };
+const channelNames = { stable: "Stable", beta: "Beta", dev: "Dev" };
 const state = { ...catalogModel.selectionFromUrl(location.search), catalog: null };
 
 const elements = {
@@ -54,7 +55,7 @@ function updateUrl() {
 }
 
 function releaseLabel(release) {
-  return `${release.version}-r${release.revision} · ${release.channel.toUpperCase()}`;
+  return `${firmwareNames[release.firmware || "ardupilot"]} ${release.version} · r${release.revision} · ${channelNames[release.channel] || release.channel}`;
 }
 
 function selectedCandidates() {
@@ -64,7 +65,7 @@ function selectedCandidates() {
 function refreshVersionOptions() {
   const candidates = selectedCandidates();
   const previous = state.version;
-  elements.version.replaceChildren(new Option("Последний выпуск выбранного канала", "latest"));
+  elements.version.replaceChildren(new Option("Последний подходящий выпуск", "latest"));
   for (const release of candidates) elements.version.add(new Option(releaseLabel(release), release.tag));
   state.version = candidates.some(r => r.tag === previous) ? previous : "latest";
   elements.version.value = state.version;
@@ -116,10 +117,11 @@ function renderRelease(release) {
   const fragment = elements.template.content.cloneNode(true);
   const card = fragment.querySelector(".release-card");
   const badge = card.querySelector(".channel-badge");
-  badge.textContent = release.channel;
+  badge.textContent = channelNames[release.channel] || release.channel;
   badge.classList.add(release.channel);
   card.querySelector(".release-date").textContent = formatDate(release.published_at);
-  card.querySelector(".release-title").textContent = `${release.board_name} · ${release.version}-r${release.revision}`;
+  const boardName = release.board === "mini" ? "MyboxH743 Mini v1" : release.board_name;
+  card.querySelector(".release-title").textContent = `${boardName} · ${firmwareNames[release.firmware || "ardupilot"]} ${release.version} · r${release.revision}`;
   card.querySelector(".release-tag").textContent = release.tag;
   const summary = releaseNotes.summary(release);
   card.querySelector(".release-summary").textContent = summary;
@@ -195,7 +197,7 @@ function render() {
       : "Выберите выпуск, чтобы увидеть подходящие инструкции подключения.";
   }
   elements.selectionNote.textContent = state.firmware === "inav"
-    ? (state.line === "9" ? "INAV 9.1 · Configurator 9.1. Stable — проверенная r15; новые изменения доступны в Dev."
+    ? (state.line === "9" ? "INAV 9.1 · Configurator 9.1. Последняя версия выбирается для каждой платы отдельно. Проверенная r15 доступна в канале Stable."
       : "INAV 10 · основа 10.0.0-rc2, Configurator 10.0. Новые возможности выходят в Dev; Stable этой линии пока нет.")
     : "ArduPilot: выберите тип аппарата. Канал указан у каждого выпуска; опубликованных Stable пока нет.";
   document.dispatchEvent(new CustomEvent("mybox:selection", { detail: {
@@ -206,7 +208,7 @@ function render() {
     empty.className = "status-card";
     const box = document.createElement("div"), title = document.createElement("strong"), hint = document.createElement("span");
     title.textContent = state.channel === "stable" ? "Stable для этой линии и платы пока нет" : "Подходящих релизов пока нет";
-    hint.textContent = "Выберите другой канал. Dev и Beta доступны отдельно; статус выпуска не меняется автоматически.";
+    hint.textContent = "Выберите другой статус выпуска. Dev и Beta доступны отдельно; статус прошивки не меняется автоматически.";
     box.append(title, hint); empty.append(box);
     elements.list.append(empty);
   } else {
@@ -289,13 +291,13 @@ elements.firmware.addEventListener("change", () => {
   state.firmware = elements.firmware.value;
   if (state.firmware === "inav" && state.board === "pro") state.board = "mini-v2";
   state.version = "latest";
-  state.channel = state.firmware === "inav" ? (state.line === "9" ? "stable" : "dev") : "all";
+  state.channel = "all";
   applyStateToControls();
   render();
 });
 elements.line.addEventListener("change", () => {
   state.line = elements.line.value;
-  state.channel = state.line === "9" ? "stable" : "dev";
+  state.channel = "all";
   state.version = "latest";
   applyStateToControls();
   render();

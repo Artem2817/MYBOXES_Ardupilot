@@ -166,7 +166,18 @@ def version_key(release: dict[str, Any]) -> tuple[int, ...]:
     return (*version, release["revision"])
 
 
+def load_catalog_policy() -> dict[str, Any]:
+    path = Path(__file__).resolve().parents[2] / "site/firmware-download/release-policy.json"
+    policy = json.loads(path.read_text(encoding="utf-8"))
+    for item in policy["archived_releases"]:
+        if item["firmware"] not in ("inav", "ardupilot") or RELEASE_TAG.fullmatch(item["tag"]) is None:
+            raise ValueError("invalid archived release policy")
+    return policy
+
+
 def build_catalog(repository: str, token: str, inav_repository: str | None = None) -> dict[str, Any]:
+    policy = load_catalog_policy()
+    archived = {(item["firmware"], item["tag"]) for item in policy["archived_releases"]}
     sources = {"ardupilot": repository}
     if inav_repository:
         sources["inav"] = inav_repository
@@ -175,10 +186,12 @@ def build_catalog(repository: str, token: str, inav_repository: str | None = Non
         for firmware, source in sources.items()
         for release in load_releases(source, token)
         if (item := normalize_release(release, firmware)) is not None
+        and (firmware, item["tag"]) not in archived
     ]
     normalized.sort(key=version_key, reverse=True)
     return {
         "schema": 2,
+        "archived_releases": policy["archived_releases"],
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "repository": repository,
         "repository_url": f"https://github.com/{repository}",

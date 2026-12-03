@@ -7,8 +7,12 @@ const catalogModel = (() => {
     for (let i = 0; i < av.length; i++) if (av[i] !== bv[i]) return bv[i] - av[i];
     return (rank[b.channel] || 0) - (rank[a.channel] || 0);
   }
+  function isArchived(catalog, release) {
+    return (catalog.archived_releases || []).some(item =>
+      item.firmware === (release.firmware || "ardupilot") && item.tag === release.tag);
+  }
   function candidates(catalog, selection) {
-    return catalog.releases.filter(r =>
+    return catalog.releases.filter(r => !isArchived(catalog, r) &&
       (r.firmware || "ardupilot") === selection.firmware && r.board === selection.board &&
       (selection.firmware !== "inav" || r.version.split(".")[0] === selection.line) &&
       (selection.channel === "all" || r.channel === selection.channel)
@@ -34,8 +38,7 @@ const catalogModel = (() => {
     return {
       firmware, board: firmware === "inav" && board === "pro" ? "mini-v2" : board,
       line, vehicle: ["copter", "plane", "rover"].includes(p.get("vehicle")) ? p.get("vehicle") : "copter",
-      channel: ["all", "stable", "beta", "dev"].includes(p.get("channel")) ? p.get("channel") :
-        firmware === "inav" ? (line === "9" ? "stable" : "dev") : "all",
+      channel: ["all", "stable", "beta", "dev"].includes(p.get("channel")) ? p.get("channel") : "all",
       version: requestedVersion,
     };
   }
@@ -46,6 +49,6 @@ const catalogModel = (() => {
     if (selection.version !== "latest") params.set("version", selection.version);
     return params;
   }
-  return { candidates, capabilities, compare, selectionFromUrl, urlParams };
+  return { candidates, capabilities, compare, isArchived, selectionFromUrl, urlParams };
 })();
 if (typeof module !== "undefined") module.exports = catalogModel;

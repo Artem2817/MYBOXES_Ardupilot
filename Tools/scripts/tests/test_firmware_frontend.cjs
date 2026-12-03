@@ -10,9 +10,25 @@ const live = ctx.subject;
 const r = (major,rev,channel="dev",board="mini-v2-vib") => ({firmware:"inav",version:major===9?"9.1.0":"10.0.0",
   revision:rev,channel,board,tag:major+"-"+rev+"-"+channel});
 const catalog={releases:[r(10,18),r(9,16),r(9,15,"dev"),r(9,15,"stable")]};
-assert.equal(model.selectionFromUrl("?firmware=inav").channel,"stable");
+assert.equal(model.selectionFromUrl("?firmware=inav").channel,"all");
 assert.equal(model.selectionFromUrl("?firmware=inav").line,"9");
-assert.equal(model.selectionFromUrl("?firmware=inav&line=10").channel,"dev");
+assert.equal(model.selectionFromUrl("?firmware=inav&line=10").channel,"all");
+assert.equal(model.selectionFromUrl("?firmware=inav&channel=stable").channel,"stable");
+const releasePolicy=JSON.parse(fs.readFileSync(path.join(site,"release-policy.json"),"utf8"));
+const currentMatrix={...releasePolicy,releases:[]};
+for(const [major,board,rev,channel] of [
+  [9,"mini",15,"stable"],[9,"mini",17,"dev"],[10,"mini",17,"dev"],[10,"mini",19,"dev"],
+  [9,"mini-v2",18,"dev"],[9,"mini-v2-vib",18,"dev"],[10,"mini-v2",20,"dev"],[10,"mini-v2-vib",20,"dev"]]){
+  const row=r(major,rev,channel,board);
+  row.tag="myboxh743-"+board+"-"+row.version+"-r"+rev+(channel==="stable"?"":"-"+channel);
+  currentMatrix.releases.push(row);
+}
+for(const [line,board,expected] of [
+  ["9","mini",15],["10","mini",17],["9","mini-v2",18],["9","mini-v2-vib",18],
+  ["10","mini-v2",20],["10","mini-v2-vib",20]]){
+  const selected=model.selectionFromUrl("?firmware=inav&line="+line+"&board="+board);
+  assert.equal(model.candidates(currentMatrix,selected)[0].revision,expected);
+}
 const nine={firmware:"inav",board:"mini-v2-vib",line:"9",channel:"all",version:"latest"};
 assert.deepEqual(model.candidates(catalog,nine).map(r=>r.revision),[16,15,15]);
 assert.equal(model.candidates(catalog,{...nine,line:"10",channel:"stable"}).length,0);
@@ -66,5 +82,12 @@ function raw(rev=18){
   });
   assert.equal(recovered.releases.length,2);
   assert.equal(recovered.releases[0].revision,19);
+  const duplicate=raw(19);
+  const filtered=await live.refresh({releases:[],archived_releases:[{firmware:"inav",tag:duplicate.tag_name}]},async url=>{
+    if(url.includes("MYBOXES_Ardupilot")||url.includes("/git/matching-refs/"))return {ok:true,json:async()=>[]};
+    return {ok:true,json:async()=>[raw(),duplicate]};
+  });
+  assert.equal(filtered.releases.length,1);
+  assert.equal(filtered.releases[0].revision,18);
   console.log("Frontend selection, compatibility, permanent links, pagination and offline fallback: passed");
 })().catch(e=>{console.error(e);process.exitCode=1;});

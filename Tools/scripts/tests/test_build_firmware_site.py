@@ -130,6 +130,19 @@ class FirmwareCatalogTests(unittest.TestCase):
         self.assertEqual(get.call_count, 4)
         self.assertTrue(get.call_args.kwargs['allow_missing'])
 
+
+    def test_v1_duplicate_releases_are_archived_without_hiding_v2(self):
+        releases = []
+        for board, revision in (("mini", 15), ("mini", 17), ("mini-v2", 18), ("mini-v2-vib", 18)):
+            release = self.inav_release(board)
+            release["tag_name"] = f"myboxh743-{board}-9.1.0-r{revision}-dev"
+            releases.append(release)
+        with patch.object(SITE, "load_releases", side_effect=[[], releases]):
+            catalog = SITE.build_catalog("example/ardupilot", "", "example/inav")
+        self.assertEqual({(r["board"], r["revision"]) for r in catalog["releases"]},
+                         {("mini", 15), ("mini-v2", 18), ("mini-v2-vib", 18)})
+        self.assertEqual(len(catalog["archived_releases"]), 2)
+
     def test_catalog_preserves_both_repositories(self):
         """The same board appears separately for ArduPilot and INAV."""
         with patch.object(SITE, 'load_releases', side_effect=[[self.release('mini-v2')], [self.inav_release('mini-v2')]]):

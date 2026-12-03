@@ -76,7 +76,9 @@ const liveCatalog = (() => {
     for (const result of results) if (result.status === "fulfilled") {
       for (const release of result.value) merged.set(release.firmware + ":" + release.tag, release);
     }
-    return { ...catalog, releases: [...merged.values()].sort(compare), live_refresh: { successful,
+    const archived = new Set((catalog.archived_releases || []).map(r => r.firmware + ":" + r.tag));
+    return { ...catalog, releases: [...merged.values()]
+      .filter(r => !archived.has((r.firmware || "ardupilot") + ":" + r.tag)).sort(compare), live_refresh: { successful,
       failed: entries.map(([firmware]) => firmware).filter(firmware => !successful.includes(firmware)) } };
   }
   return { normalize, compare, refresh };
