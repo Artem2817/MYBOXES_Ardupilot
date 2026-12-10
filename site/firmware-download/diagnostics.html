@@ -1,1 +1,67 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Проверка MYBOX</title><link rel="stylesheet" href="styles.css?v=portal2"></head><body><header class="shell diagnostic-simple"><nav class="nav"><strong>MYBOXES</strong><a class="repo-link" href="./">ArduPilot / INAV</a></nav><h1>Проверка MYBOX</h1><p>Скачать. Прошить. Проверить.</p><p id="diag-versions">Приложение 0.2.2 · прошивка 0.2.1. Совместимые версии диагностического комплекта.</p></header><main class="shell diagnostic-simple"><h2>1. Скачайте прошивку своей платы</h2><p>Все HEX ниже уже содержат нужный загрузчик и диагностическое приложение.</p><div class="diagnostic-list"><article><h3>Mini</h3><p>Старая ревизия</p><a data-diag-profile="MyboxH743_mini" href="https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.2.2/MyboxDiag-0.2.1-MyboxH743_mini-with-bootloader.hex" download>Скачать HEX с загрузчиком</a></article><article><h3>Mini V2</h3><p>Без виброразвязки</p><a data-diag-profile="MyboxH743_mini_v2" href="https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.2.2/MyboxDiag-0.2.1-MyboxH743_mini_v2-with-bootloader.hex" download>Скачать HEX с загрузчиком</a></article><article><h3>Mini V2 Vib</h3><p>С виброразвязкой</p><a data-diag-profile="MyboxH743_mini_v2_vib" href="https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.2.2/MyboxDiag-0.2.1-MyboxH743_mini_v2_vib-with-bootloader.hex" download>Скачать HEX с загрузчиком</a></article></div><h2>2. Прошейте плату</h2><p>Откройте HEX в STM32CubeProgrammer и загрузите через DFU. После записи снимите BOOT0 / отпустите BOOT и перезапустите плату. При запуске зелёный LED должен мигать.</p><h2>3. Запустите приложение</h2><a class="diag-exe" id="diag-exe-link" href="https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.2.2/MyboxDiag-0.2.2-windows-x64.exe" download>Скачать EXE для Windows</a><p>Слева — положение платы. Справа — шесть блоков автоматической проверки. Подробности открываются в постоянной панели. Графики IMU, барометров и питания — в меню «•••».</p><p>Один файл, без установки Python. Подключите плату по USB и выберите COM-порт. Проверки запустятся автоматически; кнопка «Проверить» повторит цикл.</p><details><summary>Справка</summary><p>Программа 0.2.2 совместима с HEX 0.2.1: если он уже установлен, достаточно обновить EXE. Полный HEX записывает загрузчик с 0x08000000 и приложение с 0x08020000; последние сектора параметров не включены. Используйте только файл своей ревизии.</p><p>LED мигает, пока прошивка работает. В приложении остаются только автоматические проверки: IMU, барометры, SD-карта, Flash, USB и регистр OSD. SD-тест создаёт, проверяет и удаляет отдельный временный файл, сохраняя существующие файлы.</p><p>При кратком обрыве приложение ожидает ту же USB-плату и учитывает смену номера COM. Журнал сеанса сохраняется. Если подключение не возвращается, переподключите USB.</p><p>Если COM-порта нет: проверьте кабель с передачей данных, снимите BOOT0 после записи, перезапустите плату. Если доступен только DFU, повторите запись полного HEX своей платы. Не меняйте защиту MCU и option bytes без необходимости.</p><p>Зелёный статус относится к перечисленным автоматическим проверкам. Электрические выходы и видеотракт этим циклом не проверяются. На графиках показаны физические единицы и последние 10, 30 или 60 секунд; пауза останавливает просмотр, запись продолжается.</p><p><a href="./#hardware-reference">Выводы, RCIN, серво и DShot</a> · <a id="diag-sources-link" href="https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.2.2/MYBOXES_Diag-v0.2.2-sources.zip" download>Исходники и полная инструкция</a></p></details><section class="diagnostic-integrity"><h2>Файлы и исходники</h2><p>Готовые файлы публикуются в отдельной репе MyboxDiag. Старые адреса скачивания сохранены.</p><p><a id="diag-release-link" href="https://github.com/Artem2817/MYBOXES_Diag/releases/tag/v0.2.2">Открыть выпуск</a> · <a id="diag-checksums-link" href="https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.2.2/SHA256SUMS.txt">SHA-256 всех файлов</a> · <a href="https://github.com/Artem2817/MYBOXES_Diag">Исходники и история изменений</a></p></section></main><script src="diagnostic-page.js?v=1" defer></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Стенд MYBOX DIAG: программа ПК, V2-тестер и отдельные диагностические HEX для проверяемых V1, V2 и V2 Vib.">
+  <title>Стенд проверки MYBOX</title>
+  <link rel="stylesheet" href="styles.css?v=portal2">
+</head>
+<body>
+  <header class="shell diagnostic-simple">
+    <nav class="nav"><strong>MYBOXES</strong><a class="repo-link" href="./">ArduPilot / INAV</a></nav>
+    <h1>Стенд проверки MYBOX</h1>
+    <p>Один V2-тестер проверяет V1, V2 и V2 Vib. Результаты и показания — на компьютере.</p>
+    <p id="diag-versions">ПК 0.3.3 · V2-тестер 0.3.3 · проверяемые платы 0.3.4. Совместимый комплект.</p>
+    <a class="diag-exe" id="diag-bundle-link" href="https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.4/MyboxBench-0.3.4-all-profiles.zip" download>Скачать весь комплект ZIP</a>
+    <p>Программа Windows, все HEX, таблица подключений и инструкции в одном архиве.</p>
+  </header>
+  <main class="shell diagnostic-simple">
+    <h2>1. Подготовьте V2-тестер</h2>
+    <p>Это отдельная плата V2 с питанием и обвязкой интерфейсов. Она соединяется по USB с ПК и кабелями с проверяемой платой.</p>
+    <div class="diagnostic-list"><article>
+      <h3>V2-тестер · 0.3.3</h3>
+      <p>Одна прошивка для проверки всех трёх ревизий. При смене проверяемой платы тестер перепрошивать не нужно.</p>
+      <a id="diag-tester-link" href="https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.4/MyboxTester-0.3.3-V2-with-bootloader.hex" download>HEX для V2-тестера</a>
+    </article></div>
+    <h2>2. Прошейте проверяемую плату</h2>
+    <p>Выберите её ревизию. Все HEX содержат соответствующий загрузчик и диагностическое приложение.</p>
+    <div class="diagnostic-list">
+      <article><h3>V1</h3><p>ICM42688-P и MS5611.<br>Без штатного подогрева; PWM14 проверяется внешним прибором.</p>
+        <a data-diag-profile="MyboxH743_mini" href="https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.4/MyboxDut-0.3.4-V1-with-bootloader.hex" download>HEX проверяемой V1</a></article>
+      <article><h3>V2</h3><p>ICM45686 и SPA06-003.<br>Подогрев основной платы, обратная связь по IMU0.</p>
+        <a data-diag-profile="MyboxH743_mini_v2" href="https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.4/MyboxDut-0.3.4-V2-with-bootloader.hex" download>HEX проверяемой V2</a></article>
+      <article><h3>V2 Vib</h3><p>Две IMU и два барометра.<br>Подогрев изолированной платы, обратная связь по IMU1.</p>
+        <a data-diag-profile="MyboxH743_mini_v2_vib" href="https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.4/MyboxDut-0.3.4-V2-Vib-with-bootloader.hex" download>HEX проверяемой V2 Vib</a></article>
+    </div>
+    <p>Запишите нужный HEX через STM32CubeProgrammer / DFU, затем снимите BOOT0 и перезапустите плату. Прошивка тестера и прошивка проверяемой платы выполняют разные задачи.</p>
+    <h2>3. Соедините платы и запустите программу</h2>
+    <a class="diag-exe" id="diag-exe-link" href="https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.4/MyboxDiag-0.3.3-windows-x64.exe" download>Скачать EXE для Windows x64</a>
+    <p>Один файл, без установки Python.</p>
+    <ol class="diag-steps">
+      <li>Соедините общий GND и одноимённые интерфейсы по <a href="https://github.com/Artem2817/MYBOXES_Diag/blob/v0.3.4/docs/BENCH-CONNECTIONS.ru.md">таблице подключений</a>. TX/RX UART перекрещиваются внутри кабеля. Плюсовые выходы питания двух плат не объединяйте.</li>
+      <li>Подайте отдельное питание проверяемой платы. Подключите USB V2-тестера к ПК.</li>
+      <li>В программе выберите COM тестера и профиль проверяемой платы, нажмите «Проверить».</li>
+      <li>Следуйте подсказкам для I²C и ручных шагов. Программа покажет, какой порт или датчик не ответил, код ошибки и измеренные значения.</li>
+    </ol>
+    <p><a href="https://github.com/Artem2817/MYBOXES_Diag/blob/v0.3.4/docs/BENCH-RELEASE-0.3.4.ru.md">Полная инструкция запуска</a></p>
+    <details><summary>Что проверяет стенд</summary>
+      <p>UART в обе стороны, линии RTS/CTS, CAN1/2, PWM1–13, PPM на RCIN и потерю сигнала, внешние I²C; установленные IMU и барометры, новые измерения и self-test IMU; SD с записью и чтением, Flash/RAM, регистры OSD, температурный отклик подогрева.</p>
+      <p>В программе видны показания каждого датчика, подогрева и четырёх ADC. ADC показывает напряжение на входе MCU: внешний источник подаёт оператор, автоматического PASS по ADC нет.</p>
+      <p>PWM14 V1, видео OSD, светодиоды/зуммер, ток нагревателя, USB/SWD проверяются с участием оператора. Safety — реальные переходы кнопки после подготовки. Нагрев и ручные воздействия имеют ограничение времени и защиту при потере связи.</p>
+      <p>UART проверяется на 115200, CAN — 500 кбит/с. RTS/CTS — логические уровни; SBUS, DShot, другие скорости, полная проверка CAN silent и аппаратной блокировки UART по CTS пока не входят в автоматический цикл.</p>
+    </details>
+    <details><summary>I²C, питание и прошивка</summary>
+      <p>Одновременно подключайте только одну внешнюю пару SCL/SDA и переставляйте её по подсказкам. На V1 J4/J5/J11 используют одну I²C2. На V2/Vib J4/J5 — I²C2, J11 — I²C4. Остальные кабели переставлять не требуется.</p>
+      <p>Полный HEX содержит загрузчик с 0x08000000 и приложение с 0x08020000; последние 256 КиБ Flash исключены из образа. Полное стирание программатором отдельно удаляет параметры. HEX только приложения также есть в архиве.</p>
+      <p>Диагностические прошивки не предназначены для полёта. Комплект 0.3 использует две платы и несовместим со старой диагностикой 0.2.</p>
+    </details>
+    <section class="diagnostic-integrity">
+      <h2>Файлы и проверки</h2>
+      <p>128 программных тестов пройдены. HEX, CRC и загрузчики проверены, Windows EXE запущен отдельно. Электрические испытания на реальных платах ещё не выполнялись.</p>
+      <p><a id="diag-release-link" href="https://github.com/Artem2817/MYBOXES_Diag/releases/tag/v0.3.4">Открыть выпуск</a> · <a id="diag-checksums-link" href="https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.4/SHA256SUMS.txt">SHA-256 всех файлов</a> · <a id="diag-sources-link" href="https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.4/MYBOXES_Diag-v0.3.4-sources.zip" download>Исходники</a></p>
+    </section>
+  </main>
+  <script src="diagnostic-page.js?v=0.3.4" defer></script>
+</body>
+</html>

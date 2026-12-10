@@ -10,6 +10,7 @@ on:
       - Tools/scripts/build_firmware_site.py
       - Tools/scripts/tests/test_build_firmware_site.py
       - Tools/scripts/tests/test_firmware_frontend.cjs
+      - Tools/scripts/tests/test_diagnostic_frontend.cjs
       - site/firmware-download/**
   workflow_run:
     workflows:
@@ -46,6 +47,11 @@ jobs:
 
       - name: Test firmware catalog routing
         run: python3 -m unittest discover -s Tools/scripts/tests -p test_build_firmware_site.py
+
+      - name: Test browser catalog and diagnostic downloads
+        run: |
+          node Tools/scripts/tests/test_firmware_frontend.cjs
+          node Tools/scripts/tests/test_diagnostic_frontend.cjs
 
       - name: Generate catalog from GitHub Releases
         env:

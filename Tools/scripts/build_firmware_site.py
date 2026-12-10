@@ -205,15 +205,32 @@ def validate_diagnostics(index: dict[str, Any], repository: str) -> dict[str, An
     version = index.get("version", "")
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise ValueError("invalid diagnostic version")
+    if index.get("schema") != 3 or index.get("protocol") != 3:
+        raise ValueError("two-board diagnostic protocol required")
     expected = {"MyboxH743_mini", "MyboxH743_mini_v2", "MyboxH743_mini_v2_vib"}
     profiles = index.get("profiles", [])
     if len(profiles) != 3 or {p.get("profile") for p in profiles} != expected:
         raise ValueError("incomplete diagnostic board matrix")
     base = f"https://github.com/{repository}/releases/download/v{version}/"
-    for row in [*profiles, {"file": index.get("windows_exe", ""), "sha256": index.get("windows_sha256", "")}]:
+    tester = index.get("tester", {})
+    if tester.get("role") != "tester" or tester.get("profile") != "MyboxH743_mini_v2":
+        raise ValueError("V2 diagnostic tester required")
+    for row in [*profiles, tester, index.get("bundle", {}),
+                {"file": index.get("windows_exe", ""), "sha256": index.get("windows_sha256", "")}]:
         url = row.get("file", "")
-        if not url.startswith(base) or "/" in url[len(base):] or not re.fullmatch(r"[0-9a-f]{64}", row.get("sha256", "")):
+        if not url.startswith(base) or not re.fullmatch(r"[A-Za-z0-9_.-]+", url[len(base):]) or not re.fullmatch(r"[0-9a-f]{64}", row.get("sha256", "")):
             raise ValueError("invalid diagnostic download or checksum")
+    labels = {"MyboxH743_mini": "V1", "MyboxH743_mini_v2": "V2", "MyboxH743_mini_v2_vib": "V2-Vib"}
+    for row in [*profiles, tester]:
+        if not re.fullmatch(r"\d+\.\d+\.\d+", row.get("version", "")):
+            raise ValueError("invalid diagnostic image version")
+        role = "MyboxTester" if row is tester else "MyboxDut"
+        expected_file = f'{role}-{row["version"]}-{labels[row["profile"]]}-with-bootloader.hex'
+        if row["file"] != base + expected_file or (row is not tester and row.get("role") != "dut"):
+            raise ValueError("diagnostic image role/profile mismatch")
+    application = index.get("application_version", "")
+    if not re.fullmatch(r"\d+\.\d+\.\d+", application) or index["windows_exe"] != base + f"MyboxDiag-{application}-windows-x64.exe":
+        raise ValueError("invalid diagnostic application version")
     return index
 
 

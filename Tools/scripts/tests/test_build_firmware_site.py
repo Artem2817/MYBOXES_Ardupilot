@@ -25,14 +25,26 @@ class FirmwareCatalogTests(unittest.TestCase):
 
     def test_diagnostic_index_requires_all_boards_and_own_release_urls(self):
         source = Path(__file__).resolve().parents[3] / "site/firmware-download/diagnostic-index.json"
-        index = json.loads(source.read_text())
-        self.assertEqual(SITE.validate_diagnostics(index, "Artem2817/MYBOXES_Diag")["version"], "0.2.2")
+        index = json.loads(source.read_text(encoding="utf-8"))
+        self.assertEqual(SITE.validate_diagnostics(index, "Artem2817/MYBOXES_Diag")["version"], "0.3.4")
         index["profiles"][0]["file"] = "https://example.com/wrong.hex"
         with self.assertRaisesRegex(ValueError, "download"):
             SITE.validate_diagnostics(index, "Artem2817/MYBOXES_Diag")
         index["profiles"].pop()
         with self.assertRaisesRegex(ValueError, "matrix"):
             SITE.validate_diagnostics(index, "Artem2817/MYBOXES_Diag")
+
+    def test_diagnostic_roles_cannot_be_swapped_or_tester_omitted(self):
+        source = Path(__file__).resolve().parents[3] / "site/firmware-download/diagnostic-index.json"
+        index = json.loads(source.read_text(encoding="utf-8"))
+        for change, error in [(lambda x: x.pop("tester"), "tester"),
+                              (lambda x: x["profiles"][0].update(file=x["tester"]["file"]), "role/profile"),
+                              (lambda x: x["profiles"][0].update(file=x["profiles"][1]["file"]), "role/profile"),
+                              (lambda x: x["tester"].update(sha256=""), "checksum")]:
+            modified = json.loads(json.dumps(index))
+            change(modified)
+            with self.assertRaisesRegex(ValueError, error):
+                SITE.validate_diagnostics(modified, "Artem2817/MYBOXES_Diag")
 
     def test_all_models_and_channels(self):
         """New variant tags must not match the legacy Mini/Pro names."""
