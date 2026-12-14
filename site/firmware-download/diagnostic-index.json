@@ -1,7 +1,7 @@
 {
   "schema": 3,
-  "version": "0.3.5",
-  "application_version": "0.3.5",
+  "version": "0.3.6",
+  "application_version": "0.3.6",
   "protocol": 3,
   "channel": "bench",
   "architecture": "v2_tester_and_board_specific_dut",
@@ -12,7 +12,7 @@
       "profile": "MyboxH743_mini",
       "role": "dut",
       "version": "0.3.4",
-      "file": "https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.5/MyboxDut-0.3.4-V1-with-bootloader.hex",
+      "file": "https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.6/MyboxDut-0.3.4-V1-with-bootloader.hex",
       "sha256": "2cb41244ce99980a14010b931aabda6871496bfb84f4251f85d4ff5fd942e45d",
       "size": 1019492,
       "build_id": "775c769ba6f2a849",
@@ -26,7 +26,7 @@
       "profile": "MyboxH743_mini_v2",
       "role": "dut",
       "version": "0.3.4",
-      "file": "https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.5/MyboxDut-0.3.4-V2-with-bootloader.hex",
+      "file": "https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.6/MyboxDut-0.3.4-V2-with-bootloader.hex",
       "sha256": "98f1f402dc1bb58128dda302db4191101ee3f7f55b9b5d406e3b516b447ce448",
       "size": 1017132,
       "build_id": "9aebce5cf4552a35",
@@ -40,7 +40,7 @@
       "profile": "MyboxH743_mini_v2_vib",
       "role": "dut",
       "version": "0.3.4",
-      "file": "https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.5/MyboxDut-0.3.4-V2-Vib-with-bootloader.hex",
+      "file": "https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.6/MyboxDut-0.3.4-V2-Vib-with-bootloader.hex",
       "sha256": "51608c4b34c74c51708575e6a99bf79b22fb8081d0b7536a5c7c47e0e85e053e",
       "size": 1037004,
       "build_id": "cb0903d9b5a40b25",
@@ -55,7 +55,7 @@
     "profile": "MyboxH743_mini_v2",
     "role": "tester",
     "version": "0.3.5",
-    "file": "https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.5/MyboxTester-0.3.5-V2-with-bootloader.hex",
+    "file": "https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.6/MyboxTester-0.3.5-V2-with-bootloader.hex",
     "sha256": "bc6bdabc9177f853db4997ee8043db2c0666674dfd37c4f6cd97c5fb872ec985",
     "size": 848308,
     "build_id": "7fa6eabea2ec841d",
@@ -65,15 +65,15 @@
     "end_exclusive": "0x081c0000",
     "bootloader_included": true
   },
-  "windows_exe": "https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.5/MyboxDiag-0.3.5-windows-x64.exe",
-  "windows_sha256": "a752ffe87f98c974a5ddde05d9f96c6710a6e8d73de816505536d629149b51a7",
+  "windows_exe": "https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.6/MyboxDiag-0.3.6-windows-x64.exe",
+  "windows_sha256": "d82c90340855379dda29f9db3b82457fae8db72bf03bc61252d6b1dc7460bbbc",
   "bundle": {
-    "file": "https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.5/MyboxBench-0.3.5-all-profiles.zip",
-    "sha256": "84fcd82011b118554da900c9084f78809a2a4cbcff1da7d1983807843d20ac27",
-    "size": 42403111
+    "file": "https://github.com/Artem2817/MYBOXES_Diag/releases/download/v0.3.6/MyboxBench-0.3.6-all-profiles.zip",
+    "sha256": "8d9de887021bceeb98233bd0b53218a2a51d69a42533045b4053385026b54f6c",
+    "size": 42419362
   },
   "repository": "Artem2817/MYBOXES_Diag",
-  "release_url": "https://github.com/Artem2817/MYBOXES_Diag/releases/tag/v0.3.5",
-  "sources_url": "https://github.com/Artem2817/MYBOXES_Diag/tree/v0.3.5",
-  "source_commit": "29a4f587692aa65e8137674bbcc6699b89e4f6bd"
+  "release_url": "https://github.com/Artem2817/MYBOXES_Diag/releases/tag/v0.3.6",
+  "sources_url": "https://github.com/Artem2817/MYBOXES_Diag/tree/v0.3.6",
+  "source_commit": "964cc1527b480199dbb2450663c7debb7a01b16c"
 }

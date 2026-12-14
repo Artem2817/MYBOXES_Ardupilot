@@ -26,7 +26,7 @@ class FirmwareCatalogTests(unittest.TestCase):
     def test_diagnostic_index_requires_all_boards_and_own_release_urls(self):
         source = Path(__file__).resolve().parents[3] / "site/firmware-download/diagnostic-index.json"
         index = json.loads(source.read_text(encoding="utf-8"))
-        self.assertEqual(SITE.validate_diagnostics(index, "Artem2817/MYBOXES_Diag")["version"], "0.3.5")
+        self.assertEqual(SITE.validate_diagnostics(index, "Artem2817/MYBOXES_Diag")["version"], "0.3.6")
         index["profiles"][0]["file"] = "https://example.com/wrong.hex"
         with self.assertRaisesRegex(ValueError, "download"):
             SITE.validate_diagnostics(index, "Artem2817/MYBOXES_Diag")

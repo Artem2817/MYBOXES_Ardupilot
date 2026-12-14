@@ -19,7 +19,7 @@ async function run(body, fail=false) {
   assert.equal(nodes['#diag-exe-link'].href, index.windows_exe);
   assert.equal(nodes['#diag-bundle-link'].href, index.bundle.file);
   for(const row of index.profiles) assert.equal(nodes['[data-diag-profile="'+row.profile+'"]'].href,row.file);
-  assert.match(nodes['#diag-versions'].textContent,/ПК 0.3.5.*тестер 0.3.5.*платы 0.3.4/);
+  assert.match(nodes['#diag-versions'].textContent,/ПК 0.3.6.*тестер 0.3.5.*платы 0.3.4/);
   assert.deepEqual(await run(index,true),{});
   for(const mutate of [x=>delete x.tester,x=>x.profiles[0].file=x.tester.file,
                       x=>x.profiles[0].file=x.profiles[1].file,x=>x.tester.sha256='',
