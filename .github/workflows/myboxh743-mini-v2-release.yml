@@ -39,7 +39,7 @@ jobs:
       is_prerelease: ${{ steps.version.outputs.prerelease }}
     steps:
       - name: Check out release metadata
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -73,7 +73,7 @@ jobs:
             variant: mini-v2-vib
     steps:
       - name: Check out source and submodules
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           submodules: recursive
@@ -99,7 +99,7 @@ jobs:
           --output-dir "release/$RELEASE_BOARD"
 
       - name: Upload board build result
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: firmware-${{ matrix.board }}
           path: release/${{ matrix.board }}/
@@ -129,13 +129,13 @@ jobs:
       IS_PRERELEASE: ${{ needs.prepare.outputs.is_prerelease }}
     steps:
       - name: Download board firmware files
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: firmware-${{ matrix.board }}
           path: release
 
       - name: Check out package verifier
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           path: source
           persist-credentials: false
