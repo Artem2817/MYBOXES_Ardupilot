@@ -4,6 +4,7 @@
 import importlib.util
 import unittest
 import json
+import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -45,6 +46,37 @@ class FirmwareCatalogTests(unittest.TestCase):
             change(modified)
             with self.assertRaisesRegex(ValueError, error):
                 SITE.validate_diagnostics(modified, "Artem2817/MYBOXES_Diag")
+
+    def test_output_cannot_erase_or_nest_the_source_tree(self):
+        with tempfile.TemporaryDirectory() as temp:
+            parent = Path(temp)
+            source = parent / "source"
+            source.mkdir()
+            sentinel = source / "index.html"
+            sentinel.write_text("preserve source")
+            for output in (parent, source, source / "nested"):
+                argv = ["build_firmware_site.py", "--repository", "example/repo",
+                        "--source", str(source), "--output", str(output)]
+                with self.subTest(output=output), patch("sys.argv", argv), patch.object(SITE, "build_catalog") as catalog:
+                    with self.assertRaisesRegex(ValueError, "must not contain"):
+                        SITE.main()
+                    catalog.assert_not_called()
+                self.assertEqual(sentinel.read_text(), "preserve source")
+
+    def test_sibling_output_builds_without_changing_sources(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "source"
+            source.mkdir()
+            (source / "index.html").write_text("source")
+            output = Path(temp) / "output"
+            argv = ["build_firmware_site.py", "--repository", "example/repo",
+                    "--source", str(source), "--output", str(output)]
+            with patch("sys.argv", argv), patch.object(SITE, "build_catalog", return_value={"releases": []}):
+                SITE.main()
+                SITE.main()
+            self.assertEqual((source / "index.html").read_text(), "source")
+            self.assertTrue((output / ".nojekyll").exists())
+            self.assertEqual(json.loads((output / "firmware-index.json").read_text()), {"releases": []})
 
     def test_all_models_and_channels(self):
         """New variant tags must not match the legacy Mini/Pro names."""

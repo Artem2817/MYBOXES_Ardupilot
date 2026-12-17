@@ -12,7 +12,6 @@ on:
       revision:
         description: "MYBOXES release revision number"
         required: true
-        default: "1"
         type: string
       channel:
         description: "Release channel"
@@ -27,6 +26,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: myboxes-mini-v2-release
+  cancel-in-progress: false
+
 jobs:
   prepare:
     name: Prepare Mini v2 versions
@@ -35,39 +38,24 @@ jobs:
       version_label: ${{ steps.version.outputs.version_label }}
       is_prerelease: ${{ steps.version.outputs.prerelease }}
     steps:
-      - name: Validate version and reserve both tags
+      - name: Check out release metadata
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Check source version and unused release tags
         id: version
-        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
           REVISION: ${{ inputs.revision }}
           CHANNEL: ${{ inputs.channel }}
-        run: |
-          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Version must look like 4.7.1" >&2
-            exit 1
-          fi
-          if [[ ! "$REVISION" =~ ^[1-9][0-9]*$ ]]; then
-            echo "Revision must be a positive number" >&2
-            exit 1
-          fi
-          suffix=""
-          prerelease="false"
-          if [[ "$CHANNEL" != "stable" ]]; then
-            suffix="-$CHANNEL"
-            prerelease="true"
-          fi
-          label="$VERSION-r$REVISION$suffix"
-          for variant in mini-v2 mini-v2-vib; do
-            tag="myboxh743-$variant-$label"
-            if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-              echo "Release $tag already exists. Increase the revision." >&2
-              exit 1
-            fi
-          done
-          echo "version_label=$label" >> "$GITHUB_OUTPUT"
-          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
+        run: >-
+          python3 Tools/scripts/check_mybox_release.py
+          --boards MyboxH743_mini_v2 MyboxH743_mini_v2_vib
+          --version "$VERSION"
+          --revision "$REVISION"
+          --channel "$CHANNEL"
 
   build:
     name: Build ${{ matrix.board }} Copter, Plane and Rover
@@ -146,6 +134,15 @@ jobs:
           name: firmware-${{ matrix.board }}
           path: release
 
+      - name: Check out package verifier
+        uses: actions/checkout@v6
+        with:
+          path: source
+          persist-credentials: false
+
+      - name: Verify downloaded release package
+        run: python3 source/Tools/scripts/build_myboxes_release.py --verify-only release
+
       - name: Publish versioned release
         shell: bash
         run: |
@@ -167,7 +164,9 @@ jobs:
           - 13 PWM outputs, I2C4 on GPS2, separate CAN silent controls.
           - Heater PA15: main IMU feedback on Mini v2, isolated IMU feedback on Vib.
           - Main IMU rotation is preserved. Vib module rotation is temporary ROTATION_NONE.
-          - Heater is disabled by default (BRD_HEAT_TARG=-1). Bidirectional DShot is not enabled.
+          - Heater factory target is 40 C (BRD_HEAT_TARG=40); saved parameters are preserved.
+          - USB uses two MAVLink2 CDC ports; MYBOX-V2 / MYBOX-V2VIB identities and status LED PE4.
+          - Bidirectional DShot is not enabled.
 
           These builds are compile-validated; hardware and flight validation remain pending.
           NOTES

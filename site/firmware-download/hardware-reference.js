@@ -50,6 +50,23 @@
         paragraph('Используйте UART2 (USART2): PD5 TX → RX приёмника, PD6 RX → TX приёмника, GND. В Ports включите Serial RX только у этого UART; в Receiver выберите CRSF. Выделенный вход отключите:');
         content.append(node('pre','set mybox_sbus_rcin = OFF\nset serialrx_provider = CRSF\nsave'));
       }
+      const release=selection.release?.board===board?selection.release:null;
+      if(release&&board!=='pro'){
+        const modernUsb=selection.firmware==='ardupilot'&&release.version==='4.7.1'&&release.revision>=(board==='mini'?2:3);
+        const modernHeater=board!=='mini'&&(modernUsb||(selection.firmware==='inav'&&
+          ((release.version.startsWith('9.')&&release.revision>=17)||(release.version.startsWith('10.')&&release.revision>=19))));
+        if(modernUsb||modernHeater)content.append(node('h3','USB и подогрев выбранного выпуска'));
+        if(modernUsb){
+          const usbName=board==='mini'?'MYBOX-V1':board==='mini-v2'?'MYBOX-V2':'MYBOX-V2VIB';
+          paragraph(`${usbName}: два USB CDC-порта, SERIAL0 и SERIAL6, оба по умолчанию MAVLink2. Физические UART сохраняют прежние номера. Windows может показывать общее имя ArduPilot из установленного драйвера.`);
+        }
+        if(modernHeater){
+          const sensor=board==='mini-v2'?'основной ICM-45686':'выносной ICM-42670-P';
+          paragraph(selection.firmware==='ardupilot'
+            ? `Подогрев: BRD_HEAT_TARG=40 по умолчанию; обратная связь — ${sensor}. Сохранённые параметры не перезаписываются. Если ранее было BRD_HEAT_TARG=-1, задайте 40 в Mission Planner, чтобы включить нагрев.`
+            : `Подогрев: mybox_heater_target — 40 °C по умолчанию, 0 отключает нагрев; обратная связь — ${sensor}. Сохранённые настройки не перезаписываются. status показывает температуру, цель и мощность. После изменения ориентации IMU нужна калибровка акселерометра.`);
+        }
+      }
       content.append(node('h3','UART, USB, CAN, I²C и остальные выводы'));
       paragraph('UART: TX контроллера подключается к RX устройства, RX — к TX, общий GND. Логические уровни 3,3 В; V_PWM — отдельное внешнее питание серв. CAN требует правильной терминальной нагрузки и общего опорного потенциала. SWD: PA13 SWDIO, PA14 SWCLK.');
       const allPins=node('details');allPins.append(node('summary','Все выводы MCU и назначения шин'),table(['Вывод MCU','Назначение','Параметры HWDEF'],p.pins.map(v=>[v.pin,v.signal,v.config])));content.append(allPins);
@@ -65,7 +82,7 @@
   selector.addEventListener('change',()=>load(selector.value));
   document.addEventListener('mybox:selection',event=>{
     selection=event.detail;
-    const key=JSON.stringify([selection.board,selection.firmware,selection.line,selection.capabilities]);
+    const key=JSON.stringify([selection.board,selection.firmware,selection.line,selection.release?.tag,selection.capabilities]);
     if(key===selectionKey)return;
     selectionKey=key;load(selection.board);
   });

@@ -173,3 +173,9 @@ env.bak/
 venv.bak/
 autotest_result_*_junit.xml
 .python-version
+
+# MYBOXES generated packages and static site
+/dist/
+/release/
+/validation/
+/_site/
