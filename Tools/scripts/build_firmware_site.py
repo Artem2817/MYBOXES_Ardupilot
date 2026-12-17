@@ -262,8 +262,8 @@ def main() -> None:
     output = args.output.resolve()
     if not source.is_dir():
         raise FileNotFoundError(f"site source directory does not exist: {source}")
-    if output == source or source in output.parents:
-        raise ValueError("output must not be inside the source directory")
+    if output == source or source in output.parents or output in source.parents:
+        raise ValueError("source and output directories must not contain one another")
 
     token = os.environ.get("GH_TOKEN", "")
     catalog = build_catalog(args.repository, token, args.inav_repository)

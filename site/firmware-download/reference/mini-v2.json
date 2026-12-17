@@ -5,8 +5,8 @@
   "board_id": 1479,
   "revision_hardware_verified": false,
   "rotation_source": "hardware_profile",
-  "hwdef_sha256": "a39f872e09ff160bd94fa31530d313fec0cecc4b03e2b371be3d0d6f9a3ffad5",
-  "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat",
+  "hwdef_sha256": "0c2d7e21e18482ca9e7b6ebe9d3fd11934885794074dbf5f331f2c52288b7af8",
+  "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat",
   "imus": [
     {
       "id": "imu0",
@@ -34,433 +34,433 @@
       "pin": "PA11",
       "signal": "OTG_FS_DM",
       "config": "OTG1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:13"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:16"
     },
     {
       "pin": "PA12",
       "signal": "OTG_FS_DP",
       "config": "OTG1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:14"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:17"
     },
     {
       "pin": "PA13",
       "signal": "JTMS-SWDIO",
       "config": "SWD",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:15"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:18"
     },
     {
       "pin": "PA14",
       "signal": "JTCK-SWCLK",
       "config": "SWD",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:16"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:19"
     },
     {
       "pin": "PB13",
       "signal": "SPI2_SCK",
       "config": "SPI2",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:19"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:22"
     },
     {
       "pin": "PC2",
       "signal": "SPI2_MISO",
       "config": "SPI2",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:20"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:23"
     },
     {
       "pin": "PC3",
       "signal": "SPI2_MOSI",
       "config": "SPI2",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:21"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:24"
     },
     {
       "pin": "PB12",
       "signal": "IMU1_CS",
       "config": "CS",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:22"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:25"
     },
     {
       "pin": "PA5",
       "signal": "SPI1_SCK",
       "config": "SPI1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:25"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:28"
     },
     {
       "pin": "PA6",
       "signal": "SPI1_MISO",
       "config": "SPI1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:26"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:29"
     },
     {
       "pin": "PA7",
       "signal": "SPI1_MOSI",
       "config": "SPI1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:27"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:30"
     },
     {
       "pin": "PA4",
       "signal": "IMU2_CS",
       "config": "CS",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:28"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:31"
     },
     {
       "pin": "PE12",
       "signal": "SPI4_SCK",
       "config": "SPI4",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:31"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:34"
     },
     {
       "pin": "PE13",
       "signal": "SPI4_MISO",
       "config": "SPI4",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:32"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:35"
     },
     {
       "pin": "PE14",
       "signal": "SPI4_MOSI",
       "config": "SPI4",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:33"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:36"
     },
     {
       "pin": "PE11",
       "signal": "MAX7456_CS",
       "config": "CS",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:34"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:37"
     },
     {
       "pin": "PD11",
       "signal": "SENSOR_PWR_EN",
       "config": "OUTPUT HIGH",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:36"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:39"
     },
     {
       "pin": "PB8",
       "signal": "I2C1_SCL",
       "config": "I2C1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:38"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:41"
     },
     {
       "pin": "PB7",
       "signal": "I2C1_SDA",
       "config": "I2C1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:39"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:42"
     },
     {
       "pin": "PB10",
       "signal": "I2C2_SCL",
       "config": "I2C2",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:40"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:43"
     },
     {
       "pin": "PB11",
       "signal": "I2C2_SDA",
       "config": "I2C2",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:41"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:44"
     },
     {
       "pin": "PD12",
       "signal": "I2C4_SCL",
       "config": "I2C4",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:42"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:45"
     },
     {
       "pin": "PB9",
       "signal": "I2C4_SDA",
       "config": "I2C4",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:43"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:46"
     },
     {
       "pin": "PC0",
       "signal": "BATT_VOLTAGE_SENS",
       "config": "ADC1 SCALE(1)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:49"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:52"
     },
     {
       "pin": "PC1",
       "signal": "BATT_CURRENT_SENS",
       "config": "ADC1 SCALE(1)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:50"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:53"
     },
     {
       "pin": "PC4",
       "signal": "PRESSURE_SENS",
       "config": "ADC1 SCALE(2)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:51"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:54"
     },
     {
       "pin": "PC5",
       "signal": "RSSI_ADC",
       "config": "ADC1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:52"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:55"
     },
     {
       "pin": "PE4",
       "signal": "LED1",
       "config": "OUTPUT HIGH GPIO(91)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:64"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:67"
     },
     {
       "pin": "PE2",
       "signal": "LED_SAFETY",
       "config": "OUTPUT",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:67"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:72"
     },
     {
       "pin": "PE3",
       "signal": "SAFETY_IN",
       "config": "INPUT PULLDOWN",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:68"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:73"
     },
     {
       "pin": "PD5",
       "signal": "USART2_TX",
       "config": "USART2",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:72"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:77"
     },
     {
       "pin": "PD6",
       "signal": "USART2_RX",
       "config": "USART2",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:73"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:78"
     },
     {
       "pin": "PD4",
       "signal": "USART2_RTS",
       "config": "USART2",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:74"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:79"
     },
     {
       "pin": "PD3",
       "signal": "USART2_CTS",
       "config": "USART2",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:75"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:80"
     },
     {
       "pin": "PE8",
       "signal": "UART7_TX",
       "config": "UART7",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:76"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:81"
     },
     {
       "pin": "PE7",
       "signal": "UART7_RX",
       "config": "UART7",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:77"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:82"
     },
     {
       "pin": "PE9",
       "signal": "UART7_RTS",
       "config": "UART7",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:78"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:83"
     },
     {
       "pin": "PE10",
       "signal": "UART7_CTS",
       "config": "UART7",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:79"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:84"
     },
     {
       "pin": "PA9",
       "signal": "USART1_TX",
       "config": "USART1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:80"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:85"
     },
     {
       "pin": "PA10",
       "signal": "USART1_RX",
       "config": "USART1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:81"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:86"
     },
     {
       "pin": "PE1",
       "signal": "UART8_TX",
       "config": "UART8",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:82"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:87"
     },
     {
       "pin": "PE0",
       "signal": "UART8_RX",
       "config": "UART8",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:83"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:88"
     },
     {
       "pin": "PD8",
       "signal": "USART3_TX",
       "config": "USART3",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:85"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:90"
     },
     {
       "pin": "PD9",
       "signal": "USART3_RX",
       "config": "USART3",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:86"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:91"
     },
     {
       "pin": "PD0",
       "signal": "CAN1_RX",
       "config": "CAN1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:88"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:93"
     },
     {
       "pin": "PD1",
       "signal": "CAN1_TX",
       "config": "CAN1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:89"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:94"
     },
     {
       "pin": "PB5",
       "signal": "CAN2_RX",
       "config": "CAN2",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:90"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:95"
     },
     {
       "pin": "PB6",
       "signal": "CAN2_TX",
       "config": "CAN2",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:91"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:96"
     },
     {
       "pin": "PA8",
       "signal": "GPIO_CAN1_SILENT",
       "config": "OUTPUT PUSHPULL SPEED_LOW LOW GPIO(70)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:93"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:98"
     },
     {
       "pin": "PD7",
       "signal": "GPIO_CAN2_SILENT",
       "config": "OUTPUT PUSHPULL SPEED_LOW LOW GPIO(71)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:94"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:99"
     },
     {
       "pin": "PB14",
       "signal": "TIM1_CH2N",
       "config": "TIM1 PWM(1) GPIO(50)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:97"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:102"
     },
     {
       "pin": "PB15",
       "signal": "TIM1_CH3N",
       "config": "TIM1 PWM(2) GPIO(51)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:98"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:103"
     },
     {
       "pin": "PD13",
       "signal": "TIM4_CH2",
       "config": "TIM4 PWM(3) GPIO(52)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:99"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:104"
     },
     {
       "pin": "PD14",
       "signal": "TIM4_CH3",
       "config": "TIM4 PWM(4) GPIO(53)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:100"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:105"
     },
     {
       "pin": "PD15",
       "signal": "TIM4_CH4",
       "config": "TIM4 PWM(5) GPIO(54)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:101"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:106"
     },
     {
       "pin": "PC6",
       "signal": "TIM8_CH1",
       "config": "TIM8 PWM(6) GPIO(55)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:102"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:107"
     },
     {
       "pin": "PC7",
       "signal": "TIM8_CH2",
       "config": "TIM8 PWM(7) GPIO(56)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:103"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:108"
     },
     {
       "pin": "PA3",
       "signal": "TIM5_CH4",
       "config": "TIM5 PWM(8) GPIO(57)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:104"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:109"
     },
     {
       "pin": "PA2",
       "signal": "TIM5_CH3",
       "config": "TIM5 PWM(9) GPIO(58)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:105"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:110"
     },
     {
       "pin": "PA1",
       "signal": "TIM5_CH2",
       "config": "TIM5 PWM(10) GPIO(59)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:106"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:111"
     },
     {
       "pin": "PA0",
       "signal": "TIM5_CH1",
       "config": "TIM5 PWM(11) GPIO(60)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:107"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:112"
     },
     {
       "pin": "PE6",
       "signal": "TIM15_CH2",
       "config": "TIM15 PWM(12) GPIO(61)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:108"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:113"
     },
     {
       "pin": "PE5",
       "signal": "TIM15_CH1",
       "config": "TIM15 PWM(13) GPIO(62)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:109"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:114"
     },
     {
       "pin": "PB3",
       "signal": "TIM2_CH2",
       "config": "TIM2 RCININT PULLDOWN LOW",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:110"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:115"
     },
     {
       "pin": "PB4",
       "signal": "TIM3_CH1",
       "config": "TIM3 GPIO(77) ALARM",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:112"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:117"
     },
     {
       "pin": "PA15",
       "signal": "HEATER",
       "config": "OUTPUT LOW GPIO(80)",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:115"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:120"
     },
     {
       "pin": "PC8",
       "signal": "SDMMC1_D0",
       "config": "SDMMC1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:122"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:127"
     },
     {
       "pin": "PC9",
       "signal": "SDMMC1_D1",
       "config": "SDMMC1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:123"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:128"
     },
     {
       "pin": "PC10",
       "signal": "SDMMC1_D2",
       "config": "SDMMC1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:124"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:129"
     },
     {
       "pin": "PC11",
       "signal": "SDMMC1_D3",
       "config": "SDMMC1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:125"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:130"
     },
     {
       "pin": "PC12",
       "signal": "SDMMC1_CK",
       "config": "SDMMC1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:126"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:131"
     },
     {
       "pin": "PD2",
       "signal": "SDMMC1_CMD",
       "config": "SDMMC1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:127"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:132"
     }
   ],
   "outputs": [
@@ -468,79 +468,79 @@
       "channel": 1,
       "pin": "PB14",
       "timer": "TIM1_CH2N",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:97"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:102"
     },
     {
       "channel": 2,
       "pin": "PB15",
       "timer": "TIM1_CH3N",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:98"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:103"
     },
     {
       "channel": 3,
       "pin": "PD13",
       "timer": "TIM4_CH2",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:99"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:104"
     },
     {
       "channel": 4,
       "pin": "PD14",
       "timer": "TIM4_CH3",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:100"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:105"
     },
     {
       "channel": 5,
       "pin": "PD15",
       "timer": "TIM4_CH4",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:101"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:106"
     },
     {
       "channel": 6,
       "pin": "PC6",
       "timer": "TIM8_CH1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:102"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:107"
     },
     {
       "channel": 7,
       "pin": "PC7",
       "timer": "TIM8_CH2",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:103"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:108"
     },
     {
       "channel": 8,
       "pin": "PA3",
       "timer": "TIM5_CH4",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:104"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:109"
     },
     {
       "channel": 9,
       "pin": "PA2",
       "timer": "TIM5_CH3",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:105"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:110"
     },
     {
       "channel": 10,
       "pin": "PA1",
       "timer": "TIM5_CH2",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:106"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:111"
     },
     {
       "channel": 11,
       "pin": "PA0",
       "timer": "TIM5_CH1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:107"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:112"
     },
     {
       "channel": 12,
       "pin": "PE6",
       "timer": "TIM15_CH2",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:108"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:113"
     },
     {
       "channel": 13,
       "pin": "PE5",
       "timer": "TIM15_CH1",
-      "source": "ardupilot_hwdef/MyboxH743_mini_v2/hwdef.dat:109"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2/hwdef.dat:114"
     }
   ],
   "voltage_scale": 21.0,

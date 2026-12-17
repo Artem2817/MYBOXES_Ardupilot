@@ -8,8 +8,11 @@ on:
     paths:
       - .github/workflows/firmware-download-site.yml
       - Tools/scripts/build_firmware_site.py
+      - Tools/scripts/build_mybox_reference.py
+      - Tools/scripts/tests/test_build_mybox_reference.py
       - Tools/scripts/tests/test_build_firmware_site.py
       - Tools/scripts/tests/test_firmware_frontend.cjs
+      - Tools/scripts/tests/test_hardware_frontend.cjs
       - Tools/scripts/tests/test_diagnostic_frontend.cjs
       - site/firmware-download/**
   workflow_run:
@@ -51,7 +54,11 @@ jobs:
       - name: Test browser catalog and diagnostic downloads
         run: |
           node Tools/scripts/tests/test_firmware_frontend.cjs
+          node Tools/scripts/tests/test_hardware_frontend.cjs
           node Tools/scripts/tests/test_diagnostic_frontend.cjs
+
+      - name: Check flight hardware reference provenance
+        run: python3 Tools/scripts/build_mybox_reference.py --check
 
       - name: Generate catalog from GitHub Releases
         env:

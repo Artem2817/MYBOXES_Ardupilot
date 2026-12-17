@@ -67,7 +67,7 @@ Press **Run workflow** and select:
 - the MYBOXES revision number, for example `2`;
 - the release channel: `dev`, `beta` or `stable`.
 
-The workflow validates the values and creates the tag automatically:
+Select an unused revision explicitly. The shared `Tools/scripts/check_mybox_release.py` checks the selected source version, existing releases and existing tags before compiling. An API error aborts preflight; it is not treated as an available version. The workflow creates the tag automatically:
 
 - `myboxh743-mini-4.7.1-r2-dev`
 - `myboxh743-pro-4.7.1-r2-beta`
@@ -77,6 +77,8 @@ Mini and Pro always have separate GitHub Releases. The IOMCU stays in the Pro
 release so the H743 and STM32F103 firmware always come from the same source
 commit. Development and beta builds are marked as pre-releases. Stable builds
 are normal GitHub Releases and become the latest stable version.
+
+Each downloaded package is checked against its manifest and SHA-256 before publication.
 
 Published version tags are immutable. If a tag already exists, the workflow
 stops and asks for a higher revision instead of replacing tested firmware.
@@ -99,7 +101,7 @@ third-party boards.
 
 ## Current releases and project ownership
 
-Mini and Pro: 4.7.1 r1 Beta. Mini v2 and Mini v2 Vib: 4.7.1 r2 Dev. No ArduPilot Stable release is currently published. Existing files remain unchanged; promotion requires confirming the tested board and vehicle and retaining identical firmware bytes.
+Snapshot checked on 2026-12-16: Mini v1 4.7.1 r2 Dev; Mini v2 and Mini v2 Vib 4.7.1 r3 Dev; Pro 4.7.1 r1 Beta. Use [GitHub Releases](https://github.com/Artem2817/MYBOXES_Ardupilot/releases) for subsequent versions. No ArduPilot Stable release is currently published. Existing files remain unchanged; promotion requires confirming the tested board and vehicle and retaining identical firmware bytes.
 
 Firmware source: this repository. Site source: site/firmware-download only. INAV source: MYBOXES_INAV, branches inav-9 and inav-10. Diagnostics source: [MYBOXES_Diag](https://github.com/Artem2817/MYBOXES_Diag). Do not copy historical site-source directories over this site.
 
@@ -107,4 +109,4 @@ MYBOX maintenance checks test catalog routing, frontend selection and package in
 
 The packager validates the requested version against all selected vehicle headers before building. --require-clean rejects tracked local changes. Manifests record source version/branch/commit, dirty status, submodules and compiler/container metadata. --verify-only checks every file, size and SHA-256. Repeated packaging in the same owned directory is supported; unrelated files are rejected.
 
-[WSL workspace map](docs/MYBOX-WORKSPACE.ru.md).
+[Project navigation](docs/MYBOX-PROJECT.ru.md) · [Board definitions](CustomBoards/README.md) · [Site maintenance](site/README.md) · [WSL workspace map](docs/MYBOX-WORKSPACE.ru.md).
