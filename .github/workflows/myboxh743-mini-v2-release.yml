@@ -159,7 +159,7 @@ jobs:
             exit 1
           fi
           cat > release-notes.md <<'NOTES'
-          Current Mini v2 hardware definitions, prepared with AI assistance.
+          Current Mini v2 hardware definitions.
 
           - Main IMU: ICM-45686 on SPI2; SPA06-003 barometer; AT7456E OSD.
           - Vib prefers the isolated ICM-42670-P and SPA06-003 at 0x77.

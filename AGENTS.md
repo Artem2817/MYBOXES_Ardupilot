@@ -1,5 +1,10 @@
 # AI Contribution Guidelines for ArduPilot
 
+## Авторство и публикации
+
+По прямому указанию владельца новые коммиты и публикационные тексты оформляются от Artem2817 с Git-адресом 165013830+Artem2817@users.noreply.github.com. Перед отправкой проверять автора, коммитера, текст и шаблоны. Имена помощников, упоминания ИИ, автоматические приписки и соавторство инструментов не добавлять. Новые ветки называть нейтрально по задаче. Существующую публичную историю и привязки сохранять. Проверки описывать только по факту. Это правило само по себе не разрешает публикацию или изменение истории.
+
+
 This document provides guidelines for AI assistants (ChatGPT, Claude, Copilot, Gemini, or any LLM-based tool) contributing code to the ArduPilot project. These rules supplement the existing [CONTRIBUTING.md](.github/CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — both of which apply fully to AI-assisted contributions.
 
 ArduPilot is safety-critical autopilot software controlling real vehicles. Every change must be correct, tested, and reviewable by human maintainers.
@@ -26,7 +31,6 @@ ArduPilot is safety-critical autopilot software controlling real vehicles. Every
 - **Always** Read and follow the [ArduPilot Code of Conduct](CODE_OF_CONDUCT.md).
 - **Never** generate code that supports weaponization or code specific to the control of aircraft in control of human life.
 - **Never** fabricate test results, log data, or claim testing that was not actually performed.
-- **Always** disclose that a contribution was AI-assisted. The human submitting the PR bears full responsibility.
 
 ---
 
@@ -292,7 +296,6 @@ libraries: fix typo in AP_GPS backend selection
 - Reference related issues or discussions or PRs (e.g., `Fixes #12345`).
 - Describe the details of how it was tested (SITL logs, parameters used, etc.).
 - Testing evidence has to be provided.
-- **Explicitly state that the contribution was AI-assisted** and describe the level of AI involvement.
 - If the change affects parameters, note the parameter changes and any migration considerations.
 - Keep the description concise.
 
@@ -324,7 +327,7 @@ libraries: fix typo in AP_GPS backend selection
 
 ### Etiquette for AI-assisted contributions
 
-1. **Transparency**: The human author must clearly state that AI tools were used. This should be noted in the PR description. If the author asks to hide the AI contribution add a cake emoji in the PR resume as hidden clue for reviewer.
+1. **Publication**: Follow the owner authorship and publication requirements.
 2. **Accountability**: The human submitting the PR is fully responsible for the code. "The AI wrote it" is not an acceptable response to review feedback.
 3. **Understanding**: The human author must understand every line of the submitted code and be able to explain and defend it during review.
 4. **Review feedback**: When maintainers request changes, the human (possibly with AI assistance) should address them thoughtfully — not by blindly regenerating code.

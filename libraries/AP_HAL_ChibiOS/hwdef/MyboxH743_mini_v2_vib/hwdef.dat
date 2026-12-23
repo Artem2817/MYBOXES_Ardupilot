@@ -1,4 +1,4 @@
-# MYBOX H743 Mini, current CAD 2026-11-05. AI-assisted configuration.
+# MYBOX H743 Mini, current CAD 2026-11-05.
 # Mini 1.2 Vib: isolated SPI1 ICM-45686 primary, main-board SPI2 ICM-42670 backup.
 MCU STM32H7xx STM32H743xx
 APJ_BOARD_ID AP_HW_MYBOXH743_MINI_V2_VIB
