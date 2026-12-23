@@ -209,7 +209,10 @@ def validate_diagnostics(index: dict[str, Any], repository: str) -> dict[str, An
         raise ValueError("two-board diagnostic protocol required")
     expected = {"MyboxH743_mini", "MyboxH743_mini_v2", "MyboxH743_mini_v2_vib"}
     profiles = index.get("profiles", [])
-    if len(profiles) != 3 or {p.get("profile") for p in profiles} != expected:
+    mini_only = index.get("supported_dut_profiles") == ["v2"]
+    if mini_only:
+        expected = {"MyboxH743_mini_v2"}
+    if len(profiles) != len(expected) or {p.get("profile") for p in profiles} != expected:
         raise ValueError("incomplete diagnostic board matrix")
     base = f"https://github.com/{repository}/releases/download/v{version}/"
     tester = index.get("tester", {})
@@ -226,10 +229,16 @@ def validate_diagnostics(index: dict[str, Any], repository: str) -> dict[str, An
             raise ValueError("invalid diagnostic image version")
         role = "MyboxTester" if row is tester else "MyboxDut"
         expected_file = f'{role}-{row["version"]}-{labels[row["profile"]]}-with-bootloader.hex'
+        if mini_only:
+            role = "Tester" if row is tester else "DUT"
+            expected_file = f'MyboxDiag-{role}-Mini-1.2-{row["version"]}-FULL-with-bootloader.hex'
+            if row.get("bootloader_included") is not True:
+                raise ValueError("diagnostic FULL bootloader required")
         if row["file"] != base + expected_file or (row is not tester and row.get("role") != "dut"):
             raise ValueError("diagnostic image role/profile mismatch")
     application = index.get("application_version", "")
-    if not re.fullmatch(r"\d+\.\d+\.\d+", application) or index["windows_exe"] != base + f"MyboxDiag-{application}-windows-x64.exe":
+    exe_name = f"MyboxDiag-{application}-Mini-1.2-Windows-x64.exe" if mini_only else f"MyboxDiag-{application}-windows-x64.exe"
+    if not re.fullmatch(r"\d+\.\d+\.\d+", application) or index["windows_exe"] != base + exe_name:
         raise ValueError("invalid diagnostic application version")
     return index
 
