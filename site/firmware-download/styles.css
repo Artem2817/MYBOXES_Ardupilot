@@ -283,7 +283,7 @@ summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: -3px; bo
 
 .release-changes { padding: 18px 30px; border-bottom: 1px solid var(--line); background: rgba(71, 125, 210, .055); }
 .release-changes > span { display: block; margin-bottom: 5px; font-size: .875rem; font-weight: 650; color: var(--muted); }
-.release-summary { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+.release-summary { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; white-space: pre-line; }
 @media (max-width: 640px) { .release-changes { padding-inline: 20px; } }
 
 
