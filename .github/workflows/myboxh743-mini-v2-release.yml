@@ -4,6 +4,14 @@ run-name: Mini 1.2 + Vib — DEV ${{ inputs.build_version }}
 on:
   workflow_dispatch:
     inputs:
+      changes_mini12:
+        description: "Public changes on Mini 1.2, 10–4000 characters; no private data"
+        required: true
+        type: string
+      changes_mini12_vib:
+        description: "Public changes on Mini 1.2 Vib, 10–4000 characters; no private data"
+        required: true
+        type: string
       version:
         description: "ArduPilot source version"
         required: true
@@ -79,15 +87,21 @@ jobs:
       - name: Build board firmware
         env:
           SOURCE_VERSION: ${{ inputs.version }}
+          BUILD_VERSION: ${{ inputs.build_version }}
+          CHANGES_MINI12: ${{ inputs.changes_mini12 }}
+          CHANGES_MINI12_VIB: ${{ inputs.changes_mini12_vib }}
           MYBOX_BUILD_CONTAINER: ardupilot/ardupilot-dev-chibios:v0.1.3
           RELEASE_BOARD: ${{ matrix.board }}
           RELEASE_TAG: myboxh743-${{ matrix.variant }}-${{ needs.prepare.outputs.version_label }}
-        run: >-
-          python3 Tools/scripts/build_myboxes_release.py
-          --board "$RELEASE_BOARD"
-          --version "$SOURCE_VERSION"
-          --require-clean
-          --label "$RELEASE_TAG"
+        run: |
+          python3 -c 'import os;from pathlib import Path;key="CHANGES_MINI12_VIB" if os.environ["RELEASE_BOARD"].endswith("_vib") else "CHANGES_MINI12";Path(os.environ["RUNNER_TEMP"],"changes.txt").write_text(os.environ[key],encoding="utf-8")'
+          python3 Tools/scripts/build_myboxes_release.py \
+          --board "$RELEASE_BOARD" \
+          --version "$SOURCE_VERSION" \
+          --build-version "$BUILD_VERSION" \
+          --changes-file "$RUNNER_TEMP/changes.txt" \
+          --require-clean \
+          --label "$RELEASE_TAG" \
           --output-dir "release/$RELEASE_BOARD"
 
       - name: Upload board build result
@@ -162,6 +176,7 @@ jobs:
 
           These builds are compile-validated; hardware and flight validation remain pending.
           NOTES
+          python3 -c 'import json;from pathlib import Path;files=list(Path("release").glob("*-manifest.json"));assert len(files)==1;m=json.loads(files[0].read_text());p=Path("release-notes.md");p.write_text("Что изменилось\n\n"+m["changes"]+"\n\n"+p.read_text(),encoding="utf-8")'
           prerelease_args=()
           if [[ "$IS_PRERELEASE" == "true" ]]; then
             prerelease_args+=(--prerelease)

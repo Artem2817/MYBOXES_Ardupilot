@@ -146,10 +146,26 @@ def catalog(registry):
     }
 
 
+def select_variant(registry, platform, board, vehicle, expected_version=None):
+    validate(registry)
+    rows = [r for r in registry['variants'] if (r['platform'], r['board'], r['vehicle']) == (platform, board, vehicle)]
+    if len(rows) != 1:
+        raise ValueError('Select exactly one supported platform, board and vehicle')
+    row = rows[0]
+    version = row.get('build_version', f'{row["index"]}.0.0')
+    if expected_version and expected_version != version:
+        raise ValueError('The selected build version differs from the request snapshot')
+    return row
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--registry", type=Path, required=True)
-    parser.add_argument("--id", required=True)
+    parser.add_argument("--id", help="Exact immutable ID, or select platform/board/vehicle")
+    parser.add_argument("--platform", choices=tuple(REPOSITORIES))
+    parser.add_argument("--board", choices=('mini-v2', 'mini-v2-vib'))
+    parser.add_argument("--vehicle", choices=('copter', 'plane', 'rover', 'inav'))
+    parser.add_argument("--expected-version", help="Optional displayed semver confirmation")
     parser.add_argument("--from-status", choices=("DEV", "BETA"))
     parser.add_argument("--to", choices=("BETA", "STABLE"), required=True)
     parser.add_argument("--expected-sha256")
@@ -164,21 +180,31 @@ def main():
     try:
         os.close(descriptor)
         registry = json.loads(path.read_text(encoding="utf-8"))
+        if args.id and any((args.platform, args.board, args.vehicle)):
+            raise ValueError('Use an exact ID or the platform/board/vehicle selector')
+        if not args.id and not all((args.platform, args.board, args.vehicle)):
+            raise ValueError('A complete variant selector is required')
         expected_status, expected_digest = args.from_status, args.expected_sha256
         if args.expected_registry_ref:
             if not re.fullmatch(r"[a-f0-9]{40}", args.expected_registry_ref):
                 raise ValueError("Expected a complete request-time Git commit")
             snapshot = json.loads(subprocess.check_output(["git", "show", args.expected_registry_ref + ":site/firmware-download/release-registry.json"], text=True))
             validate(snapshot)
+            if not args.id:
+                args.id = select_variant(snapshot, args.platform, args.board, args.vehicle, args.expected_version)['id']
             selected = [r for r in snapshot["variants"] if r["id"] == args.id]
             if len(selected) != 1:
                 raise ValueError("Unknown request-time variant")
             row = selected[0]
+            if args.expected_version:
+                select_variant(snapshot, row['platform'], row['board'], row['vehicle'], args.expected_version)
             if expected_digest and expected_digest != row["content_sha256"]:
                 raise ValueError("Explicit SHA differs from request snapshot")
             if expected_status and expected_status != row["status"]:
                 raise ValueError("Explicit status differs from request snapshot")
             expected_status, expected_digest = row["status"], row["content_sha256"]
+        if not args.id:
+            args.id = select_variant(registry, args.platform, args.board, args.vehicle, args.expected_version)['id']
         if not expected_status or not expected_digest:
             raise ValueError("A request snapshot or explicit expected status and SHA256 are required")
         promote(registry, args.id, expected_status, args.to, expected_digest, args.reason, actor)

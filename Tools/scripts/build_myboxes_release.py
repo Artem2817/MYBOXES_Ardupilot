@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import json
 import os
 import re
@@ -59,6 +60,19 @@ def sha256(path: Path) -> str:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def publication_metadata(build_version: str | None, changes_file: Path | None) -> dict:
+    if build_version is None:
+        return {}
+    if not re.fullmatch(r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)', build_version):
+        raise ValueError('Invalid semantic build version')
+    if changes_file is None:
+        raise ValueError('A semantic release requires a public --changes-file')
+    text = re.sub(r'<[^>]*>', '', html.unescape(changes_file.read_text(encoding='utf-8'))).strip()
+    if not 10 <= len(text) <= 4000 or any(ord(c) < 32 and c not in '\n\t' for c in text):
+        raise ValueError('Public changes must contain 10–4000 plain text characters')
+    return {'build_version': build_version, 'changes': text}
 
 
 
@@ -155,6 +169,7 @@ def build_board(
     compile_iomcu: bool,
     requested_version: str | None = None,
     require_clean: bool = False,
+    publication: dict | None = None,
 ) -> None:
     hwdef_dir = ROOT / "libraries" / "AP_HAL_ChibiOS" / "hwdef" / board
     if not hwdef_dir.is_dir():
@@ -250,6 +265,7 @@ def build_board(
             for path in files
         ],
     }
+    manifest.update(publication or {})
     manifest_path = output / f"{board}-{label}-manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
@@ -268,6 +284,8 @@ def main() -> None:
     parser.add_argument("--board")
     parser.add_argument("--label")
     parser.add_argument("--version", help="expected version from the selected source")
+    parser.add_argument("--build-version", help="semantic build version, independent of upstream")
+    parser.add_argument("--changes-file", type=Path, help="public description for this board, 10–4000 characters")
     parser.add_argument("--require-clean", action="store_true")
     parser.add_argument("--verify-only", type=Path, help="verify an existing package without compiling")
     parser.add_argument("--output-dir", type=Path)
@@ -284,6 +302,9 @@ def main() -> None:
         return
     if not args.board or not args.label:
         parser.error("--board and --label are required for a build")
+    publication = publication_metadata(args.build_version, args.changes_file)
+    if args.build_version and not args.label.endswith('-dev' + args.build_version):
+        parser.error('label and build_version must identify the same immutable release')
     config = json.loads(TARGETS_FILE.read_text(encoding="utf-8"))
     board_config = config.get("boards", {}).get(args.board)
     if board_config is None:
@@ -299,6 +320,7 @@ def main() -> None:
         compile_iomcu=not args.use_prebuilt_iomcu,
         requested_version=args.version,
         require_clean=args.require_clean,
+        publication=publication,
     )
 
 

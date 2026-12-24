@@ -582,10 +582,10 @@
       "capabilities": {
         "can": false,
         "dshot": true,
-        "escTelemetry": false,
+        "escTelemetry": true,
         "imuReserve": false
       },
-      "content_sha256": "b55c6d9c792fad6494d116392f921e992034002057f9b5a60488f15a48351918",
+      "content_sha256": "22d2a21293cab67e3fb74807a93fb25d911d40809c2ef149f008bafc018cf2c4",
       "build_version": "1.0.0",
       "supersedes": {
         "id": "inav9:mini-v2:inav:dev1-20261224",
@@ -643,10 +643,10 @@
       "capabilities": {
         "can": false,
         "dshot": true,
-        "escTelemetry": false,
-        "imuReserve": false
+        "escTelemetry": true,
+        "imuReserve": true
       },
-      "content_sha256": "dedc816b4fb90ad67d3e6848402aaa7fe2803b748385dde1b21f2275bb8168b3",
+      "content_sha256": "0c8d80e6694a55c9512f2683187c8561bc0e268e7ab15b1dab265043cb499670",
       "build_version": "1.0.0",
       "supersedes": {
         "id": "inav9:mini-v2-vib:inav:dev1-20261224",
@@ -766,9 +766,9 @@
         "can": true,
         "dshot": true,
         "escTelemetry": true,
-        "imuReserve": false
+        "imuReserve": true
       },
-      "content_sha256": "b76435db89bd35606ae91c0a91f5db41e30f77dd69ba1f9b90f6a43076eb8555",
+      "content_sha256": "a1ce9f8095ee11bfa4e8118b1d8bbaddfc3099a4d1bdcf500063063bea779280",
       "build_version": "1.0.0",
       "supersedes": {
         "id": "inav10:mini-v2-vib:inav:dev1-20261224",

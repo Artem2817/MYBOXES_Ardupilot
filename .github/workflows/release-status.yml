@@ -2,21 +2,25 @@ name: Update one firmware status
 on:
   workflow_dispatch:
     inputs:
-      variant_id:
-        description: One exact platform, board, vehicle and build version
+      platform:
+        description: Firmware platform
         required: true
         type: choice
-        options:
-          - ardupilot:mini-v2:copter:dev1-20261224
-          - ardupilot:mini-v2:plane:dev1-20261224
-          - ardupilot:mini-v2:rover:dev1-20261224
-          - ardupilot:mini-v2-vib:copter:dev1-20261224
-          - ardupilot:mini-v2-vib:plane:dev1-20261224
-          - ardupilot:mini-v2-vib:rover:dev1-20261224
-          - inav9:mini-v2:inav:dev1.0.0
-          - inav9:mini-v2-vib:inav:dev1.0.0
-          - inav10:mini-v2:inav:dev1.0.0
-          - inav10:mini-v2-vib:inav:dev1.0.0
+        options: [ardupilot, inav9, inav10]
+      board:
+        description: Board
+        required: true
+        type: choice
+        options: [mini-v2, mini-v2-vib]
+      vehicle:
+        description: Use inav for INAV; otherwise choose the ArduPilot vehicle
+        required: true
+        type: choice
+        options: [inav, copter, plane, rover]
+      expected_version:
+        description: Optional displayed version (for example 1.0.0); exact ID/SHA always pinned to request time
+        required: false
+        type: string
       to_status:
         description: Next verified status
         required: true
@@ -29,7 +33,7 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  group: release-status
+  group: release-registry-write
   cancel-in-progress: false
 jobs:
   update:
@@ -39,18 +43,24 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
+          fetch-depth: 1
       - name: Verify files and update one registry entry
         env:
-          VARIANT_ID: ${{ inputs.variant_id }}
+          PLATFORM: ${{ inputs.platform }}
+          BOARD: ${{ inputs.board }}
+          VEHICLE: ${{ inputs.vehicle }}
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
           TO_STATUS: ${{ inputs.to_status }}
           REQUEST_COMMIT: ${{ github.sha }}
           EVIDENCE: ${{ inputs.reason }}
         run: |
           git config user.name Artem2817
           git config user.email 165013830+Artem2817@users.noreply.github.com
+          git fetch --depth=1 origin "$REQUEST_COMMIT"
           python3 Tools/scripts/release_status.py \
             --registry site/firmware-download/release-registry.json \
-            --id "$VARIANT_ID" --to "$TO_STATUS" \
+            --platform "$PLATFORM" --board "$BOARD" --vehicle "$VEHICLE" \
+            --expected-version "$EXPECTED_VERSION" --to "$TO_STATUS" \
             --expected-registry-ref "$REQUEST_COMMIT" --reason "$EVIDENCE"
           git add -- site/firmware-download/release-registry.json
           git commit -m "catalog: record one verified firmware status transition"
