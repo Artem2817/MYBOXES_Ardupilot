@@ -52,8 +52,8 @@
       }
       const release=selection.release?.board===board?selection.release:null;
       if(release&&board!=='pro'){
-        const modernUsb=selection.firmware==='ardupilot'&&release.version==='4.7.1'&&release.revision>=(board==='mini'?2:3);
-        const modernHeater=board!=='mini'&&(modernUsb||(selection.firmware==='inav'&&
+        const modernUsb=selection.firmware==='ardupilot'&&release.version==='4.7.1'&&(release.generation||release.revision>=(board==='mini'?2:3));
+        const modernHeater=board!=='mini'&&(release.generation||modernUsb||(selection.firmware==='inav'&&
           ((release.version.startsWith('9.')&&release.revision>=17)||(release.version.startsWith('10.')&&release.revision>=19))));
         if(modernUsb||modernHeater)content.append(node('h3','USB и подогрев выбранного выпуска'));
         if(modernUsb){
@@ -61,7 +61,7 @@
           paragraph(`${usbName}: два USB CDC-порта, SERIAL0 и SERIAL6, оба по умолчанию MAVLink2. Физические UART сохраняют прежние номера. Windows может показывать общее имя ArduPilot из установленного драйвера.`);
         }
         if(modernHeater){
-          const sensor=board==='mini-v2'?'основной ICM-45686':'выносной ICM-42670-P';
+          const sensor=board==='mini-v2'?'основной ICM-45686':release.generation?'изолированный ICM-45686':'выносной ICM-42670-P';
           paragraph(selection.firmware==='ardupilot'
             ? `Подогрев: BRD_HEAT_TARG=40 по умолчанию; обратная связь — ${sensor}. Сохранённые параметры не перезаписываются. Если ранее было BRD_HEAT_TARG=-1, задайте 40 в Mission Planner, чтобы включить нагрев.`
             : `Подогрев: mybox_heater_target — 40 °C по умолчанию, 0 отключает нагрев; обратная связь — ${sensor}. Сохранённые настройки не перезаписываются. status показывает температуру, цель и мощность. После изменения ориентации IMU нужна калибровка акселерометра.`);
@@ -73,7 +73,12 @@
       if(board!=='pro'){
         paragraph(board==='mini'?'SERIAL0 USB; SERIAL1 UART7 PE8 TX / PE7 RX (+ RTS PE9 / CTS PE10); SERIAL2 USART2 PD5 TX / PD6 RX (+ RTS PD4 / CTS PD3); SERIAL3 UART4 PB9 TX / PB8 RX; SERIAL4 UART8 PE1 TX / PE0 RX; SERIAL5 USART1 PA9 TX / PA10 RX. RCIN PA3 / TIM2_CH4.':'SERIAL0 USB J6; SERIAL1 USART2 J13 PD5 TX / PD6 RX (+ RTS PD4 / CTS PD3); SERIAL2 UART7 J7 PE8 TX / PE7 RX (+ RTS PE9 / CTS PE10); SERIAL3 USART1 J4 PA9 TX / PA10 RX; SERIAL4 UART8 J11 PE1 TX / PE0 RX; SERIAL5 USART3 J14 PD8 TX / PD9 RX. RCIN J10/1 PB3 / TIM2_CH2.');
         paragraph('АЦП: PC0 напряжение, PC1 ток, PC4 аналоговое давление, PC5 RSSI. Коэффициенты напряжения '+p.voltage_scale+', тока '+p.current_scale+' А/В, давления 2. Коэффициенты из профиля требуют сверки с реальным модулем питания. Встроенного компаса нет; внешние датчики подключаются к соответствующей I²C-шине.');
-        paragraph('IMU: '+p.imus.map(i=>`${i.model}, ${i.spi}, CS ${i.cs}`).join('; ')+'. Барометры: '+p.barometers.map(b=>`${b.model}, ${b.bus}, 0x${b.address.toString(16)}`).join('; ')+'.');
+        const imus=release?.generation&&board==='mini-v2-vib'
+          ? [{model:'ICM-45686, первичная на модуле',spi:'SPI1',cs:'PA4'},
+             {model:'ICM-42670, резервная снизу основной платы',spi:'SPI2',cs:'PB12'}]
+          : p.imus;
+        if(release?.generation)paragraph('Mini 1.2: у GPS2/I²C4 отсутствует штатная подтяжка R20. У Vib нагревательные резисторы установлены только на малом модуле. Фактический адрес второго SPA06 требует проверки.');
+        paragraph('IMU: '+imus.map(i=>`${i.model}, ${i.spi}, CS ${i.cs}`).join('; ')+'. Барометры: '+p.barometers.map(b=>`${b.model}, ${b.bus}, 0x${b.address.toString(16)}`).join('; ')+'.');
       }
       paragraph('Эта справка описывает назначения выводов и заявленные программные возможности. Полный электрический тракт, монтаж и совместимость внешних нагрузок проверяются измерениями.');
       const links=node('p');for(const [label,url] of [['HWDEF ArduPilot',p.ardupilot_source],['Поддержка INAV и DShot',p.inav_source ? 'https://github.com/Artem2817/MYBOXES_INAV/blob/inav-'+selection.line+'/README.ru.md' : null]]){if(!url)continue;const a=node('a',label);a.href=url;a.target='_blank';a.rel='noreferrer';links.append(a,document.createTextNode(' · '));}content.append(links);
