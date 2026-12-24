@@ -105,6 +105,11 @@ assert.equal(model.candidates(variants,{firmware:"ardupilot",board:"mini-v2",veh
  assert.equal(refreshed.generation,"20261224");
 })().catch(error=>{console.error(error);process.exitCode=1;});
 const statusNotes = require(path.join(site, 'release-notes.js'));
+for (const status of ['DEV', 'BETA', 'STABLE']) {
+  assert.equal(model.displayBuild({generation:'20261224', index:1, status}), status + ' 1.0.0');
+  assert.equal(model.displayBuild({build_version:'1.0.1', status}), status + ' 1.0.1');
+}
+assert.ok(model.compare({version:'9.1.0',build_version:'1.0.1'}, {version:'9.1.0',build_version:'1.0.0'}) < 0);
 for (const channel of ['beta', 'stable']) {
   const summary = statusNotes.summary({generation:'20261224', channel, notes:'DEV 1 — новая сборка, идёт проверка.'});
   assert.doesNotMatch(summary, /DEV|идёт проверка|новая сборка/i);

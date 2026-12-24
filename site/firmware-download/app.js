@@ -1,5 +1,4 @@
 const firmwareNames = { ardupilot: "ArduPilot", inav: "INAV" };
-const channelNames = { stable: "Stable", beta: "Beta", dev: "Dev" };
 const state = { ...catalogModel.selectionFromUrl(location.search), catalog: null };
 
 const elements = {
@@ -55,7 +54,7 @@ function updateUrl() {
 }
 
 function releaseLabel(release) {
-  return `${firmwareNames[release.firmware || "ardupilot"]} ${(release.upstream_version || release.version)} · ${release.generation ? "№" : "r"}${release.revision} · ${channelNames[release.channel] || release.channel}`;
+  return `${firmwareNames[release.firmware || "ardupilot"]} ${(release.upstream_version || release.version)} · ${catalogModel.displayBuild(release)}`;
 }
 
 function selectedCandidates() {
@@ -117,11 +116,11 @@ function renderRelease(release) {
   const fragment = elements.template.content.cloneNode(true);
   const card = fragment.querySelector(".release-card");
   const badge = card.querySelector(".channel-badge");
-  badge.textContent = channelNames[release.channel] || release.channel;
+  badge.textContent = catalogModel.displayBuild(release);
   badge.classList.add(release.channel);
   card.querySelector(".release-date").textContent = formatDate(release.published_at);
   const boardName = release.board === "mini" ? "MyboxH743 Mini v1" : release.board_name;
-  card.querySelector(".release-title").textContent = `${boardName} · ${firmwareNames[release.firmware || "ardupilot"]} ${(release.upstream_version || release.version)} · ${release.generation ? "№" : "r"}${release.revision}`;
+  card.querySelector(".release-title").textContent = `${boardName} · ${firmwareNames[release.firmware || "ardupilot"]} ${(release.upstream_version || release.version)}`;
   card.querySelector(".release-tag").textContent = release.tag;
   const summary = release.generation
     ? technicalNotes.summary(release) || 'Описание изменений временно недоступно. Обновите страницу.'

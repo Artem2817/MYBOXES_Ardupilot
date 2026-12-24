@@ -17,6 +17,16 @@ SPEC.loader.exec_module(preflight)
 class ReleasePreflightTests(unittest.TestCase):
     """Exercise pre-build version and immutable-tag checks."""
 
+    def test_semver_builds_have_unique_tags_separate_from_upstream(self):
+        with patch.object(preflight, 'source_version'):
+            for value in ('1.0.0', '1.0.1'):
+                tags, values = preflight.release_values(['MyboxH743_mini_v2'], '4.7.1', '1', 'dev', build_version=value)
+                self.assertEqual(tags, ['myboxh743-mini-v2-4.7.1-dev' + value])
+                self.assertEqual(values['version_label'], '4.7.1-dev' + value)
+            for value, channel in [('01.0.0', 'dev'), ('1.0', 'dev'), ('1.0.1', 'stable')]:
+                with self.assertRaises(ValueError):
+                    preflight.release_values(['MyboxH743_mini_v2'], '4.7.1', '1', channel, build_version=value)
+
     def test_current_dev_generation_does_not_reuse_legacy_tags(self):
         with patch.object(preflight, 'source_version'):
             tags, values = preflight.release_values(['MyboxH743_mini_v2'], '4.7.1', '2', 'dev', '20261224')

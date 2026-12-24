@@ -2,7 +2,7 @@
   "schema": 1,
   "generation": "20261224",
   "variant_count": 10,
-  "published_at": "2026-12-24T09:19:50.014771+00:00",
+  "published_at": "2026-12-24T11:53:37.560548+00:00",
   "variants": [
     {
       "id": "ardupilot:mini-v2:copter:dev1-20261224",
@@ -533,7 +533,7 @@
       "content_sha256": "f3a15c760fdfe12cb1ad11989b61c77a7c0447bcc383b8fbe940b77dc368353e"
     },
     {
-      "id": "inav9:mini-v2:inav:dev1-20261224",
+      "id": "inav9:mini-v2:inav:dev1.0.0",
       "platform": "inav9",
       "board": "mini-v2",
       "vehicle": "inav",
@@ -541,16 +541,16 @@
       "hardware_revision": "Mini 1.2",
       "status": "DEV",
       "history": [],
-      "source_commit": "56362b384bb96d27647360a70f765705aa49faee",
+      "source_commit": "24353865250d9eeea8e0314ceb0f1be99b2c2e4a",
       "version": "9.1.0",
       "upstream_version": "9.1.0",
-      "tag": "myboxh743-mini-v2-9.1.0-dev1-20261224",
+      "tag": "myboxh743-mini-v2-9.1.0-dev1.0.0",
       "files": [
         {
           "name": "SHA256SUMS.txt",
           "size": 97,
-          "sha256": "6cbfc7f164ebfabb6662f5c72e8a0cee6930bbea749cd0adc2ae375eab3655ba",
-          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-dev1-20261224/SHA256SUMS.txt",
+          "sha256": "ce33a4487ecae8665438d7c937f9acbdec9460500edb584819a24306cfad02c2",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-dev1.0.0/SHA256SUMS.txt",
           "format": "txt",
           "component": "metadata",
           "vehicle": null,
@@ -558,9 +558,9 @@
         },
         {
           "name": "inav_9.1.0_MYBOXH743MINIV2.hex",
-          "size": 1816441,
-          "sha256": "089f3b06ffbb48d5923f98a5ceb685e07ee07f552384ef6e8938968f2f357231",
-          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-dev1-20261224/inav_9.1.0_MYBOXH743MINIV2.hex",
+          "size": 1816621,
+          "sha256": "1241fce8621268a7c79ec995c4cbf3014e2d0d1997854b140a1e3ebcfdbcc071",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-dev1.0.0/inav_9.1.0_MYBOXH743MINIV2.hex",
           "format": "hex",
           "component": "firmware",
           "vehicle": null,
@@ -568,16 +568,16 @@
         },
         {
           "name": "manifest.json",
-          "size": 1320,
-          "sha256": "6f1f6e8bed6048bb5aa37a6cf8f1678e78282f96f012af9894aee679a70f069c",
-          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-dev1-20261224/manifest.json",
+          "size": 1339,
+          "sha256": "d55c8a2131a43cd34a163231b98b9dbc6fb613a7a9b46f75bbc6a6704b4a140b",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-dev1.0.0/manifest.json",
           "format": "json",
           "component": "metadata",
           "vehicle": null,
           "with_bootloader": false
         }
       ],
-      "notes": "DEV 1 — новая сборка, идёт проверка. Configurator 9. Самозапускаемый INAV с 0x08000000, без отдельного загрузчика ArduPilot.",
+      "notes": "Configurator 9.1. Самозапускаемый INAV с 0x08000000, без отдельного загрузчика ArduPilot; запись заменяет его. Сектор конфигурации 0x08020000–0x0803FFFF исключён из HEX.",
       "hardware_tested": false,
       "capabilities": {
         "can": false,
@@ -585,10 +585,16 @@
         "escTelemetry": false,
         "imuReserve": false
       },
-      "content_sha256": "81677be17f1ea1189ccbc64f23298afefb2cab03b7431313f53bdacced2960af"
+      "content_sha256": "b55c6d9c792fad6494d116392f921e992034002057f9b5a60488f15a48351918",
+      "build_version": "1.0.0",
+      "supersedes": {
+        "id": "inav9:mini-v2:inav:dev1-20261224",
+        "tag": "myboxh743-mini-v2-9.1.0-dev1-20261224",
+        "content_sha256": "81677be17f1ea1189ccbc64f23298afefb2cab03b7431313f53bdacced2960af"
+      }
     },
     {
-      "id": "inav9:mini-v2-vib:inav:dev1-20261224",
+      "id": "inav9:mini-v2-vib:inav:dev1.0.0",
       "platform": "inav9",
       "board": "mini-v2-vib",
       "vehicle": "inav",
@@ -596,16 +602,16 @@
       "hardware_revision": "Mini 1.2 Vib",
       "status": "DEV",
       "history": [],
-      "source_commit": "56362b384bb96d27647360a70f765705aa49faee",
+      "source_commit": "24353865250d9eeea8e0314ceb0f1be99b2c2e4a",
       "version": "9.1.0",
       "upstream_version": "9.1.0",
-      "tag": "myboxh743-mini-v2-vib-9.1.0-dev1-20261224",
+      "tag": "myboxh743-mini-v2-vib-9.1.0-dev1.0.0",
       "files": [
         {
           "name": "SHA256SUMS.txt",
           "size": 106,
-          "sha256": "d301223245db7a1ffc7aead43c3b818f096f1f00e94680432730b97e61befa53",
-          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-dev1-20261224/SHA256SUMS.txt",
+          "sha256": "6472a9ed692751ce4a248390f2a9d2863dc9995a070276c404f215584d443f63",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-dev1.0.0/SHA256SUMS.txt",
           "format": "txt",
           "component": "metadata",
           "vehicle": null,
@@ -613,9 +619,9 @@
         },
         {
           "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
-          "size": 1831640,
-          "sha256": "1bd44a788dc86a35aa1455549249271cf262d25d7c6ed395ccb538c258da22b2",
-          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-dev1-20261224/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 1832061,
+          "sha256": "a3413338a58b6578db7fd7372aeb0156d00f7fd9012308d4b489f0405bc99501",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-dev1.0.0/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
           "format": "hex",
           "component": "firmware",
           "vehicle": null,
@@ -623,16 +629,16 @@
         },
         {
           "name": "manifest.json",
-          "size": 1350,
-          "sha256": "08c983cf9c53ee083446379d2fe5ed3187a9ea2ff2e77fef58618dad5f4f5aaf",
-          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-dev1-20261224/manifest.json",
+          "size": 1369,
+          "sha256": "339b0a321dbdbf417a3e759be2b44b15bd580dfd3380f81845ae2cf88ce9664f",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-dev1.0.0/manifest.json",
           "format": "json",
           "component": "metadata",
           "vehicle": null,
           "with_bootloader": false
         }
       ],
-      "notes": "DEV 1 — новая сборка, идёт проверка. Configurator 9. Самозапускаемый INAV с 0x08000000, без отдельного загрузчика ArduPilot.",
+      "notes": "Configurator 9.1. Самозапускаемый INAV с 0x08000000, без отдельного загрузчика ArduPilot; запись заменяет его. Сектор конфигурации 0x08020000–0x0803FFFF исключён из HEX.",
       "hardware_tested": false,
       "capabilities": {
         "can": false,
@@ -640,10 +646,16 @@
         "escTelemetry": false,
         "imuReserve": false
       },
-      "content_sha256": "00b905621b18123cb19dcf0cce660b34e8ac803d8932432dc2d6c3323912c111"
+      "content_sha256": "dedc816b4fb90ad67d3e6848402aaa7fe2803b748385dde1b21f2275bb8168b3",
+      "build_version": "1.0.0",
+      "supersedes": {
+        "id": "inav9:mini-v2-vib:inav:dev1-20261224",
+        "tag": "myboxh743-mini-v2-vib-9.1.0-dev1-20261224",
+        "content_sha256": "00b905621b18123cb19dcf0cce660b34e8ac803d8932432dc2d6c3323912c111"
+      }
     },
     {
-      "id": "inav10:mini-v2:inav:dev1-20261224",
+      "id": "inav10:mini-v2:inav:dev1.0.0",
       "platform": "inav10",
       "board": "mini-v2",
       "vehicle": "inav",
@@ -651,16 +663,16 @@
       "hardware_revision": "Mini 1.2",
       "status": "DEV",
       "history": [],
-      "source_commit": "609a38e64b83cdf0325f8f01cfbbf1f444643e3a",
+      "source_commit": "baccf610acd210de035770ac2d6ce8e9fceb3c8a",
       "version": "10.0.0",
       "upstream_version": "10.0.0-rc2",
-      "tag": "myboxh743-mini-v2-10.0.0-dev1-20261224",
+      "tag": "myboxh743-mini-v2-10.0.0-dev1.0.0",
       "files": [
         {
           "name": "SHA256SUMS.txt",
           "size": 98,
-          "sha256": "fb963ba4d5c947f74aebc71fe0ab6bb778f75a8d68a7d14e18091404c0d4162e",
-          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-dev1-20261224/SHA256SUMS.txt",
+          "sha256": "45c2ae68b7d6996342d6d4c2cc1dcc118ca52136e6f31df9b83b32ec8a4fb338",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-dev1.0.0/SHA256SUMS.txt",
           "format": "txt",
           "component": "metadata",
           "vehicle": null,
@@ -668,9 +680,9 @@
         },
         {
           "name": "inav_10.0.0_MYBOXH743MINIV2.hex",
-          "size": 2194197,
-          "sha256": "ea5d67104000c0b9abbc7a3fe6772d472402926f6f2e2a83e0b4ee73f845a273",
-          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-dev1-20261224/inav_10.0.0_MYBOXH743MINIV2.hex",
+          "size": 2194271,
+          "sha256": "d714c54a98e08a615b1f7beb72aa9a2635c7b4f2e40e54d582db3f356497b8b0",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-dev1.0.0/inav_10.0.0_MYBOXH743MINIV2.hex",
           "format": "hex",
           "component": "firmware",
           "vehicle": null,
@@ -678,16 +690,16 @@
         },
         {
           "name": "manifest.json",
-          "size": 1337,
-          "sha256": "b37859893b1abba5c0277f1a6557c6851fcb9e3597ebf2649193574d8d27db1a",
-          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-dev1-20261224/manifest.json",
+          "size": 1356,
+          "sha256": "3f0f9b012cdc42da961890f7fe9e12210d2679f13509fb8f845a088828142b8a",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-dev1.0.0/manifest.json",
           "format": "json",
           "component": "metadata",
           "vehicle": null,
           "with_bootloader": false
         }
       ],
-      "notes": "DEV 1 — новая сборка, идёт проверка. Configurator 10. Самозапускаемый INAV с 0x08000000, без отдельного загрузчика ArduPilot.",
+      "notes": "Configurator 10.0. Самозапускаемый INAV с 0x08000000, без отдельного загрузчика ArduPilot; запись заменяет его. Сектор конфигурации 0x08020000–0x0803FFFF исключён из HEX.",
       "hardware_tested": false,
       "capabilities": {
         "can": true,
@@ -695,10 +707,16 @@
         "escTelemetry": true,
         "imuReserve": false
       },
-      "content_sha256": "d238571560512f5904220b52c5a8fc98581e45ab98a13780b46b5d6c2c2c85e1"
+      "content_sha256": "816899de10b48965a4b0167f7f108bcd4ab5874edb6ea7259deae681ac371835",
+      "build_version": "1.0.0",
+      "supersedes": {
+        "id": "inav10:mini-v2:inav:dev1-20261224",
+        "tag": "myboxh743-mini-v2-10.0.0-dev1-20261224",
+        "content_sha256": "d238571560512f5904220b52c5a8fc98581e45ab98a13780b46b5d6c2c2c85e1"
+      }
     },
     {
-      "id": "inav10:mini-v2-vib:inav:dev1-20261224",
+      "id": "inav10:mini-v2-vib:inav:dev1.0.0",
       "platform": "inav10",
       "board": "mini-v2-vib",
       "vehicle": "inav",
@@ -706,16 +724,16 @@
       "hardware_revision": "Mini 1.2 Vib",
       "status": "DEV",
       "history": [],
-      "source_commit": "609a38e64b83cdf0325f8f01cfbbf1f444643e3a",
+      "source_commit": "baccf610acd210de035770ac2d6ce8e9fceb3c8a",
       "version": "10.0.0",
       "upstream_version": "10.0.0-rc2",
-      "tag": "myboxh743-mini-v2-vib-10.0.0-dev1-20261224",
+      "tag": "myboxh743-mini-v2-vib-10.0.0-dev1.0.0",
       "files": [
         {
           "name": "SHA256SUMS.txt",
           "size": 107,
-          "sha256": "d19f6111e0af4bdc747cc2191d60414365027770d222b8cbe5ee8726a0621e1c",
-          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-dev1-20261224/SHA256SUMS.txt",
+          "sha256": "949376b79231a4016b32456dd24752d767c296bbbad75f529c99bafdda2dc366",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-dev1.0.0/SHA256SUMS.txt",
           "format": "txt",
           "component": "metadata",
           "vehicle": null,
@@ -723,9 +741,9 @@
         },
         {
           "name": "inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex",
-          "size": 2210627,
-          "sha256": "8338ff18c038819132329ab0cde6a6040256247decdfed8e6bb82c2b7dbeaeb3",
-          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-dev1-20261224/inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 2211318,
+          "sha256": "0584334b6b6a59e56ca6627bdeac5709fbfaa75ef3cb7c233db9e02efa8eb846",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-dev1.0.0/inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex",
           "format": "hex",
           "component": "firmware",
           "vehicle": null,
@@ -733,16 +751,16 @@
         },
         {
           "name": "manifest.json",
-          "size": 1367,
-          "sha256": "91e6a7661e84e9398b6ce20a9c0b6517f7ece5158aea48b9d5a57d4f458cfd96",
-          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-dev1-20261224/manifest.json",
+          "size": 1386,
+          "sha256": "1e98cf4cadac324be12c1135a8c02a3f2148fed38a024f479cbf0527443b7d62",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-dev1.0.0/manifest.json",
           "format": "json",
           "component": "metadata",
           "vehicle": null,
           "with_bootloader": false
         }
       ],
-      "notes": "DEV 1 — новая сборка, идёт проверка. Configurator 10. Самозапускаемый INAV с 0x08000000, без отдельного загрузчика ArduPilot.",
+      "notes": "Configurator 10.0. Самозапускаемый INAV с 0x08000000, без отдельного загрузчика ArduPilot; запись заменяет его. Сектор конфигурации 0x08020000–0x0803FFFF исключён из HEX.",
       "hardware_tested": false,
       "capabilities": {
         "can": true,
@@ -750,7 +768,13 @@
         "escTelemetry": true,
         "imuReserve": false
       },
-      "content_sha256": "068ed6231efc4b304ff3596f18ebad00bbe26e2e54015555044d97651fdbb01b"
+      "content_sha256": "b76435db89bd35606ae91c0a91f5db41e30f77dd69ba1f9b90f6a43076eb8555",
+      "build_version": "1.0.0",
+      "supersedes": {
+        "id": "inav10:mini-v2-vib:inav:dev1-20261224",
+        "tag": "myboxh743-mini-v2-vib-10.0.0-dev1-20261224",
+        "content_sha256": "068ed6231efc4b304ff3596f18ebad00bbe26e2e54015555044d97651fdbb01b"
+      }
     }
   ]
 }

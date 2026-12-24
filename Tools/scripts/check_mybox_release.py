@@ -13,7 +13,7 @@ from urllib.parse import quote
 from build_myboxes_release import TARGETS_FILE, source_version
 
 
-def release_values(boards, version, revision, channel, generation=None):
+def release_values(boards, version, revision, channel, generation=None, build_version=None):
     """Validate boards and source versions and form release labels."""
     if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version):
         raise ValueError('Version must look like 4.7.1')
@@ -32,11 +32,17 @@ def release_values(boards, version, revision, channel, generation=None):
         if not re.fullmatch(r'[0-9]{8}', generation) or channel != 'dev':
             raise ValueError('The current generation creates DEV releases only')
         label = f'{version}-dev{revision}-{generation}'
+    if build_version is not None:
+        if not re.fullmatch(r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)', build_version) or channel != 'dev':
+            raise ValueError('A new semantic build version creates an immutable DEV release only')
+        label = f'{version}-dev{build_version}'
     tags = ['myboxh743-' + board.removeprefix('MyboxH743_').replace('_', '-') + '-' + label
             for board in boards]
     values = {'version_label': label, 'prerelease': str(channel != 'stable').lower()}
     if len(boards) == 1:
         values.update(tag=tags[0], title=f'{boards[0]} {version}-r{revision} ({channel})')
+        if build_version:
+            values['title'] = f'{boards[0]} DEV {build_version} · ArduPilot {version}'
     return tags, values
 
 
@@ -67,12 +73,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--boards', nargs='+', required=True)
     parser.add_argument('--version', required=True)
-    parser.add_argument('--revision', required=True)
+    parser.add_argument('--revision', default='1', help='Legacy release index; new releases use --build-version')
+    parser.add_argument('--build-version', help='Build semver, independent of upstream version, for example 1.0.1')
     parser.add_argument('--generation', help='Independent DEV generation, eight digits')
     parser.add_argument('--channel', choices=('dev', 'beta', 'stable'), default='dev')
     parser.add_argument('--repository', default=os.environ.get('GITHUB_REPOSITORY', ''))
     args = parser.parse_args()
-    tags, values = release_values(args.boards, args.version, args.revision, args.channel, args.generation)
+    tags, values = release_values(args.boards, args.version, args.revision, args.channel, args.generation, args.build_version)
     check_available(args.repository, tags, os.environ.get('GH_TOKEN', ''))
     if os.environ.get('GITHUB_OUTPUT'):
         with Path(os.environ['GITHUB_OUTPUT']).open('a', encoding='utf-8') as output:

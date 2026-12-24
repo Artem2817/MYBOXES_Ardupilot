@@ -1,5 +1,5 @@
 name: Build MyboxH743 Mini v2 release
-run-name: Mini 1.2 + Vib — DEV ${{ inputs.revision }} / ${{ inputs.generation }}
+run-name: Mini 1.2 + Vib — DEV ${{ inputs.build_version }}
 
 on:
   workflow_dispatch:
@@ -9,20 +9,10 @@ on:
         required: true
         default: "4.7.1"
         type: string
-      revision:
-        description: "MYBOXES release revision number"
+      build_version:
+        description: "Build semver, separate from ArduPilot (for example 1.0.1)"
         required: true
-        type: string
-      channel:
-        description: Current cycle publishes DEV only
-        required: true
-        default: dev
-        type: choice
-        options: [dev]
-      generation:
-        description: Independent DEV generation
-        required: true
-        default: "20261224"
+        default: "1.0.1"
         type: string
 
 permissions:
@@ -50,16 +40,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
-          REVISION: ${{ inputs.revision }}
-          CHANNEL: ${{ inputs.channel }}
-          GENERATION: ${{ inputs.generation }}
+          BUILD_VERSION: ${{ inputs.build_version }}
+          CHANNEL: dev
         run: >-
           python3 Tools/scripts/check_mybox_release.py
           --boards MyboxH743_mini_v2 MyboxH743_mini_v2_vib
           --version "$VERSION"
-          --revision "$REVISION"
+          --build-version "$BUILD_VERSION"
           --channel "$CHANNEL"
-          --generation "$GENERATION"
 
   build:
     name: Build ${{ matrix.board }} Copter, Plane and Rover
@@ -129,7 +117,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       RELEASE_TAG: myboxh743-${{ matrix.variant }}-${{ needs.prepare.outputs.version_label }}
-      RELEASE_TITLE: ${{ matrix.title }} ${{ needs.prepare.outputs.version_label }}
+      RELEASE_TITLE: ${{ matrix.title }} · DEV ${{ inputs.build_version }} · ArduPilot ${{ inputs.version }}
       IS_PRERELEASE: ${{ needs.prepare.outputs.is_prerelease }}
     steps:
       - name: Download board firmware files
@@ -156,7 +144,7 @@ jobs:
             exit 1
           fi
           if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Release $RELEASE_TAG already exists. Increase the revision." >&2
+            echo "Release $RELEASE_TAG already exists. Choose a new semantic build version." >&2
             exit 1
           fi
           cat > release-notes.md <<'NOTES'

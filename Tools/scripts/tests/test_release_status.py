@@ -9,6 +9,26 @@ SPEC.loader.exec_module(STATUS)
 
 
 class ReleaseStatusTests(unittest.TestCase):
+    def test_semver_has_distinct_id_and_preserves_binary_set_on_promotion(self):
+        for version in ("1.0.0", "1.0.1"):
+            self.setUp()
+            self.row["build_version"] = version
+            self.row["id"] = f"inav9:mini-v2:inav:dev{version}"
+            self.row["tag"] = f"myboxh743-mini-v2-9.1.0-dev{version}"
+            self.row["files"][0]["url"] = f'https://github.com/Artem2817/MYBOXES_INAV/releases/download/{self.row["tag"]}/firmware.hex'
+            self.row["content_sha256"] = STATUS.content_digest(self.row)
+            before = copy.deepcopy(self.row)
+            self.promote()
+            self.promote("STABLE", "BETA")
+            self.assertEqual(self.row["build_version"], version)
+            for key in ("id", "tag", "source_commit", "files", "content_sha256"):
+                self.assertEqual(self.row[key], before[key])
+        for value in ("1.0", "01.0.0", "1.0.0-dev", "1.0.0\n"):
+            self.row["build_version"] = value
+            self.row["content_sha256"] = STATUS.content_digest(self.row)
+            with self.assertRaises(ValueError):
+                STATUS.validate(self.registry)
+
     def setUp(self):
         row = dict(id="inav9:mini-v2:inav:dev1-20261224", platform="inav9", board="mini-v2", vehicle="inav", index=1,
                    hardware_revision="Mini 1.2", status="DEV", history=[], source_commit="a" * 40,

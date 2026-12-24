@@ -6,14 +6,18 @@ GitHub Pages публикует его как release-registry.json и прои�
 
 Один variants[] соответствует одной платформе, плате, типу аппарата и индексу.
 Платформы ardupilot, inav9, inav10. Платы mini-v2, mini-v2-vib. Для ArduPilot vehicle copter/plane/rover, для INAV vehicle inav.
-ID имеет вид platform:board:vehicle:dev1-20261224. Все 10 начинаются с DEV.
+Новые INAV имеют build_version (semver, сейчас 1.0.0), ID platform:board:vehicle:dev1.0.0 и тег myboxh743-board-UPSTREAM-dev1.0.0.
+Шесть существующих ArduPilot сохраняют ID platform:board:vehicle:dev1-20261224 и content_sha256. Их версия для отображения — index.0.0.
+Общий формат для пользователя: STATUS + пробел + (build_version либо index.0.0): DEV 1.0.0, BETA 1.0.0, STABLE 1.0.0.
+upstream_version/version обозначают основу и не являются номером нашей сборки. Для следующих выпусков допустима 1.0.1 и далее.
+Новые INAV заменяют активные записи старого DEV 1 явным новым ID, URL и SHA; supersedes хранит прежние id, tag и content_sha256. Старые файлы и теги доступны по старым URL.
 source_commit, tag и files[] неизменны при повышении. У ArduPilot HEX, APJ и BIN одного типа аппарата составляют один вариант.
 files[] содержит точные URL, size и sha256. content_sha256 — SHA256 канонического JSON всех полей варианта, кроме status, history и content_sha256.
 JSON сериализуется с sort_keys=true, separators=(',', ':'), ensure_ascii=false, кодировка UTF-8.
 
 Статусы DEV — новая сборка, идёт проверка; BETA — частично проверена; STABLE — полностью отлётана.
 Цвета DEV оранжевый, BETA голубой, STABLE зелёный. Автоматического повышения нет.
-Переходы только DEV→BETA→STABLE, по одному точному ID. Тег DEV 1 и SHA файлов остаются прежними.
+Переходы только DEV→BETA→STABLE, по одному точному ID. Тег и SHA файлов остаются прежними при повышении статуса.
 history[] хранит from, to, actor, at UTC, reason и content_sha256.
 
 Для изменения используйте ручной workflow Update one firmware status от Artem2817 либо команду:

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       variant_id:
-        description: One platform, board, vehicle and DEV index
+        description: One exact platform, board, vehicle and build version
         required: true
         type: choice
         options:
@@ -13,10 +13,10 @@ on:
           - ardupilot:mini-v2-vib:copter:dev1-20261224
           - ardupilot:mini-v2-vib:plane:dev1-20261224
           - ardupilot:mini-v2-vib:rover:dev1-20261224
-          - inav9:mini-v2:inav:dev1-20261224
-          - inav9:mini-v2-vib:inav:dev1-20261224
-          - inav10:mini-v2:inav:dev1-20261224
-          - inav10:mini-v2-vib:inav:dev1-20261224
+          - inav9:mini-v2:inav:dev1.0.0
+          - inav9:mini-v2-vib:inav:dev1.0.0
+          - inav10:mini-v2:inav:dev1.0.0
+          - inav10:mini-v2-vib:inav:dev1.0.0
       to_status:
         description: Next verified status
         required: true

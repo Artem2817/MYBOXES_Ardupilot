@@ -1,7 +1,18 @@
 /* Selection and compatibility rules shared by the UI and regression tests. */
 const catalogModel = (() => {
   const rank = { stable: 3, beta: 2, dev: 1 };
+  function displayBuild(release) {
+    const status = (release.status || release.channel || 'dev').toUpperCase();
+    return release.generation || release.build_version
+      ? `${status} ${release.build_version || (release.index || release.revision) + '.0.0'}`
+      : `r${release.revision} · ${status}`;
+  }
   function compare(a, b) {
+    if (a.build_version || b.build_version) {
+      const av = (a.build_version || `${a.index || a.revision}.0.0`).split('.').map(Number);
+      const bv = (b.build_version || `${b.index || b.revision}.0.0`).split('.').map(Number);
+      for (let i = 0; i < 3; i++) if (av[i] !== bv[i]) return bv[i] - av[i];
+    }
     const av = [...a.version.split(".").map(Number), a.revision];
     const bv = [...b.version.split(".").map(Number), b.revision];
     for (let i = 0; i < av.length; i++) if (av[i] !== bv[i]) return bv[i] - av[i];
@@ -51,6 +62,6 @@ const catalogModel = (() => {
     if (selection.version !== "latest") params.set("version", selection.version);
     return params;
   }
-  return { candidates, capabilities, compare, isArchived, selectionFromUrl, urlParams };
+  return { candidates, capabilities, compare, displayBuild, isArchived, selectionFromUrl, urlParams };
 })();
 if (typeof module !== "undefined") module.exports = catalogModel;

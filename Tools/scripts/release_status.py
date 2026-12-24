@@ -30,13 +30,17 @@ def validate(registry):
     ids = set()
     for row in registry["variants"]:
         platform, board, vehicle = row["platform"], row["board"], row["vehicle"]
-        expected = f'{platform}:{board}:{vehicle}:dev{row["index"]}-{registry["generation"]}'
+        build_version = row.get("build_version")
+        if build_version is not None and not re.fullmatch(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)", build_version):
+            raise ValueError("Invalid build semantic version")
+        suffix = f'dev{build_version}' if build_version else f'dev{row["index"]}-{registry["generation"]}'
+        expected = f'{platform}:{board}:{vehicle}:{suffix}'
         if row["id"] != expected or expected in ids or platform not in REPOSITORIES:
             raise ValueError("Duplicate or mismatched variant identity")
         ids.add(expected)
         if not isinstance(row["index"], int) or row["index"] < 1:
             raise ValueError("Invalid DEV index")
-        expected_tag = f'myboxh743-{board}-{row["version"]}-dev{row["index"]}-{registry["generation"]}'
+        expected_tag = f'myboxh743-{board}-{row["version"]}-{suffix}'
         if row["tag"] != expected_tag:
             raise ValueError("Release tag does not match the model and generation")
         if platform in ("inav9", "inav10") and not row["version"].startswith(platform[4:] + "."):
