@@ -22,6 +22,9 @@
 #include <AP_Logger/AP_Logger.h>
 #include <GCS_MAVLink/GCS.h>
 #include "AP_BoardConfig.h"
+#if defined(MYBOX_VIB_HEATER_SAFETY)
+#include <AP_AHRS/AP_AHRS.h>
+#endif
 
 #if HAL_HAVE_IMU_HEATER
 
@@ -33,6 +36,14 @@ extern const AP_HAL::HAL& hal;
 
 void AP_BoardConfig::set_imu_temp(float current)
 {
+#if defined(MYBOX_VIB_HEATER_SAFETY)
+    WITH_SEMAPHORE(mybox_heater_sem);
+    if (heater.imu_target_temperature < 0 || mybox_vib_heater_reason_locked() != MyboxVibHeaterGuard::Reason::Ready) {
+        mybox_vib_heater_off();
+        return;
+    }
+    current = mybox_heater_guard.temperature();
+#endif
     int8_t target = heater.imu_target_temperature.get();
     // pass to HAL for Linux
     hal.util->set_imu_target_temp((int8_t *)&heater.imu_target_temperature);
@@ -123,6 +134,66 @@ void AP_BoardConfig::set_imu_temp(float current)
     }
 #endif
 }
+
+#if defined(MYBOX_VIB_HEATER_SAFETY)
+void AP_BoardConfig::mybox_vib_heater_init()
+{
+    mybox_vib_heater_off();
+    // Independent of the INS temperature callback and the main-loop rate.
+    hal.scheduler->register_timer_process(FUNCTOR_BIND_MEMBER(&AP_BoardConfig::mybox_vib_heater_check, void));
+}
+
+MyboxVibHeaterGuard::Reason AP_BoardConfig::mybox_vib_heater_reason_locked() const
+{
+    const AP_AHRS *ahrs = AP_AHRS::get_singleton();
+    return mybox_heater_guard.reason(AP_HAL::millis(), ahrs != nullptr,
+        ahrs ? ahrs->get_primary_gyro_index() : 0,
+        ahrs ? ahrs->get_primary_accel_index() : 0);
+}
+
+uint8_t AP_BoardConfig::mybox_vib_heater_reason() const
+{
+    WITH_SEMAPHORE(mybox_heater_sem);
+    return uint8_t(mybox_vib_heater_reason_locked());
+}
+
+void AP_BoardConfig::mybox_vib_heater_off()
+{
+    heater.output = 0;
+    heater.sum = 0;
+    heater.count = 0;
+    heater.last_update_ms = 0;
+    heater.pi_controller.reset();
+    hal.gpio->write(HAL_HEATER_GPIO_PIN, !HAL_HEATER_GPIO_ON);
+}
+
+void AP_BoardConfig::mybox_vib_heater_check()
+{
+    WITH_SEMAPHORE(mybox_heater_sem);
+    const uint32_t now = AP_HAL::millis();
+    if (uint32_t(now - mybox_heater_last_check_ms) < 10U) {
+        return;
+    }
+    mybox_heater_last_check_ms = now;
+    if (heater.imu_target_temperature < 0 || mybox_vib_heater_reason_locked() != MyboxVibHeaterGuard::Reason::Ready) {
+        mybox_vib_heater_off();
+    }
+}
+
+void AP_BoardConfig::mybox_vib_temperature(uint8_t gyro, uint8_t accel, uint32_t gyro_id, uint32_t accel_id,
+                                        float temperature, uint32_t acquired_ms, bool sample_valid, bool healthy)
+{
+    bool updated;
+    {
+        WITH_SEMAPHORE(mybox_heater_sem);
+        updated = mybox_heater_guard.observe(AP_HAL::millis(), gyro, accel, gyro_id, accel_id,
+            temperature, acquired_ms, sample_valid, healthy);
+    }
+    if (updated) {
+        set_imu_temp(temperature);
+    }
+}
+#endif
 
 // getter for current temperature, return false if heater disabled
 bool AP_BoardConfig::get_board_heater_temperature(float &temperature) const

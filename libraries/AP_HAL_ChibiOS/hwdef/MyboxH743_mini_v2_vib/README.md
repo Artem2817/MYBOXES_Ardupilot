@@ -4,16 +4,32 @@ Mini 1.2 Vib production main PCB: MYBOX_H743 MINI at cbc62c2a53b8e8c3570b72843d0
 Isolated module: KRESTOVAYA_PECHAT_PCB main at 95410672541e15a79947c4002855f85851204b5a.
 
 IMU0 is the upper isolated ICM-45686 on SPI1, CS PA4. IMU1 is the lower main-board backup ICM-42670 on SPI2, CS PB12.
-Main IMU orientation is preserved as ROTATION_NONE from the existing Mini configuration.
+Upper IMU uses ROTATION_PITCH_180 (-X,+Y,-Z); lower IMU keeps ROTATION_NONE.
+The opposite PCB sides and aligned FPC account for the relative rotation.
+TDK DS-000577 p.51 and DS-000451 p.36 define the same package-axis convention.
+The normal Invensensev3 driver and AP_Math rotation apply to gyro and accelerometer.
 SPA06-003 uses the SPL06 driver, main I2C1/0x76 and module I2C1/0x77.
 EK3_IMU_MASK=3 enables both IMU lanes; EK3_PRIMARY=0 selects the first enabled lane, isolated IMU0, at startup.
 BARO_PRIMARY=1 is unchanged: barometer 0 is main-board I2C1/0x76; barometer 1 is module I2C1/0x77.
 The module address still requires physical confirmation; IMU order does not determine barometer order.
 Both IMUs remain enabled in EKF3 so normal lane switching is available.
-Verify the isolated IMU orientation before using this configuration in flight.
+After changing the upper orientation, recalibrate with the actual board mounting and verify all six directions on both IMUs before flight.
 AT7456E uses the MAX7456-compatible OSD driver on SPI4.
 
-Main-board heater resistors are not populated. Only the module is heated; feedback is IMU0.
+Main-board heater resistors are not populated. Only the module is heated.
+Heater permission follows the physical SPI1/DEVID2 ICM-45686 ID (0x003B020A),
+not a slot number which could be reassigned when the upper sensor is absent.
+The stock AP PI controller, INS, AHRS/EKF selection, arming and saved parameters remain in charge.
+Only this Vib profile adds a PA15 output limiter: unhealthy/disabled physical upper source,
+invalid temperature, stock selection of another gyro/accelerometer, or stale data forces LOW and resets PI.
+Both normal and high-resolution FIFO acquisition paths timestamp accepted valid temperatures;
+repeated publication of cached temperature does not extend the 500 ms freshness limit.
+An independent 10 ms periodic check works even when temperature callbacks stop.
+Before EKF initialisation the first healthy physical upper sample can warm normally;
+a cold start with only the lower IMU cannot heat. Heating can recover after stock AP confirms
+selection of the healthy physical upper source with fresh data; no sensor selection is overridden.
+The limiter rejects non-finite/out-of-range temperatures and raw invalid FIFO sentinels.
+The existing target and 65 degree upper limit are retained.
 Both versions use PA15, active HIGH. BRD_HEAT_TARG=40 enables the populated IMU heater by default.
 Saved user settings are preserved; an existing -1 must be changed to 40 explicitly.
 Firmware defaults do not overwrite saved EK3_PRIMARY or EK3_IMU_MASK. For an existing board,

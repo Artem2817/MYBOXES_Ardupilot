@@ -148,6 +148,10 @@ private:
     void* fifo_buffer;
 
     float temp_filtered;
+#if defined(MYBOX_VIB_HEATER_SAFETY)
+    uint32_t temperature_acquired_ms = 0;
+    bool temperature_sample_valid = false;
+#endif
     LowPassFilter2pFloat temp_filter;
     uint32_t sampling_rate_hz;
 };

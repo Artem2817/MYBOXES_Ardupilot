@@ -123,6 +123,9 @@ define HAL_HEATER_GPIO_ON 1
 define HAL_HAVE_IMU_HEATER 1
 define AP_HEATER_IMU_INSTANCE 0
 define HAL_IMU_TEMP_DEFAULT 40
+define MYBOX_VIB_HEATER_SAFETY 1
+# Device ID: SPI bus 1, DEVID2 (PA4), Invensensev3 ICM-45686 devtype 0x3B.
+define MYBOX_VIB_HEATED_IMU_ID 0x003B020AU
 
 PC8 SDMMC1_D0 SDMMC1
 PC9 SDMMC1_D1 SDMMC1
@@ -141,10 +144,10 @@ DMA_NOSHARE SPI1* SPI2* TIM*
 
 SPIDEV imu_main SPI2 DEVID1 IMU1_CS MODE3 1*MHZ 8*MHZ
 SPIDEV imu_isolated SPI1 DEVID2 IMU2_CS MODE3 1*MHZ 8*MHZ
-# IMU0: isolated primary ICM-45686, existing temporary ROTATION_NONE.
-# IMU1: main-board backup ICM-42670. Orientations require physical acceptance.
+# IMU0: upper isolated ICM-45686; opposite PCB side: -X,+Y,-Z.
+# IMU1: lower main-board backup ICM-42670, existing reference orientation.
 # Heater feedback is isolated IMU0. Main-board heater resistors are DNP.
-IMU Invensensev3 SPI:imu_isolated ROTATION_NONE
+IMU Invensensev3 SPI:imu_isolated ROTATION_PITCH_180
 IMU Invensensev3 SPI:imu_main ROTATION_NONE
 
 define HAL_DEFAULT_INS_FAST_SAMPLE 3

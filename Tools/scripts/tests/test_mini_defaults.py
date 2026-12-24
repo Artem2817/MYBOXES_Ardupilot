@@ -1,6 +1,8 @@
 """Keep Vib EKF lanes consistent with the physical IMU and heater order."""
 from pathlib import Path
 import unittest
+import subprocess
+import tempfile
 
 ROOT = Path(__file__).parents[3]
 HW = ROOT / 'libraries/AP_HAL_ChibiOS/hwdef'
@@ -40,3 +42,30 @@ class MiniFactoryDefaultsTests(unittest.TestCase):
             for port, protocol in ((1, 2), (2, 2), (3, 5), (4, 5), (5, -1), (6, 2)):
                 self.assertEqual(defaults[f'SERIAL{port}_PROTOCOL'], protocol)
         self.assertNotIn('EK3_PRIMARY', parameters('MyboxH743_mini_v2'))
+
+    def test_six_axis_physical_alignment_uses_actual_ap_math(self):
+        hwdef = (HW / 'MyboxH743_mini_v2_vib/hwdef.dat').read_text()
+        self.assertIn('IMU Invensensev3 SPI:imu_isolated ROTATION_PITCH_180', hwdef)
+        self.assertIn('IMU Invensensev3 SPI:imu_main ROTATION_NONE', hwdef)
+        # Extract the real AP rotation body; package mounting maps upper -> lower (-X,+Y,-Z).
+        path = ROOT / 'libraries/AP_Math/vector3.cpp'
+        source = path.read_text() if path.exists() else subprocess.check_output(
+            ['git', '-C', str(ROOT), 'show', 'HEAD:libraries/AP_Math/vector3.cpp'], text=True)
+        start = source.index('case ROTATION_PITCH_180: {')
+        body = source[start:source.index('}', start)+1]
+        code = """#include <cassert>
+enum {ROTATION_PITCH_180};
+void rotate(float &x,float &y,float &z) { (void)y; switch(0) { """ + body + """ } }
+int main() {
+ for(int axis=0;axis<3;axis++) for(int sign=-1;sign<=1;sign+=2) {
+  float lower[3]={0,0,0};lower[axis]=sign;
+  float upper[3]={-lower[0],lower[1],-lower[2]};
+  rotate(upper[0],upper[1],upper[2]);
+  for(int i=0;i<3;i++) assert(upper[i]==lower[i]);
+ }
+}
+"""
+        with tempfile.TemporaryDirectory() as name:
+            path=Path(name); (path/'axes.cpp').write_text(code)
+            subprocess.run(['g++','-Wall','-Wextra','-Werror',str(path/'axes.cpp'),'-o',str(path/'axes')],check=True)
+            subprocess.run([str(path/'axes')],check=True)

@@ -5,7 +5,7 @@
   "board_id": 1480,
   "revision_hardware_verified": false,
   "rotation_source": "hardware_profile",
-  "hwdef_sha256": "d7df887ce8e9f2f6a15d2af38cceb8ed0b479eadeb1b0bf52c889b7a986829d9",
+  "hwdef_sha256": "a37e4377793d09eda52c5e3cf34cbfee258481e569f930b2c96e035b3ab780fc",
   "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2_vib/hwdef.dat",
   "imus": [
     {
@@ -446,37 +446,37 @@
       "pin": "PC8",
       "signal": "SDMMC1_D0",
       "config": "SDMMC1",
-      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2_vib/hwdef.dat:127"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2_vib/hwdef.dat:130"
     },
     {
       "pin": "PC9",
       "signal": "SDMMC1_D1",
       "config": "SDMMC1",
-      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2_vib/hwdef.dat:128"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2_vib/hwdef.dat:131"
     },
     {
       "pin": "PC10",
       "signal": "SDMMC1_D2",
       "config": "SDMMC1",
-      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2_vib/hwdef.dat:129"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2_vib/hwdef.dat:132"
     },
     {
       "pin": "PC11",
       "signal": "SDMMC1_D3",
       "config": "SDMMC1",
-      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2_vib/hwdef.dat:130"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2_vib/hwdef.dat:133"
     },
     {
       "pin": "PC12",
       "signal": "SDMMC1_CK",
       "config": "SDMMC1",
-      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2_vib/hwdef.dat:131"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2_vib/hwdef.dat:134"
     },
     {
       "pin": "PD2",
       "signal": "SDMMC1_CMD",
       "config": "SDMMC1",
-      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2_vib/hwdef.dat:132"
+      "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2_vib/hwdef.dat:135"
     }
   ],
   "outputs": [

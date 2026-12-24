@@ -36,6 +36,9 @@
 #include <utility>
 #include <stdio.h>
 #include <GCS_MAVLink/GCS.h>
+#if defined(MYBOX_VIB_HEATER_SAFETY)
+#include <AP_BoardConfig/MyboxVibHeaterGuard.h>
+#endif
 
 extern const AP_HAL::HAL& hal;
 
@@ -415,7 +418,20 @@ bool AP_InertialSensor_Invensensev3::update()
 {
     update_accel(accel_instance);
     update_gyro(gyro_instance);
+#if defined(MYBOX_VIB_HEATER_SAFETY)
+    float temperature;
+    uint32_t acquired_ms;
+    bool sample_valid;
+    {
+        WITH_SEMAPHORE(_sem);
+        temperature = temp_filtered;
+        acquired_ms = temperature_acquired_ms;
+        sample_valid = temperature_sample_valid;
+    }
+    _publish_mybox_vib_temperature(temperature, acquired_ms, sample_valid);
+#else
     _publish_temperature(accel_instance, temp_filtered);
+#endif
 
     return true;
 }
@@ -479,7 +495,18 @@ bool AP_InertialSensor_Invensensev3::accumulate_samples(const FIFOData *data, ui
         _notify_new_accel_raw_sample(accel_instance, accel, 0);
         _notify_new_gyro_raw_sample(gyro_instance, gyro);
 
+#if defined(MYBOX_VIB_HEATER_SAFETY)
+        {
+            WITH_SEMAPHORE(_sem);
+            temp_filtered = temp_filter.apply(temp);
+            temperature_sample_valid = MyboxVibHeaterGuard::valid_fifo_temperature(d.temperature, INT8_MIN, temp);
+            if (temperature_sample_valid) {
+                temperature_acquired_ms = AP_HAL::millis();
+            }
+        }
+#else
         temp_filtered = temp_filter.apply(temp);
+#endif
     }
     return true;
 }
@@ -541,7 +568,18 @@ bool AP_InertialSensor_Invensensev3::accumulate_highres_samples(const FIFODataHi
         _notify_new_accel_raw_sample(accel_instance, accel, 0);
         _notify_new_gyro_raw_sample(gyro_instance, gyro);
 
+#if defined(MYBOX_VIB_HEATER_SAFETY)
+        {
+            WITH_SEMAPHORE(_sem);
+            temp_filtered = temp_filter.apply(temp);
+            temperature_sample_valid = MyboxVibHeaterGuard::valid_fifo_temperature(d.temperature, INT16_MIN, temp);
+            if (temperature_sample_valid) {
+                temperature_acquired_ms = AP_HAL::millis();
+            }
+        }
+#else
         temp_filtered = temp_filter.apply(temp);
+#endif
     }
     return true;
 }

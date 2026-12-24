@@ -6,6 +6,10 @@
 #include <AP_RTC/AP_RTC.h>
 #include <AC_PID/AC_PI.h>
 #include <AP_Radio/AP_Radio_config.h>
+#if defined(MYBOX_VIB_HEATER_SAFETY)
+#include <AP_HAL/AP_HAL.h>
+#include "MyboxVibHeaterGuard.h"
+#endif
 
 #if AP_RADIO_ENABLED
 #include <AP_Radio/AP_Radio.h>
@@ -219,6 +223,11 @@ public:
 
 #if HAL_HAVE_IMU_HEATER
     void set_imu_temp(float current_temp_c);
+#if defined(MYBOX_VIB_HEATER_SAFETY)
+    void mybox_vib_temperature(uint8_t gyro, uint8_t accel, uint32_t gyro_id, uint32_t accel_id,
+                               float temperature, uint32_t acquired_ms, bool sample_valid, bool healthy);
+    uint8_t mybox_vib_heater_reason() const;
+#endif
 
     // heater duty cycle is as a percentage (0 to 100)
     float get_heater_duty_cycle(void) const {
@@ -307,6 +316,15 @@ private:
         float temperature;
         AP_Int8 imu_arming_temperature_margin_low;
     } heater;
+#if defined(MYBOX_VIB_HEATER_SAFETY)
+    mutable HAL_Semaphore mybox_heater_sem;
+    MyboxVibHeaterGuard mybox_heater_guard{MYBOX_VIB_HEATED_IMU_ID};
+    uint32_t mybox_heater_last_check_ms = 0;
+    void mybox_vib_heater_init();
+    void mybox_vib_heater_check();
+    void mybox_vib_heater_off(); // caller holds mybox_heater_sem
+    MyboxVibHeaterGuard::Reason mybox_vib_heater_reason_locked() const;
+#endif
 #endif
 
 #if AP_RADIO_ENABLED

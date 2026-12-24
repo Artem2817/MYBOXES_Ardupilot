@@ -27,6 +27,12 @@ public:
         return integrator;
     }
 
+    // Clear controller state without changing the configured gains or defaults.
+    void reset() {
+        integrator = 0;
+        output_P = 0;
+    }
+
 protected:
     AP_Float        kP;
     AP_Float        kI;

@@ -450,6 +450,9 @@ void AP_BoardConfig::init()
     vehicleSerialNumber.convert_parameter_width(AP_PARAM_INT16);
 
     board_setup();
+#if defined(MYBOX_VIB_HEATER_SAFETY)
+    mybox_vib_heater_init();
+#endif
 
 #if AP_RTC_ENABLED
     AP::rtc().set_utc_usec(hal.util->get_hw_rtc(), AP_RTC::SOURCE_HW);
