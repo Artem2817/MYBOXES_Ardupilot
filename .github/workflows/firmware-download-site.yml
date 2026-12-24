@@ -51,6 +51,9 @@ jobs:
       - name: Test firmware catalog routing
         run: python3 -m unittest discover -s Tools/scripts/tests -p test_build_firmware_site.py
 
+      - name: Test developer archive and required change descriptions
+        run: python3 -m unittest discover -s Tools/scripts/tests -p test_history_catalog.py
+
       - name: Test browser catalog and diagnostic downloads
         run: |
           node Tools/scripts/tests/test_firmware_frontend.cjs

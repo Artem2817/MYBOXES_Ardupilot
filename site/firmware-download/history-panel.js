@@ -39,6 +39,10 @@
       card.append(element('h3', `${platforms[row.platform]} · ${boards[row.board]}`));
       card.append(link(row.tag, row.release_url));
       card.append(element('p', new Date(row.published_at).toLocaleDateString('ru-RU')));
+      card.append(element('h4', 'Что изменилось'));
+      const changes = element('p', row.changes);
+      changes.className = 'history-changes';
+      card.append(changes);
       card.append(link(`Исходный коммит ${row.source_commit}`, row.source_url));
       const files = element('details');
       files.append(element('summary', `Файлы (${row.files.length})`));
@@ -60,7 +64,7 @@
     loading = true;
     status.textContent = 'Загружаем архив…';
     try {
-      const response = await fetch('history-index.json');
+      const response = await fetch('history-index.json', {cache: 'no-store'});
       if (!response.ok) throw new Error('Архив временно недоступен');
       const data = await response.json();
       if (data.schema !== 1 || data.releases.length !== data.release_count) throw new Error('Некорректный архив');

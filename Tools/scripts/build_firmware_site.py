@@ -258,6 +258,22 @@ def latest_diagnostics(repository: str, token: str) -> dict[str, Any]:
     return validate_diagnostics(json.loads(data), repository)
 
 
+def validate_technical_notes(notes: dict[str, Any], catalog: dict[str, Any]) -> None:
+    """Require a reviewed Pages-only annotation for every exact active binary set."""
+    entries = notes.get("entries", {})
+    if notes.get("schema") != 1 or not isinstance(entries, dict):
+        raise ValueError("invalid technical notes schema")
+    if set(entries) != {row["id"] for row in catalog["releases"]}:
+        raise ValueError("technical notes must cover exactly the current variants")
+    for row in catalog["releases"]:
+        entry = entries[row["id"]]
+        if (entry.get("content_sha256") != row["content_sha256"]
+                or entry.get("source_commit") != row["source_commit"]):
+            raise ValueError(f'technical notes identity mismatch: {row["id"]}')
+        if not isinstance(entry.get("text"), str) or not entry["text"].strip():
+            raise ValueError(f'empty technical notes: {row["id"]}')
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--repository", required=True)
@@ -279,6 +295,7 @@ def main() -> None:
     if args.registry:
         from release_status import catalog as registry_catalog
         catalog = registry_catalog(json.loads(args.registry.read_text(encoding="utf-8")))
+        validate_technical_notes(json.loads((source / "technical-notes.json").read_text(encoding="utf-8")), catalog)
     else:
         catalog = build_catalog(args.repository, token, args.inav_repository)
 

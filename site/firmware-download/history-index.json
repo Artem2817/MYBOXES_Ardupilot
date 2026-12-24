@@ -31,7 +31,9 @@
           "sha256": "2ad797b113c4f107610252a6d014b2039f7652f87575fb79db1e2c63d73ea878",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r22-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r21-dev: в version/status и заголовки Blackbox добавлены точный номер сборки, полные коммиты проекта и INAV, автор и время UTC. Упаковка проверяет встроенные данные по манифесту. Полётная логика Mini 1.2 Vib сохранена.",
+      "previous_tag": "myboxh743-mini-v2-vib-10.0.0-r21-dev"
     },
     {
       "tag": "myboxh743-mini-v2-10.0.0-r22-dev",
@@ -61,7 +63,9 @@
           "sha256": "3f8d4ec64069f124d0480ab59ee7fcc65749d992939911dc12737cdacfda3eee",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r22-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r21-dev: в version/status и заголовки Blackbox добавлены точный номер сборки, полные коммиты проекта и INAV, автор и время UTC. Упаковка проверяет встроенные данные по манифесту. Полётная логика Mini 1.2 сохранена.",
+      "previous_tag": "myboxh743-mini-v2-10.0.0-r21-dev"
     },
     {
       "tag": "myboxh743-mini-10.0.0-r22-dev",
@@ -91,7 +95,9 @@
           "sha256": "01877826b6e0aa5a3e4778160192a9cb7f529f6f543392a908c01a0d8b88d10a",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r22-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r21-dev: в version/status и заголовки Blackbox добавлены точный номер сборки, полные коммиты проекта и INAV, автор и время UTC. Упаковка проверяет встроенные данные по манифесту. Полётная логика Mini 1.1 сохранена.",
+      "previous_tag": "myboxh743-mini-10.0.0-r21-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-9.1.0-r20-dev",
@@ -121,7 +127,9 @@
           "sha256": "82ca59325171f2a6fbb6acb2b3f23dd4c8c2f720e144a3ec4cc3dc5fe655b22c",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r20-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r19-dev: в version/status и заголовки Blackbox добавлены точный номер сборки, полные коммиты проекта и INAV, автор и время UTC. Упаковка проверяет встроенные данные по манифесту. Полётная логика Mini 1.2 Vib сохранена.",
+      "previous_tag": "myboxh743-mini-v2-vib-9.1.0-r19-dev"
     },
     {
       "tag": "myboxh743-mini-v2-9.1.0-r20-dev",
@@ -151,7 +159,9 @@
           "sha256": "06b12aa712a2a8cdc7a133ab835a33157af8d59c1cdc5046cf0c9ae07d3e9c6c",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r20-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r19-dev: в version/status и заголовки Blackbox добавлены точный номер сборки, полные коммиты проекта и INAV, автор и время UTC. Упаковка проверяет встроенные данные по манифесту. Полётная логика Mini 1.2 сохранена.",
+      "previous_tag": "myboxh743-mini-v2-9.1.0-r19-dev"
     },
     {
       "tag": "myboxh743-mini-9.1.0-r20-dev",
@@ -181,7 +191,9 @@
           "sha256": "b0d14b64a6b2afd945350db38e9c07be6f61479d5b480829bc9d28c519228c5e",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r20-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "В CLI (version, status) и заголовки Blackbox добавлены точная идентификация сборки, полные SHA исходников INAV и overlay, автор и время UTC. Упаковка проверяет соответствие версии в бинарнике и манифесте. Профиль датчиков Mini 1.1 и управление аппаратом в этой правке не менялись.",
+      "previous_tag": "myboxh743-mini-9.1.0-r19-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-10.0.0-r21-dev",
@@ -211,7 +223,9 @@
           "sha256": "0bb4761fa7d278334d40d3799ec5b85b258cf0c8a5eabc9bac6fa11ad4567635",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r21-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r20-dev: в Blackbox исправлен предиктор accVib и кодирование до девяти дополнительных полей. Для Mini 1.2 Vib сохранены полётная логика, PID, микшер, приёмник и настройки датчиков.",
+      "previous_tag": "myboxh743-mini-v2-vib-10.0.0-r20-dev"
     },
     {
       "tag": "myboxh743-mini-v2-10.0.0-r21-dev",
@@ -241,7 +255,9 @@
           "sha256": "d249642a148f30a864f035dad34bca4b178039a7e2c293442451df40c0b0fcc6",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r21-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r20-dev: в Blackbox исправлен предиктор accVib и кодирование до девяти дополнительных полей. Для Mini 1.2 сохранены полётная логика, PID, микшер, приёмник и настройки датчиков.",
+      "previous_tag": "myboxh743-mini-v2-10.0.0-r20-dev"
     },
     {
       "tag": "myboxh743-mini-10.0.0-r21-dev",
@@ -271,7 +287,9 @@
           "sha256": "436b8260afeed16efd38ddfb141917046ef85fb04f1a4d04cb39a341d475d114",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r21-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r19-dev: в Blackbox исправлен предиктор accVib и кодирование до девяти дополнительных полей. Для Mini 1.1 сохранены полётная логика, PID, микшер, приёмник и настройки датчиков.",
+      "previous_tag": "myboxh743-mini-10.0.0-r19-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-9.1.0-r19-dev",
@@ -301,7 +319,9 @@
           "sha256": "ef462599247a74d129e648b551e01677da07d347de6cdcf45c0461d72058cf94",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r19-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r18-dev: в Blackbox исправлен предиктор accVib и кодирование до девяти дополнительных полей. Для Mini 1.2 Vib сохранены полётная логика, PID, микшер, приёмник и настройки датчиков.",
+      "previous_tag": "myboxh743-mini-v2-vib-9.1.0-r18-dev"
     },
     {
       "tag": "myboxh743-mini-v2-9.1.0-r19-dev",
@@ -331,7 +351,9 @@
           "sha256": "e46f5fd59201a94d6a1fb00f444429c16934abea1c58c89ab72c30a0433ba1f9",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r19-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r18-dev: в Blackbox исправлен предиктор accVib и кодирование до девяти дополнительных полей. Для Mini 1.2 сохранены полётная логика, PID, микшер, приёмник и настройки датчиков.",
+      "previous_tag": "myboxh743-mini-v2-9.1.0-r18-dev"
     },
     {
       "tag": "myboxh743-mini-9.1.0-r19-dev",
@@ -361,7 +383,9 @@
           "sha256": "ec48e63d01e5e86bb27a9b967fe31887efadbc4340e12e2a328fc69308c00a6e",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r19-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r17-dev: в Blackbox исправлен предиктор accVib и кодирование до девяти дополнительных полей. Для Mini 1.1 сохранены полётная логика, PID, микшер, приёмник и настройки датчиков.",
+      "previous_tag": "myboxh743-mini-9.1.0-r17-dev"
     },
     {
       "tag": "myboxh743-mini-4.7.1-r2-dev",
@@ -451,7 +475,9 @@
           "sha256": "24c49f1002acfcc3d0509855f1fe15383f7bfb729b693434e431073ceb786f59",
           "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r2-dev/MyboxH743_mini-rover-myboxh743-mini-4.7.1-r2-dev.bin"
         }
-      ]
+      ],
+      "changes": "По сравнению с r1: публичное описание фиксирует имя USB MYBOX-V1, два CDC-порта MAVLink2 и штатную индикацию PE4. Нумерация физических UART, датчики и полётные режимы Mini 1.1 сохранены. Исходный манифест отмечает локальные правки; их полный состав по одному коммиту не восстановить.",
+      "previous_tag": "myboxh743-mini-4.7.1-r1"
     },
     {
       "tag": "myboxh743-mini-v2-vib-4.7.1-r3-dev",
@@ -541,7 +567,9 @@
           "sha256": "1473991f698d2dc27f61afd4f3edee3fd004ee1d632a124d5723312bf3895d5d",
           "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r3-dev/MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r3-dev.bin"
         }
-      ]
+      ],
+      "changes": "По сравнению с r2-dev: публичное описание фиксирует заводскую цель нагрева 40 °C, два CDC-порта SERIAL0/SERIAL6 с MAVLink2 и штатную индикацию PE4. Имя USB MYBOX-V2VIB, температура берётся от изолированной IMU1 в прежнем профиле. Исходный манифест отмечает локальные правки; их полный состав по одному коммиту не восстановить.",
+      "previous_tag": "myboxh743-mini-v2-vib-4.7.1-r2-dev"
     },
     {
       "tag": "myboxh743-mini-v2-4.7.1-r3-dev",
@@ -631,7 +659,9 @@
           "sha256": "c948193d1d39b7cf7e9d0548749706187581fb830d14ad030258b53f6842f803",
           "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r3-dev/MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r3-dev.bin"
         }
-      ]
+      ],
+      "changes": "По сравнению с r2-dev: публичное описание фиксирует заводскую цель нагрева 40 °C, два CDC-порта SERIAL0/SERIAL6 с MAVLink2 и штатную индикацию PE4. Имя USB MYBOX-V2, температура берётся от основной IMU0. Исходный манифест отмечает локальные правки; их полный состав по одному коммиту не восстановить.",
+      "previous_tag": "myboxh743-mini-v2-4.7.1-r2-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-10.0.0-r20-dev",
@@ -661,7 +691,9 @@
           "sha256": "3d9e11e14571234684d8cf691e9b7613e253e3ce9573b4727d2f5e762a24b47a",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r20-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "Изменилась только упаковка для Mini 1.2 и Mini 1.2 Vib: комплекты плат разделены. HEX этой платы байт в байт совпадает с r19 соответствующей платы (совпадает SHA-256); содержимое HEX не изменилось. Сохранены настройки и возможности предыдущего выпуска.",
+      "previous_tag": "myboxh743-mini-v2-vib-10.0.0-r19-dev"
     },
     {
       "tag": "myboxh743-mini-v2-10.0.0-r20-dev",
@@ -691,7 +723,9 @@
           "sha256": "00a0e48bb0e5cf59f86a7ce8f0dc7e3bd463a944654069ace27630b3b1b01b82",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r20-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "Изменилась только упаковка для Mini 1.2 и Mini 1.2 Vib: комплекты плат разделены. HEX этой платы байт в байт совпадает с r19 соответствующей платы (совпадает SHA-256); содержимое HEX не изменилось. Сохранены настройки и возможности предыдущего выпуска.",
+      "previous_tag": "myboxh743-mini-v2-10.0.0-r19-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-9.1.0-r18-dev",
@@ -721,7 +755,9 @@
           "sha256": "ba3933d229a522af043a46f6426da4c7d4614e804213c90794fa7714f8c25f02",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r18-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "Изменилась только упаковка для Mini 1.2 и Mini 1.2 Vib: комплекты плат разделены. HEX этой платы байт в байт совпадает с r17 соответствующей платы (совпадает SHA-256); содержимое HEX не изменилось. Сохранены настройки и возможности предыдущего выпуска.",
+      "previous_tag": "myboxh743-mini-v2-vib-9.1.0-r17-dev"
     },
     {
       "tag": "myboxh743-mini-v2-9.1.0-r18-dev",
@@ -751,7 +787,9 @@
           "sha256": "3b2151900f1640a2e7d35c8144a2297750206e1a050d5d9edf60841101ec440d",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r18-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "Изменилась только упаковка для Mini 1.2 и Mini 1.2 Vib: комплекты плат разделены. HEX этой платы байт в байт совпадает с r17 соответствующей платы (совпадает SHA-256); содержимое HEX не изменилось. Сохранены настройки и возможности предыдущего выпуска.",
+      "previous_tag": "myboxh743-mini-v2-9.1.0-r17-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-10.0.0-r19-dev",
@@ -781,7 +819,9 @@
           "sha256": "3d9e11e14571234684d8cf691e9b7613e253e3ce9573b4727d2f5e762a24b47a",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r19-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r18-dev: регулятор нагрева заменён на PI с параметрами как в ArduPilot, целью 40 °C и мощностью 0–100%. У Vib изменена ориентация IMU основной платы, преобразование выносного датчика сохранено. Типы датчиков ещё соответствовали исторической обратной привязке.",
+      "previous_tag": "myboxh743-mini-v2-vib-10.0.0-r18-dev"
     },
     {
       "tag": "myboxh743-mini-v2-10.0.0-r19-dev",
@@ -811,7 +851,9 @@
           "sha256": "00a0e48bb0e5cf59f86a7ce8f0dc7e3bd463a944654069ace27630b3b1b01b82",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r19-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r17-dev: регулятор нагрева заменён на PI с параметрами как в ArduPilot, целью 40 °C и мощностью 0–100%. IMU основной Mini 1.2 получила преобразование 180° по крену.",
+      "previous_tag": "myboxh743-mini-v2-10.0.0-r17-dev"
     },
     {
       "tag": "myboxh743-mini-10.0.0-r19-dev",
@@ -841,7 +883,9 @@
           "sha256": "6fb7e847a1a3017bb2c497a1caffa0ddee61542cd50e15a0e1da2c15f4806ec0",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r19-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r17-dev: пересборка Mini 1.1. Изменения серии относятся к нагреву и ориентации Mini 1.2/Vib; штатный нагреватель на Mini 1.1 отсутствует, её профиль сохранён.",
+      "previous_tag": "myboxh743-mini-10.0.0-r17-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-9.1.0-r17-dev",
@@ -871,7 +915,9 @@
           "sha256": "ba3933d229a522af043a46f6426da4c7d4614e804213c90794fa7714f8c25f02",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r17-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r16-dev: регулятор нагрева заменён на PI с параметрами как в ArduPilot, целью 40 °C и мощностью 0–100%. У Vib изменена ориентация IMU основной платы, преобразование выносного датчика сохранено. Типы датчиков ещё соответствовали исторической обратной привязке.",
+      "previous_tag": "myboxh743-mini-v2-vib-9.1.0-r16-dev"
     },
     {
       "tag": "myboxh743-mini-v2-9.1.0-r17-dev",
@@ -901,7 +947,9 @@
           "sha256": "3b2151900f1640a2e7d35c8144a2297750206e1a050d5d9edf60841101ec440d",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r17-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r15: регулятор нагрева заменён на PI с параметрами как в ArduPilot, целью 40 °C и мощностью 0–100%. IMU основной Mini 1.2 получила преобразование 180° по крену.",
+      "previous_tag": "myboxh743-mini-v2-9.1.0-r15"
     },
     {
       "tag": "myboxh743-mini-9.1.0-r17-dev",
@@ -931,7 +979,9 @@
           "sha256": "5d6eea2db18bd6528c424642580dda029fc7ee9dbb5c8e7390631dd51afd5656",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r17-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r15: пересборка Mini 1.1. Изменения серии относятся к нагреву и ориентации Mini 1.2/Vib; штатный нагреватель на Mini 1.1 отсутствует, её профиль сохранён.",
+      "previous_tag": "myboxh743-mini-9.1.0-r15"
     },
     {
       "tag": "myboxh743-mini-v2-vib-10.0.0-r18-dev",
@@ -961,7 +1011,9 @@
           "sha256": "5e39adb57dab81f001f437e93df05746a43aa11c9f4e9c30a1c15a1b0b1f595e",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r18-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r17-dev: в профиль Vib добавлен менеджер перехода на резервную IMU при отказе gyro, acc или идентификации. Предусмотрены отдельные калибровки и масштабы двух датчиков, без автоматического возврата и новых disarm. Это описание программной реализации, а не аппаратной приёмки.",
+      "previous_tag": "myboxh743-mini-v2-vib-10.0.0-r17-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-9.1.0-r16-dev",
@@ -991,7 +1043,9 @@
           "sha256": "686c99578b6ae36065ed6f216e29f120aef1e86f48a6a0e49efe4b5bf7c5201c",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r16-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r15: в профиль Vib добавлен менеджер перехода на резервную IMU при отказе gyro, acc или идентификации. Предусмотрены отдельные калибровки и масштабы двух датчиков, без автоматического возврата и новых disarm. Это описание программной реализации, а не аппаратной приёмки.",
+      "previous_tag": "myboxh743-mini-v2-vib-9.1.0-r15"
     },
     {
       "tag": "myboxh743-mini-v2-vib-10.0.0-r17-dev",
@@ -1021,7 +1075,9 @@
           "sha256": "e8193cd33e50c4cca071d40691eea2ae1b2d3e88e73d20e98ce3df40746be398",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r17-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r16-dev: ограничены ожидания SPI/OSD, блокирующее восстановление SD и обработка неверных CAN-GPS данных. Добавлено восстановление после CAN bus-off; после серьёзной ошибки SD Blackbox отключается до перезапуска. Выбор датчиков Mini 1.2 Vib сохранён.",
+      "previous_tag": "myboxh743-mini-v2-vib-10.0.0-r16-dev"
     },
     {
       "tag": "myboxh743-mini-v2-10.0.0-r17-dev",
@@ -1051,7 +1107,9 @@
           "sha256": "920e86209c1f0a24695b346aa36d1305456b874b15e2804bc7904e4c5e095100",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r17-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r16-dev: ограничены ожидания SPI/OSD, блокирующее восстановление SD и обработка неверных CAN-GPS данных. Добавлено восстановление после CAN bus-off; после серьёзной ошибки SD Blackbox отключается до перезапуска. Выбор датчиков Mini 1.2 сохранён.",
+      "previous_tag": "myboxh743-mini-v2-10.0.0-r16-dev"
     },
     {
       "tag": "myboxh743-mini-10.0.0-r17-dev",
@@ -1081,7 +1139,9 @@
           "sha256": "0ecdfd90cafcb0e623fcf96a801c05c2528b881e6c2846c253f7b03f3a03675a",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r17-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r16-dev: ограничены ожидания SPI/OSD, блокирующее восстановление SD и обработка неверных CAN-GPS данных. Добавлено восстановление после CAN bus-off; после серьёзной ошибки SD Blackbox отключается до перезапуска. Выбор датчиков Mini 1.1 сохранён.",
+      "previous_tag": "myboxh743-mini-10.0.0-r16-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-9.1.0-r15",
@@ -1111,7 +1171,9 @@
           "sha256": "b29f25ea7abf3ceebdf5067d03b2c2fadbaa9e106538b82ed070ea4c72dcb82c",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r15/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "Изменён только статус r15 DEV → STABLE. SHA-256 HEX проверен и совпадает с файлом r15 DEV для этой же платы; пересборки и изменения настроек не было.",
+      "previous_tag": "myboxh743-mini-v2-vib-9.1.0-r15-dev"
     },
     {
       "tag": "myboxh743-mini-v2-9.1.0-r15",
@@ -1141,7 +1203,9 @@
           "sha256": "12574f02df273582eb0acce0682540ddbe05f1c24fed1e3fbc4be33cdf74b82d",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r15/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "Изменён только статус r15 DEV → STABLE. SHA-256 HEX проверен и совпадает с файлом r15 DEV для этой же платы; пересборки и изменения настроек не было.",
+      "previous_tag": "myboxh743-mini-v2-9.1.0-r15-dev"
     },
     {
       "tag": "myboxh743-mini-9.1.0-r15",
@@ -1171,7 +1235,9 @@
           "sha256": "a4c007e56c0a0cacb599a19ff689073a5059a41c4c06acddf358a98e8fabfaac",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r15/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "Изменён только статус r15 DEV → STABLE. SHA-256 HEX проверен и совпадает с файлом r15 DEV для этой же платы; пересборки и изменения настроек не было.",
+      "previous_tag": "myboxh743-mini-9.1.0-r15-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-10.0.0-r16-dev",
@@ -1201,7 +1267,9 @@
           "sha256": "16c4954d4cae61a7911489bb5c6483e468d4b3fd4c7e0f97dbec64cc1c2b4749",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r16-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "Первый выпуск Mini 1.2 Vib на INAV 10.0.0-rc2: перенесены настройки платы из линии 9 r15, PWM/DShot, SBUS, SD/FAT и телеметрия ESC. Добавлен профиль DroneCAN GPS и компаса RM3100 для Matek M10Q-3100 на CAN1. Требуется Configurator 10.0.",
+      "previous_tag": null
     },
     {
       "tag": "myboxh743-mini-v2-10.0.0-r16-dev",
@@ -1231,7 +1299,9 @@
           "sha256": "c189faeb4fc7576148db9aa3f4d4d56f8fe024c69845e8557a15b671b97fd13a",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r16-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "Первый выпуск Mini 1.2 на INAV 10.0.0-rc2: перенесены настройки платы из линии 9 r15, PWM/DShot, SBUS, SD/FAT и телеметрия ESC. Добавлен профиль DroneCAN GPS и компаса RM3100 для Matek M10Q-3100 на CAN1. Требуется Configurator 10.0.",
+      "previous_tag": null
     },
     {
       "tag": "myboxh743-mini-10.0.0-r16-dev",
@@ -1261,7 +1331,9 @@
           "sha256": "763d00d62b531ca1ed54c0a50b8e56a2765be7f6872615beee69d65cf821cc63",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r16-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "Первый выпуск Mini 1.1 на INAV 10.0.0-rc2: перенесены настройки платы из линии 9 r15, PWM/DShot, SBUS, SD/FAT и телеметрия ESC. Добавлен профиль DroneCAN GPS и компаса RM3100 для Matek M10Q-3100 на CAN1. Требуется Configurator 10.0.",
+      "previous_tag": null
     },
     {
       "tag": "myboxh743-mini-v2-vib-9.1.0-r15-dev",
@@ -1291,7 +1363,9 @@
           "sha256": "b29f25ea7abf3ceebdf5067d03b2c2fadbaa9e106538b82ed070ea4c72dcb82c",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r15-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r14-dev: пересборка Mini 1.2 Vib на источниках r15. Исправление ориентации серии относится к Mini 1.1; этой плате поворот не назначался. Сохранены DShot, ESC-телеметрия, SBUS и SD.",
+      "previous_tag": "myboxh743-mini-v2-vib-9.1.0-r14-dev"
     },
     {
       "tag": "myboxh743-mini-v2-9.1.0-r15-dev",
@@ -1321,7 +1395,9 @@
           "sha256": "12574f02df273582eb0acce0682540ddbe05f1c24fed1e3fbc4be33cdf74b82d",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r15-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r14-dev: пересборка Mini 1.2 на источниках r15. Исправление ориентации серии относится к Mini 1.1; этой плате поворот не назначался. Сохранены DShot, ESC-телеметрия, SBUS и SD.",
+      "previous_tag": "myboxh743-mini-v2-9.1.0-r14-dev"
     },
     {
       "tag": "myboxh743-mini-9.1.0-r15-dev",
@@ -1351,7 +1427,9 @@
           "sha256": "a4c007e56c0a0cacb599a19ff689073a5059a41c4c06acddf358a98e8fabfaac",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r15-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r14-dev: исправлено преобразование осей IMU Mini 1.1 — поворот на 180° по крену. Сохранены DShot, телеметрия ESC, SBUS и SD.",
+      "previous_tag": "myboxh743-mini-9.1.0-r14-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-9.1.0-r14-dev",
@@ -1381,7 +1459,9 @@
           "sha256": "4e32c4cda57a8f62f813e6c1906dabe02d050164b062954a9d2e09d2751746a8",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r14-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r11-dev: добавлена телеметрия ESC через UART с учётом их количества и портов. DShot, SD и профиль IMU Mini 1.2 Vib сохранены.",
+      "previous_tag": "myboxh743-mini-v2-vib-9.1.0-r11-dev"
     },
     {
       "tag": "myboxh743-mini-v2-9.1.0-r14-dev",
@@ -1411,7 +1491,9 @@
           "sha256": "e24326981099d8fbdac407fca056ca8f0bd17172f1f9a97e6098b33db62e41ed",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r14-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r11-dev: добавлена телеметрия ESC через UART с учётом их количества и портов. DShot, SD и профиль IMU Mini 1.2 сохранены.",
+      "previous_tag": "myboxh743-mini-v2-9.1.0-r11-dev"
     },
     {
       "tag": "myboxh743-mini-9.1.0-r14-dev",
@@ -1441,7 +1523,9 @@
           "sha256": "0da0402e896876b32e2987281331f6bac9cc16c2c3cae5119e725c6d3f1e07da",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r14-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r11-dev: добавлена телеметрия ESC через UART с учётом их количества и портов. DShot, SD и профиль IMU Mini 1.1 сохранены.",
+      "previous_tag": "myboxh743-mini-9.1.0-r11-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-9.1.0-r11-dev",
@@ -1471,7 +1555,9 @@
           "sha256": "7d9d2a931261049ccfbf59886901c6a7499605a1a21e55b0bf71c8ed3b83ca37",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r11-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r10-dev: исправлено начальное согласование с microSD при старте. Для Mini 1.2 Vib сохранены DShot, SBUS и формат Blackbox предыдущего выпуска.",
+      "previous_tag": "myboxh743-mini-v2-vib-9.1.0-r10-dev"
     },
     {
       "tag": "myboxh743-mini-v2-9.1.0-r11-dev",
@@ -1501,7 +1587,9 @@
           "sha256": "db980001967f9efcf4587f410a820ba2575447221fc378c7acb2bf9fb41d0d60",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r11-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r10-dev: исправлено начальное согласование с microSD при старте. Для Mini 1.2 сохранены DShot, SBUS и формат Blackbox предыдущего выпуска.",
+      "previous_tag": "myboxh743-mini-v2-9.1.0-r10-dev"
     },
     {
       "tag": "myboxh743-mini-9.1.0-r11-dev",
@@ -1531,7 +1619,9 @@
           "sha256": "d3b35cfc79425a565f9f44bd2acf37fcd6b4ac7e0890117ceb762f6cbec49ce6",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r11-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r10-dev: исправлено начальное согласование с microSD при старте. Для Mini 1.1 сохранены DShot, SBUS и формат Blackbox предыдущего выпуска.",
+      "previous_tag": "myboxh743-mini-9.1.0-r10-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-9.1.0-r10-dev",
@@ -1561,7 +1651,9 @@
           "sha256": "ca8443e16108cb0c43ed1e900d66d722508705a132067df78e1d7ac171bfdb9b",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r10-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r7-dev: исправлена обработка передач SDMMC и включён DShot в настройках моторов. Для Mini 1.2 Vib сохранена возможность обычных PWM-серв на остальных подходящих выходах; аппаратное назначение DMA зависит от выхода.",
+      "previous_tag": "myboxh743-mini-v2-vib-9.1.0-r7-dev"
     },
     {
       "tag": "myboxh743-mini-v2-9.1.0-r10-dev",
@@ -1591,7 +1683,9 @@
           "sha256": "c296fa66b74935d432fc0456c7df397a1f9ab10708bca738269950ee10a01f9e",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r10-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r7-dev: исправлена обработка передач SDMMC и включён DShot в настройках моторов. Для Mini 1.2 сохранена возможность обычных PWM-серв на остальных подходящих выходах; аппаратное назначение DMA зависит от выхода.",
+      "previous_tag": "myboxh743-mini-v2-9.1.0-r7-dev"
     },
     {
       "tag": "myboxh743-mini-9.1.0-r10-dev",
@@ -1621,7 +1715,9 @@
           "sha256": "f2fc205afe05db64b09e5698e2bb203d6df18ed1cf0beb12f2b1fff49704221c",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r10-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r7-dev: исправлена обработка передач SDMMC и включён DShot в настройках моторов. Для Mini 1.1 сохранена возможность обычных PWM-серв на остальных подходящих выходах; аппаратное назначение DMA зависит от выхода.",
+      "previous_tag": "myboxh743-mini-9.1.0-r7-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-9.1.0-r7-dev",
@@ -1651,7 +1747,9 @@
           "sha256": "9e303effeff263cc5fc241040756c486edcaf561bee17bd2d31e2a5efaad54d8",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r7-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r6-dev: улучшен запуск SDMMC: подтяжки CMD/DAT, пробное чтение при старте, переход к однобитному режиму при ошибке и диагностические сведения. Профиль датчиков Mini 1.2 Vib сохранён.",
+      "previous_tag": "myboxh743-mini-v2-vib-9.1.0-r6-dev"
     },
     {
       "tag": "myboxh743-mini-v2-9.1.0-r7-dev",
@@ -1681,7 +1779,9 @@
           "sha256": "8321811d7734654f8ba8660501a88495b6ab6cd62dcfcd79cf31446051262447",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r7-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r6-dev: улучшен запуск SDMMC: подтяжки CMD/DAT, пробное чтение при старте, переход к однобитному режиму при ошибке и диагностические сведения. Профиль датчиков Mini 1.2 сохранён.",
+      "previous_tag": "myboxh743-mini-v2-9.1.0-r6-dev"
     },
     {
       "tag": "myboxh743-mini-9.1.0-r7-dev",
@@ -1711,7 +1811,9 @@
           "sha256": "63697533bb0fb805aa9b6e37745c36f2a977fad4c72608964e2ee0aee8c9d36b",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r7-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r6-dev: улучшен запуск SDMMC: подтяжки CMD/DAT, пробное чтение при старте, переход к однобитному режиму при ошибке и диагностические сведения. Профиль датчиков Mini 1.1 сохранён.",
+      "previous_tag": "myboxh743-mini-9.1.0-r6-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-9.1.0-r6-dev",
@@ -1741,7 +1843,9 @@
           "sha256": "63540fbd9a98c8d46932a1680ec08c8ce98a0aedf45fd82913b1b1d3058e7574",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r6-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r5-dev: исправлено монтирование SD для Blackbox: FAT16/FAT32 распознаётся как внутри раздела MBR, так и без таблицы разделов. Это изменение файловой системы применяется к Mini 1.2 Vib.",
+      "previous_tag": "myboxh743-mini-v2-vib-9.1.0-r5-dev"
     },
     {
       "tag": "myboxh743-mini-v2-9.1.0-r6-dev",
@@ -1771,7 +1875,9 @@
           "sha256": "3d5c369cc4e9a1afc488e5ff9aef0195a9149dddf53a652d411612820b852594",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r6-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r5-dev: исправлено монтирование SD для Blackbox: FAT16/FAT32 распознаётся как внутри раздела MBR, так и без таблицы разделов. Это изменение файловой системы применяется к Mini 1.2.",
+      "previous_tag": "myboxh743-mini-v2-9.1.0-r5-dev"
     },
     {
       "tag": "myboxh743-mini-9.1.0-r6-dev",
@@ -1801,7 +1907,9 @@
           "sha256": "b9963e4f82d9c2454e3eac3fbe3c8ffb349f78c1093f76332004047dad187a1f",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r6-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r5-dev: исправлено монтирование SD для Blackbox: FAT16/FAT32 распознаётся как внутри раздела MBR, так и без таблицы разделов. Это изменение файловой системы применяется к Mini 1.1.",
+      "previous_tag": "myboxh743-mini-9.1.0-r5-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-9.1.0-r5-dev",
@@ -1831,7 +1939,9 @@
           "sha256": "042cac0850b87eac5920d9000d1d9132b0fa4c8c1647377ddf77ba13963b91c7",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r5-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r4-dev: добавлен последовательный поиск MS4525 на доступных внешних I²C вместо единственной жёстко выбранной шины. Состав IMU и барометров Mini 1.2 Vib сохранён.",
+      "previous_tag": "myboxh743-mini-v2-vib-9.1.0-r4-dev"
     },
     {
       "tag": "myboxh743-mini-v2-9.1.0-r5-dev",
@@ -1861,7 +1971,9 @@
           "sha256": "bca9cf9a59d1babeaf4932b6e8863a8050fe4a3849407ac5287da5414ff2f996",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r5-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r4-dev: добавлен последовательный поиск MS4525 на доступных внешних I²C вместо единственной жёстко выбранной шины. Состав IMU и барометров Mini 1.2 сохранён.",
+      "previous_tag": "myboxh743-mini-v2-9.1.0-r4-dev"
     },
     {
       "tag": "myboxh743-mini-9.1.0-r5-dev",
@@ -1891,7 +2003,9 @@
           "sha256": "c2b6130b08cfc84a5bbe36be573c392cdcf9db358769f3d517781241d7c1a768",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r5-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r4-dev: добавлен последовательный поиск MS4525 на доступных внешних I²C вместо единственной жёстко выбранной шины. Состав IMU и барометров Mini 1.1 сохранён.",
+      "previous_tag": "myboxh743-mini-9.1.0-r4-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-9.1.0-r4-dev",
@@ -1921,7 +2035,9 @@
           "sha256": "d1cd4de74e6b827d1de28304de38906e8a13961cb3253e09cad0a37233f7dc71",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r4-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r3-dev: пересборка Mini 1.2 Vib. Изменение серии r4 — MS4525 на внешней I²C2 Mini 1.1; отдельное новое назначение датчиков этой платы не заявлено.",
+      "previous_tag": "myboxh743-mini-v2-vib-9.1.0-r3-dev"
     },
     {
       "tag": "myboxh743-mini-v2-9.1.0-r4-dev",
@@ -1951,7 +2067,9 @@
           "sha256": "9213e07ed920b0a6e78eb5c606707b09fc97d6d09a505835284862eac86bd73a",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r4-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r3-dev: пересборка Mini 1.2. Изменение серии r4 — MS4525 на внешней I²C2 Mini 1.1; отдельное новое назначение датчиков этой платы не заявлено.",
+      "previous_tag": "myboxh743-mini-v2-9.1.0-r3-dev"
     },
     {
       "tag": "myboxh743-mini-9.1.0-r4-dev",
@@ -1981,7 +2099,9 @@
           "sha256": "9857fc1399aa1bcbdc13b7f676ba7c2f7be5469590eb103eee98d7d08b950c53",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r4-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r3-dev: добавлена поддержка датчика воздушной скорости MS4525 на внешней I²C2 Mini 1.1.",
+      "previous_tag": "myboxh743-mini-9.1.0-r3-dev"
     },
     {
       "tag": "myboxh743-mini-v2-4.7.1-r2-dev",
@@ -2071,7 +2191,9 @@
           "sha256": "0cdb941088dd834794ef441593405df9d44914834bd24b92248ab70411ff86f9",
           "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r2-dev/MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r2-dev.bin"
         }
-      ]
+      ],
+      "changes": "По сравнению с r1-dev: в компенсации SPA06-003 учтён кубический коэффициент c31. Обычная Mini 1.2 получила исправление расчёта давления без добавления второй IMU; её профиль сохранён.",
+      "previous_tag": "myboxh743-mini-v2-4.7.1-r1-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-4.7.1-r2-dev",
@@ -2161,7 +2283,9 @@
           "sha256": "907d3b25028f9a2e11aab99c240454c2b3619b4bae700548b6e3941ede27e26f",
           "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r2-dev/MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r2-dev.bin"
         }
-      ]
+      ],
+      "changes": "По сравнению с r1-dev: в компенсации SPA06-003 учтён кубический коэффициент c31. У Vib изменён приоритет в пользу изолированной IMU и второго барометра. Типы IMU в историческом профиле ещё привязаны к платам наоборот; новая комплектация исправлена в цикле №1.",
+      "previous_tag": "myboxh743-mini-v2-vib-4.7.1-r1-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-9.1.0-r3-dev",
@@ -2191,7 +2315,9 @@
           "sha256": "abb0a2b05331a060ff87110f5eac811d03649eaf7a17fd435232cb6a25457ce3",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r3-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r2-dev: добавлен SBUS на выделенном RCIN через mybox_sbus_rcin. Для Vib также изменён приоритет в пользу выносных IMU и барометра в историческом профиле.",
+      "previous_tag": "myboxh743-mini-v2-vib-9.1.0-r2-dev"
     },
     {
       "tag": "myboxh743-mini-v2-9.1.0-r3-dev",
@@ -2221,7 +2347,9 @@
           "sha256": "ba88dc30353f3b391b47385358bbe9465f11c7c20ef37fafed42876d782f60ed",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r3-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r2-dev: добавлен SBUS на выделенном RCIN через mybox_sbus_rcin. Приоритет изолированных датчиков относится к соседней плате Vib, одиночный профиль этой платы сохранён.",
+      "previous_tag": "myboxh743-mini-v2-9.1.0-r2-dev"
     },
     {
       "tag": "myboxh743-mini-9.1.0-r3-dev",
@@ -2251,7 +2379,9 @@
           "sha256": "3a325b91fb36793dcc7167169fee7a3458b6114c2b640fc694048eb57d5e0b2d",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r3-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r2-dev: добавлен SBUS на выделенном RCIN через mybox_sbus_rcin. Приоритет изолированных датчиков относится к соседней плате Vib, одиночный профиль этой платы сохранён.",
+      "previous_tag": "myboxh743-mini-9.1.0-r2-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-9.1.0-r2-dev",
@@ -2281,7 +2411,9 @@
           "sha256": "699cf8170a93b331c59d0b54f56241d59c5fa037cc52d9047726d48b7e82ac04",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r2-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r1-dev: добавлены драйвер второго ICM-42670 и независимые состояния двух SPA06-003, датчики модуля стали доступны в прежней конфигурации Vib. Основной при загрузке оставалась IMU основной платы. Привязка типов к месту установки исправлена позже в цикле №1.",
+      "previous_tag": "myboxh743-mini-v2-vib-9.1.0-r1-dev"
     },
     {
       "tag": "myboxh743-mini-v2-9.1.0-r2-dev",
@@ -2311,7 +2443,9 @@
           "sha256": "9ab501cdb18ba2878024203f0075568f089daec8b31d84eaa48b4dee28844520",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r2-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r1-dev: пересборка Mini 1.2. Изменение серии r2 касается датчиков модуля Vib; этой плате вторая IMU и второй барометр не добавлялись, прежний одиночный профиль сохранён.",
+      "previous_tag": "myboxh743-mini-v2-9.1.0-r1-dev"
     },
     {
       "tag": "myboxh743-mini-9.1.0-r2-dev",
@@ -2341,7 +2475,9 @@
           "sha256": "64c80c793d31060ca257ffc17ff3e6b4a9ceff385d7eaecd243740940c79ba61",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r2-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "По сравнению с r1-dev: пересборка Mini 1.1. Изменение серии r2 касается датчиков модуля Vib; этой плате вторая IMU и второй барометр не добавлялись, прежний одиночный профиль сохранён.",
+      "previous_tag": "myboxh743-mini-9.1.0-r1-dev"
     },
     {
       "tag": "myboxh743-mini-v2-vib-9.1.0-r1-dev",
@@ -2371,7 +2507,9 @@
           "sha256": "1fcb816be25f7595846cd0d52621e71f6c6aa16e3564eb60f0b0b38105a5b0fe",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r1-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "Первый профиль INAV 9.1.0 для Mini 1.2 Vib: PWM, USB DFU и штатный HEX для Configurator 9.1. В прежнем профиле работала IMU основной платы, датчики выносного модуля были отключены.",
+      "previous_tag": null
     },
     {
       "tag": "myboxh743-mini-v2-9.1.0-r1-dev",
@@ -2401,7 +2539,9 @@
           "sha256": "1819c5e00c66acd5da4c4d223afa957201785309945861d30f8f9c8a2f797d5f",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r1-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "Первый профиль INAV 9.1.0 для Mini 1.2: PWM, USB DFU и штатный HEX для Configurator 9.1. Используются ICM-45686 и SPA06-003.",
+      "previous_tag": null
     },
     {
       "tag": "myboxh743-mini-9.1.0-r1-dev",
@@ -2431,7 +2571,9 @@
           "sha256": "2142acb0eb50a63582b75e4e2c6d03acaa4199c5899ca08c56257e7a5146ee35",
           "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r1-dev/SHA256SUMS.txt"
         }
-      ]
+      ],
+      "changes": "Первый профиль INAV 9.1.0 для Mini 1.1: PWM, USB DFU и штатный HEX для Configurator 9.1. Используются ICM-42688-P и MS5611.",
+      "previous_tag": null
     },
     {
       "tag": "myboxh743-mini-v2-4.7.1-r1-dev",
@@ -2521,7 +2663,9 @@
           "sha256": "a9f13c99aaf034c1356d273ed5ae93b47aa2eb66357139fbae7afd2ec05dd70d",
           "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r1-dev/MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r1-dev.bin"
         }
-      ]
+      ],
+      "changes": "Первый профиль Mini 1.2 на ArduPilot 4.7.1: ICM-45686 на SPI2, SPA06-003, OSD и 13 PWM. Добавлена отдельная упаковка Copter, Plane и Rover. Нагрев PA15 по умолчанию отключён.",
+      "previous_tag": null
     },
     {
       "tag": "myboxh743-mini-v2-vib-4.7.1-r1-dev",
@@ -2611,7 +2755,9 @@
           "sha256": "6a821c7328de1435a5bc4ec8b6b1f71475b8e899322dae698756c575e5e8f23f",
           "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r1-dev/MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r1-dev.bin"
         }
-      ]
+      ],
+      "changes": "Первый профиль Mini 1.2 Vib на ArduPilot 4.7.1: две IMU, два SPA06-003, 13 PWM и отдельные файлы Copter, Plane и Rover. Использовалась прежняя обратная привязка типов IMU к основной плате и модулю; она исправлена в новом цикле №1. Нагрев по умолчанию отключён.",
+      "previous_tag": null
     },
     {
       "tag": "myboxh743-pro-4.7.1-r1",
@@ -2719,7 +2865,9 @@
           "sha256": "38067680850f64e8f2f44ec88b0d3927f2bf3f02c3b80f34cc0b36e40e9ce0b4",
           "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-pro-4.7.1-r1/MyboxH743_pro-rover-myboxh743-pro-4.7.1-r1.bin"
         }
-      ]
+      ],
+      "changes": "Первый архивный комплект ArduPilot 4.7.1 для Pro: Copter, Plane и Rover на H743 с отдельным STM32F103 IOMCU. В комплект вошли файлы основного контроллера, согласованная прошивка IOMCU и загрузчики.",
+      "previous_tag": null
     },
     {
       "tag": "myboxh743-mini-4.7.1-r1",
@@ -2809,7 +2957,9 @@
           "sha256": "d51f5f82451430d6f517e9fa082b65a2d636d468bb12b1ae50bccd1ed77aab4e",
           "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r1/MyboxH743_mini-rover-myboxh743-mini-4.7.1-r1.bin"
         }
-      ]
+      ],
+      "changes": "Первый архивный комплект ArduPilot 4.7.1 для Mini 1.1: Copter, Plane и Rover, ICM-42688-P и MS5611, 14 выходов PWM. Выпущены APJ, BIN и полные HEX с загрузчиком платы.",
+      "previous_tag": null
     }
   ]
 }

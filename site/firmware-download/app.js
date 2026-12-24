@@ -123,7 +123,9 @@ function renderRelease(release) {
   const boardName = release.board === "mini" ? "MyboxH743 Mini v1" : release.board_name;
   card.querySelector(".release-title").textContent = `${boardName} · ${firmwareNames[release.firmware || "ardupilot"]} ${(release.upstream_version || release.version)} · ${release.generation ? "№" : "r"}${release.revision}`;
   card.querySelector(".release-tag").textContent = release.tag;
-  const summary = releaseNotes.summary(release);
+  const summary = release.generation
+    ? technicalNotes.summary(release) || 'Описание изменений временно недоступно. Обновите страницу.'
+    : releaseNotes.summary(release);
   card.querySelector(".release-summary").textContent = summary;
   card.querySelector(".release-summary").title = summary;
   const releaseLink = card.querySelector(".release-link");
@@ -262,6 +264,7 @@ async function initialize() {
     const response = await fetch("firmware-index.json", { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     state.catalog = await response.json();
+    try { await technicalNotes.load(); } catch (error) { console.warn(error.message); }
     elements.loading.hidden = true;
     elements.time.textContent = `Каталог обновлён ${formatDate(state.catalog.generated_at)}`;
     elements.privateNote.hidden = !state.catalog.requires_github_access;
