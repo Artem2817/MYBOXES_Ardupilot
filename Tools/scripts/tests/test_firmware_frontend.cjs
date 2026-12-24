@@ -91,3 +91,16 @@ function raw(rev=18){
   assert.equal(filtered.releases[0].revision,18);
   console.log("Frontend selection, compatibility, permanent links, pagination and offline fallback: passed");
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
+const variants = {generation:"20261224", releases:[
+ {firmware:"ardupilot",board:"mini-v2",vehicle:"copter",version:"4.7.1",revision:1,channel:"dev",tag:"dev1"},
+ {firmware:"ardupilot",board:"mini-v2",vehicle:"plane",version:"4.7.1",revision:1,channel:"beta",tag:"dev1"}
+]};
+assert.equal(model.candidates(variants,{firmware:"ardupilot",board:"mini-v2",vehicle:"copter",channel:"all"}).length,1);
+assert.equal(model.candidates(variants,{firmware:"ardupilot",board:"mini-v2",vehicle:"copter",channel:"beta"}).length,0);
+(async()=>{
+ let requested;
+ const refreshed=await live.refresh(variants,async url=>{requested=url;return {ok:true,json:async()=>({...variants,registry_schema:1})};});
+ assert.equal(requested,"firmware-index.json");
+ assert.equal(refreshed.generation,"20261224");
+})().catch(error=>{console.error(error);process.exitCode=1;});

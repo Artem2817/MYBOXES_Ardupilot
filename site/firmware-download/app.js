@@ -55,7 +55,7 @@ function updateUrl() {
 }
 
 function releaseLabel(release) {
-  return `${firmwareNames[release.firmware || "ardupilot"]} ${release.version} · r${release.revision} · ${channelNames[release.channel] || release.channel}`;
+  return `${firmwareNames[release.firmware || "ardupilot"]} ${release.version} · ${release.generation ? "DEV " : "r"}${release.revision} · ${channelNames[release.channel] || release.channel}`;
 }
 
 function selectedCandidates() {
@@ -121,7 +121,7 @@ function renderRelease(release) {
   badge.classList.add(release.channel);
   card.querySelector(".release-date").textContent = formatDate(release.published_at);
   const boardName = release.board === "mini" ? "MyboxH743 Mini v1" : release.board_name;
-  card.querySelector(".release-title").textContent = `${boardName} · ${firmwareNames[release.firmware || "ardupilot"]} ${release.version} · r${release.revision}`;
+  card.querySelector(".release-title").textContent = `${boardName} · ${firmwareNames[release.firmware || "ardupilot"]} ${release.version} · ${release.generation ? "DEV " : "r"}${release.revision}`;
   card.querySelector(".release-tag").textContent = release.tag;
   const summary = releaseNotes.summary(release);
   card.querySelector(".release-summary").textContent = summary;
@@ -197,7 +197,7 @@ function render() {
       : "Выберите выпуск, чтобы увидеть подходящие инструкции подключения.";
   }
   elements.selectionNote.textContent = state.firmware === "inav"
-    ? (state.line === "9" ? "INAV 9.1 · Configurator 9.1. Последняя версия выбирается для каждой платы отдельно. Проверенная r15 доступна в канале Stable."
+    ? (state.line === "9" ? "INAV 9.1 · Configurator 9.1. Последняя версия выбирается для каждой платы отдельно. Статус проверки указан рядом с каждой версией."
       : "INAV 10 · основа 10.0.0-rc2, Configurator 10.0. Новые возможности выходят в Dev; Stable этой линии пока нет.")
     : "ArduPilot: выберите тип аппарата. Канал указан у каждого выпуска; опубликованных Stable пока нет.";
   document.dispatchEvent(new CustomEvent("mybox:selection", { detail: {

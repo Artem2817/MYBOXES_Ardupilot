@@ -109,7 +109,7 @@ h1 em { color: var(--orange); font-style: normal; font-weight: 500; }
 .release-meta { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .875rem; }
 .channel-badge { padding: 5px 8px; border-radius: 999px; text-transform: uppercase; font-size: .875rem; letter-spacing: .12em; font-weight: 900; }
 .channel-badge.stable { color: var(--green); background: rgba(101,230,167,.1); }
-.channel-badge.beta { color: var(--yellow); background: rgba(255,209,102,.1); }
+.channel-badge.beta { color: #71c7ff; background: rgba(113,199,255,.1); }
 .channel-badge.dev { color: var(--orange); background: rgba(255,138,61,.1); }
 .release-title { margin: 12px 0 7px; font-size: 30px; letter-spacing: -.035em; }
 .release-tag { color: var(--muted); font-size: .875rem; }

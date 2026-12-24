@@ -68,6 +68,7 @@ jobs:
           --repository "$GITHUB_REPOSITORY"
           --inav-repository Artem2817/MYBOXES_INAV
           --diag-repository Artem2817/MYBOXES_Diag
+          --registry site/firmware-download/release-registry.json
           --source site/firmware-download
           --output _site
 

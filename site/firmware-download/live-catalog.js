@@ -36,6 +36,12 @@ const liveCatalog = (() => {
     return 0;
   }
   async function refresh(catalog, request = fetch) {
+    if (catalog.generation) {
+      const response = await request("firmware-index.json", {cache: "no-store"});
+      if (!response.ok) return null;
+      const updated = await response.json();
+      return updated.generation === catalog.generation && updated.registry_schema === 1 ? updated : null;
+    }
     const sources = { ardupilot: "Artem2817/MYBOXES_Ardupilot", inav: "Artem2817/MYBOXES_INAV" };
     const entries = Object.entries(sources);
     const results = await Promise.allSettled(entries.map(async ([firmware, repo]) => {

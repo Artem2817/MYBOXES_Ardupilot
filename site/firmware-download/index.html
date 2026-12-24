@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
   <head>
+    <meta name="robots" content="noindex, nofollow">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080b12" />
@@ -9,7 +10,7 @@
       content="Каталог прошивок ArduPilot и INAV для полётных контроллеров MYBOXES H743"
     />
     <title>MYBOXES Firmware</title>
-    <link rel="stylesheet" href="styles.css?v=portal2" />
+    <link rel="stylesheet" href="styles.css?v=dev1-20261224" />
   </head>
   <body>
     <div class="background-grid" aria-hidden="true"></div>
@@ -20,7 +21,7 @@
             <image href="assets/myboxes-labs-logo.png" width="2560" height="1152" />
           </svg>
         </a>
-        <a class="repo-link" href="diagnostics.html?v=0.3.20">MyboxDiag</a>
+        <a class="repo-link" href="diagnostics.html?v=0.3.20">MyboxDiag</a><a class="repo-link" href="https://github.com/Artem2817/MYBOXES_Ardupilot/actions/workflows/release-status.yml">Изменить статус</a>
         <a class="repo-link" id="repo-link" href="#" target="_blank" rel="noreferrer">
           GitHub
         </a>
@@ -66,19 +67,11 @@
         <div class="board-switch" role="group" aria-label="Полётный контроллер">
           <button class="board-button active" type="button" data-board="mini-v2">
             <span class="board-icon">M2</span>
-            <span><strong>MyboxH743 Mini v2</strong><small>Без виброизоляции · ICM-45686</small></span>
+            <span><strong>MyboxH743 Mini 1.2</strong><small>Без виброизоляции · ICM-45686</small></span>
           </button>
           <button class="board-button" type="button" data-board="mini-v2-vib">
             <span class="board-icon">V2</span>
-            <span><strong>MyboxH743 Mini v2 Vib</strong><small id="vib-description">С виброизоляцией · два IMU</small></span>
-          </button>
-          <button class="board-button" type="button" data-board="mini">
-            <span class="board-icon">M</span>
-            <span><strong>MyboxH743 Mini v1</strong><small>Первая версия платы</small></span>
-          </button>
-          <button class="board-button" type="button" data-board="pro">
-            <span class="board-icon">P</span>
-            <span><strong>MyboxH743 Pro</strong><small>H743 + STM32F103 IOMCU</small></span>
+            <span><strong>MyboxH743 Mini 1.2 Vib</strong><small id="vib-description">С виброизоляцией · два IMU</small></span>
           </button>
         </div>
 
@@ -341,10 +334,10 @@ status</code></pre>
       </article>
     </template>
 
-    <script src="catalog-model.js?v=2" defer></script>
-    <script src="release-notes.js?v=1" defer></script>
-    <script src="live-catalog.js?v=5" defer></script>
-    <script src="app.js?v=9" defer></script>
+    <script src="catalog-model.js?v=dev1-20261224" defer></script>
+    <script src="release-notes.js?v=dev1-20261224" defer></script>
+    <script src="live-catalog.js?v=dev1-20261224" defer></script>
+    <script src="app.js?v=dev1-20261224" defer></script>
     <script src="hardware-reference.js?v=4" defer></script>
     <script src="copy-commands.js?v=1" defer></script>
     <script src="guide-navigation.js?v=1" defer></script>

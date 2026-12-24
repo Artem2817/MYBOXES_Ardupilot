@@ -1,0 +1,62 @@
+name: Update one firmware status
+on:
+  workflow_dispatch:
+    inputs:
+      variant_id:
+        description: One platform, board, vehicle and DEV index
+        required: true
+        type: choice
+        options:
+          - ardupilot:mini-v2:copter:dev1-20261224
+          - ardupilot:mini-v2:plane:dev1-20261224
+          - ardupilot:mini-v2:rover:dev1-20261224
+          - ardupilot:mini-v2-vib:copter:dev1-20261224
+          - ardupilot:mini-v2-vib:plane:dev1-20261224
+          - ardupilot:mini-v2-vib:rover:dev1-20261224
+          - inav9:mini-v2:inav:dev1-20261224
+          - inav9:mini-v2-vib:inav:dev1-20261224
+          - inav10:mini-v2:inav:dev1-20261224
+          - inav10:mini-v2-vib:inav:dev1-20261224
+      to_status:
+        description: Next verified status
+        required: true
+        type: choice
+        options: [BETA, STABLE]
+      reason:
+        description: Public evidence and reason; do not include confidential information
+        required: true
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: release-status
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.actor == 'Artem2817'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Verify files and update one registry entry
+        env:
+          VARIANT_ID: ${{ inputs.variant_id }}
+          TO_STATUS: ${{ inputs.to_status }}
+          REQUEST_COMMIT: ${{ github.sha }}
+          EVIDENCE: ${{ inputs.reason }}
+        run: |
+          git config user.name Artem2817
+          git config user.email 165013830+Artem2817@users.noreply.github.com
+          python3 Tools/scripts/release_status.py \
+            --registry site/firmware-download/release-registry.json \
+            --id "$VARIANT_ID" --to "$TO_STATUS" \
+            --expected-registry-ref "$REQUEST_COMMIT" --reason "$EVIDENCE"
+          git add -- site/firmware-download/release-registry.json
+          git commit -m "catalog: record one verified firmware status transition"
+          git push origin HEAD:main
+      - name: Refresh the published catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run firmware-download-site.yml --ref main

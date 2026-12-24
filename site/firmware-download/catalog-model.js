@@ -15,11 +15,13 @@ const catalogModel = (() => {
     return catalog.releases.filter(r => !isArchived(catalog, r) &&
       (r.firmware || "ardupilot") === selection.firmware && r.board === selection.board &&
       (selection.firmware !== "inav" || r.version.split(".")[0] === selection.line) &&
+      (!r.vehicle || r.vehicle === "inav" || r.vehicle === selection.vehicle) &&
       (selection.channel === "all" || r.channel === selection.channel)
     ).sort(compare);
   }
   function capabilities(release) {
     if (!release || release.firmware !== "inav") return { can: false, dshot: false, escTelemetry: false, imuReserve: false };
+    if (release.generation) return release.capabilities || { can: false, dshot: false, escTelemetry: false, imuReserve: false };
     const major = Number(release.version.split(".")[0]), revision = release.revision;
     return {
       can: major === 10 && revision >= 16,

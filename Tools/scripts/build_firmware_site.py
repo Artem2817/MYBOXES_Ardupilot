@@ -263,6 +263,7 @@ def main() -> None:
     parser.add_argument("--repository", required=True)
     parser.add_argument("--inav-repository")
     parser.add_argument("--diag-repository")
+    parser.add_argument("--registry", type=Path)
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -275,7 +276,11 @@ def main() -> None:
         raise ValueError("source and output directories must not contain one another")
 
     token = os.environ.get("GH_TOKEN", "")
-    catalog = build_catalog(args.repository, token, args.inav_repository)
+    if args.registry:
+        from release_status import catalog as registry_catalog
+        catalog = registry_catalog(json.loads(args.registry.read_text(encoding="utf-8")))
+    else:
+        catalog = build_catalog(args.repository, token, args.inav_repository)
 
     if output.exists():
         shutil.rmtree(output)
