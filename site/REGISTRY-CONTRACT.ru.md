@@ -6,7 +6,7 @@ GitHub Pages публикует его как release-registry.json и прои�
 
 Один variants[] соответствует одной платформе, плате, типу аппарата и индексу.
 Платформы ardupilot, inav9, inav10. Платы mini-v2, mini-v2-vib. Для ArduPilot vehicle copter/plane/rover, для INAV vehicle inav.
-Новые INAV имеют build_version (semver, сейчас 1.0.0), ID platform:board:vehicle:dev1.0.0 и тег myboxh743-board-UPSTREAM-dev1.0.0.
+INAV имеют build_version (semver: обычная Mini 1.0.0, Vib 1.0.1), ID platform:board:vehicle:dev1.0.0 и тег myboxh743-board-UPSTREAM-dev1.0.0.
 Три обычных Mini ArduPilot сохраняют ID platform:board:vehicle:dev1-20261224 и content_sha256. Их версия для отображения — index.0.0. Исправленная тройка Vib получает build_version=1.0.0 и неизменяемые новые ID/тег dev1.0.0.
 Общий формат для пользователя: STATUS + пробел + (build_version либо index.0.0): DEV 1.0.0, BETA 1.0.0, STABLE 1.0.0.
 upstream_version/version обозначают основу и не являются номером нашей сборки. Для следующих выпусков допустима 1.0.1 и далее.
@@ -52,3 +52,5 @@ capabilities отражают реализацию, а не аппаратную
 Tools/scripts/approved-vib-dev1-corrections.json разрешает только один точный переход для трёх AP Vib и двух INAV Vib: предыдущие id/tag/content_sha256, новый tag/source SHA и полный набор хешей/размеров файлов закреплены в исходниках. Применяется только к прежним DEV с пустой history. Совпадающая версия без такого разрешения не импортируется. Все три аппарата AP меняются атомарно; ошибки и неполные наборы сохраняют предыдущие записи. Обычная Mini и опубликованная история не меняются. Supersedes в новых пяти записях передаёт потребителю точные прежние ID и отпечатки.
 
 Событие release не развёртывает Pages от тега: отдельный job штатным GITHUB_TOKEN запрашивает workflow_dispatch на main. Только этому job выдано actions:write. Публикация остаётся на разрешённой ветке main; правила защиты github-pages, теги и файлы не меняются. Запуски workflow_dispatch не вызывают повторный dispatch.
+
+Версии независимы для каждой platform/board/vehicle. На 24.12.2026 новые INAV9/10 Vib имеют DEV 1.0.1 и новые ID :dev1.0.1 с supersedes на точные axes1; обычные INAV и все AP остаются DEV 1.0.0. В новых 1.0.1 нет artifact_revision. Импорт сравнивает semver только внутри своей модели/линии, а одноразовые approvals axes1 не могут понизить более свежую запись. Статусы и бинарники остальных восьми не меняются.

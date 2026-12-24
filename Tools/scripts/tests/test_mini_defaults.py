@@ -69,3 +69,30 @@ int main() {
             path=Path(name); (path/'axes.cpp').write_text(code)
             subprocess.run(['g++','-Wall','-Wextra','-Werror',str(path/'axes.cpp'),'-o',str(path/'axes')],check=True)
             subprocess.run([str(path/'axes')],check=True)
+
+    def test_vib_barometer_priority_uses_stock_ap_selection(self):
+        defaults=parameters('MyboxH743_mini_v2_vib')
+        self.assertEqual(defaults['BARO_PRIMARY'],1)
+        self.assertEqual(defaults.get('EK3_AFFINITY',0),0)
+        text=subprocess.check_output(['git','-C',str(ROOT),'show','HEAD:libraries/AP_Baro/AP_Baro.cpp'],text=True)
+        a=text.index('    // choose primary sensor')
+        b=text.index('#if AP_FIELD_ELEVATION_ENABLED',a)
+        body=text[a:b]
+        code="""#include <cassert>
+#include <cstdint>
+static bool health[2];
+static int _primary_baro=1,_num_sensors=2,_primary=0;
+static bool healthy(unsigned i){return i<2&&health[i];}
+static void select(){""" + body + """}
+int main(){
+ health[0]=health[1]=true;select();assert(_primary==1);
+ health[1]=false;select();assert(_primary==0&&healthy(_primary));
+ health[0]=false;select();assert(!healthy(_primary));
+ health[1]=true;select();assert(_primary==1&&healthy(_primary));
+ _primary_baro=0;health[0]=true;select();assert(_primary==0);
+}
+"""
+        with tempfile.TemporaryDirectory() as name:
+            path=Path(name);(path/'baro.cpp').write_text(code)
+            subprocess.run(['g++','-Wall','-Wextra','-Werror',str(path/'baro.cpp'),'-o',str(path/'baro')],check=True)
+            subprocess.run([str(path/'baro')],check=True)

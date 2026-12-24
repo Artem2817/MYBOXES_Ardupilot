@@ -11,7 +11,12 @@ The normal Invensensev3 driver and AP_Math rotation apply to gyro and accelerome
 SPA06-003 uses the SPL06 driver, main I2C1/0x76 and module I2C1/0x77.
 EK3_IMU_MASK=3 enables both IMU lanes; EK3_PRIMARY=0 selects the first enabled lane, isolated IMU0, at startup.
 BARO_PRIMARY=1 is unchanged: barometer 0 is main-board I2C1/0x76; barometer 1 is module I2C1/0x77.
-The module address still requires physical confirmation; IMU order does not determine barometer order.
+The owner-confirmed module SDO is unconnected (0x77); lower main-board SDO is grounded (0x76).
+Both are on I2C1: a shared bus failure is not independent redundancy.
+Stock AP_Baro polls both, selects the healthy BARO_PRIMARY=1 and falls back to another healthy barometer.
+EK3_AFFINITY=0 is the factory default: barometer selection is not tied to EKF lane/IMU numbering.
+This update does not change AP barometer algorithms or any released ArduPilot files.
+IMU order does not determine barometer order. Physical checks of this build remain outstanding.
 Both IMUs remain enabled in EKF3 so normal lane switching is available.
 After changing the upper orientation, recalibrate with the actual board mounting and verify all six directions on both IMUs before flight.
 AT7456E uses the MAX7456-compatible OSD driver on SPI4.

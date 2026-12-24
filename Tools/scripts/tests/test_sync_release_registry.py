@@ -447,6 +447,22 @@ class ApprovedCorrectionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             status.validate(result)
 
+    def test_newer_semver_can_never_roll_back_to_the_axes_correction(self):
+        approval,_,_=self.approval()
+        self.corrections=[approval]
+        corrected,notes,warnings=self.run_sync()
+        self.assertFalse(warnings)
+        self.registry,self.notes=corrected,notes
+        self.client.release('inav9','mini-v2-vib','1.0.1')
+        newer,notes,warnings=self.run_sync()
+        self.assertFalse(warnings)
+        self.registry,self.notes=newer,notes
+        again,_,warnings=self.run_sync()
+        self.assertFalse(warnings);self.assertEqual(again,newer)
+        row=status.select_variant(again,'inav9','mini-v2-vib','inav','1.0.1')
+        self.assertTrue(row['id'].endswith(':dev1.0.1'))
+        self.assertNotIn('artifact_revision',row)
+
 
 if __name__ == '__main__':
     unittest.main()
