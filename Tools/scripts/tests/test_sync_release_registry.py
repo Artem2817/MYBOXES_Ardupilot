@@ -86,7 +86,7 @@ class FakeGitHub:
         repo = sync.REPOS[0] if platform == 'ardupilot' else sync.REPOS[1]
         tag = f'myboxh743-{board}-{upstream}-dev{version}'
         hwdef = 'MyboxH743_' + board.replace('-', '_')
-        self.line = dict(branch=f'inav-{major}', inav_major=major, upstream_tag=upstream + ('-rc2' if major == 10 else ''), upstream_commit=UPSTREAM, build_version=version, configurator='9.1' if major == 9 else '10.0')
+        self.line = dict(branch=f'inav-{major}', inav_major=major, upstream_tag=upstream + ('-rc2' if major == 10 else ''), upstream_commit=UPSTREAM, build_version='1.0.0', configurator='9.1' if major == 9 else '10.0')
         data = {}
         if platform == 'ardupilot':
             manifest_name = f'{hwdef}-{tag}-manifest.json'

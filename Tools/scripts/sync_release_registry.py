@@ -246,7 +246,7 @@ def candidate(client, repo, release, current):
                 or manifest.get('source_branch') != branch or manifest.get('version') != upstream
                 or manifest.get('channel') != 'dev'
                 or line.get('branch') != branch or line.get('inav_major') != major
-                or line.get('build_version') != version or manifest.get('upstream_release') != line.get('upstream_tag')
+                or manifest.get('upstream_release') != line.get('upstream_tag')
                 or line.get('upstream_tag', '').split('-', 1)[0] != upstream
                 or not re.fullmatch(r'[a-f0-9]{40}', line.get('upstream_commit', ''))
                 or manifest.get('upstream_commit') != line.get('upstream_commit')
