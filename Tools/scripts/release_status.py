@@ -34,6 +34,11 @@ def validate(registry):
         if build_version is not None and not re.fullmatch(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)", build_version):
             raise ValueError("Invalid build semantic version")
         suffix = f'dev{build_version}' if build_version else f'dev{row["index"]}-{registry["generation"]}'
+        artifact_revision = row.get("artifact_revision")
+        if artifact_revision is not None:
+            if artifact_revision != "axes1" or platform not in ("inav9", "inav10") or board != "mini-v2-vib" or build_version != "1.0.0":
+                raise ValueError("Invalid artifact correction identity")
+            suffix += "-" + artifact_revision
         expected = f'{platform}:{board}:{vehicle}:{suffix}'
         if row["id"] != expected or expected in ids or platform not in REPOSITORIES:
             raise ValueError("Duplicate or mismatched variant identity")

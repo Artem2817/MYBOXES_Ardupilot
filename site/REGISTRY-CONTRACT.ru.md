@@ -7,7 +7,7 @@ GitHub Pages публикует его как release-registry.json и прои�
 Один variants[] соответствует одной платформе, плате, типу аппарата и индексу.
 Платформы ardupilot, inav9, inav10. Платы mini-v2, mini-v2-vib. Для ArduPilot vehicle copter/plane/rover, для INAV vehicle inav.
 Новые INAV имеют build_version (semver, сейчас 1.0.0), ID platform:board:vehicle:dev1.0.0 и тег myboxh743-board-UPSTREAM-dev1.0.0.
-Шесть существующих ArduPilot сохраняют ID platform:board:vehicle:dev1-20261224 и content_sha256. Их версия для отображения — index.0.0.
+Три обычных Mini ArduPilot сохраняют ID platform:board:vehicle:dev1-20261224 и content_sha256. Их версия для отображения — index.0.0. Исправленная тройка Vib получает build_version=1.0.0 и неизменяемые новые ID/тег dev1.0.0.
 Общий формат для пользователя: STATUS + пробел + (build_version либо index.0.0): DEV 1.0.0, BETA 1.0.0, STABLE 1.0.0.
 upstream_version/version обозначают основу и не являются номером нашей сборки. Для следующих выпусков допустима 1.0.1 и далее.
 Новые INAV заменяют активные записи старого DEV 1 явным новым ID, URL и SHA; supersedes хранит прежние id, tag и content_sha256. Старые файлы и теги доступны по старым URL.
@@ -44,3 +44,9 @@ python3 Tools/scripts/release_status.py --registry site/firmware-download/releas
 capabilities отражают реализацию, а не аппаратную приёмку. Для обеих поддерживаемых INAV escTelemetry=true; imuReserve=true только на Mini 1.2 Vib, can=true только в INAV 10. Исправление метаданных 24.12.2026 изменило content_sha256 трёх записей, но не ID, SHA HEX/APJ, статусы или файлы.
 
 Номер новой INAV вводится только в build_version workflow. MYBOX_BUILD_VERSION применяется в памяти при сборке и упаковке; release-line.json и его upstream pin остаются неизменными. Импорт сверяет версию с тегом, манифестом и встроенной идентификацией HEX, а основу — с закреплёнными исходниками.
+
+## Точное исправление Vib в DEV 1.0.0
+
+Два INAV Vib имеют дополнительное поле artifact_revision="axes1". Их ID заканчивается на :dev1.0.0-axes1, тег на -dev1.0.0-axes1; build_version остаётся 1.0.0, отображение только DEV 1.0.0. Основа INAV 10 отдельно 10.0.0-rc2. Повышение статуса не меняет этот суффикс или SHA.
+
+Tools/scripts/approved-vib-dev1-corrections.json разрешает только один точный переход для трёх AP Vib и двух INAV Vib: предыдущие id/tag/content_sha256, новый tag/source SHA и полный набор хешей/размеров файлов закреплены в исходниках. Применяется только к прежним DEV с пустой history. Совпадающая версия без такого разрешения не импортируется. Все три аппарата AP меняются атомарно; ошибки и неполные наборы сохраняют предыдущие записи. Обычная Mini и опубликованная история не меняются. Supersedes в новых пяти записях передаёт потребителю точные прежние ID и отпечатки.

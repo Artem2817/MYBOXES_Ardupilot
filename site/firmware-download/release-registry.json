@@ -2,7 +2,7 @@
   "schema": 1,
   "generation": "20261224",
   "variant_count": 10,
-  "published_at": "2026-12-24T11:53:37.560548+00:00",
+  "published_at": "2026-12-24T15:25:30.691383+00:00",
   "variants": [
     {
       "id": "ardupilot:mini-v2:copter:dev1-20261224",
@@ -269,7 +269,7 @@
       "content_sha256": "b5e51c7ab5ad6da05e0df686d70a6d32252ab9d1864c8283db8705cfdd1fa9de"
     },
     {
-      "id": "ardupilot:mini-v2-vib:copter:dev1-20261224",
+      "id": "ardupilot:mini-v2-vib:copter:dev1.0.0",
       "platform": "ardupilot",
       "board": "mini-v2-vib",
       "vehicle": "copter",
@@ -277,87 +277,93 @@
       "hardware_revision": "Mini 1.2 Vib",
       "status": "DEV",
       "history": [],
-      "source_commit": "63d51dda8f8abdcb9bfdaadbba3e12e5682cf6fc",
+      "source_commit": "df1f5756a23a70649bc96cf2a6ceb4ff2d813e67",
       "version": "4.7.1",
-      "tag": "myboxh743-mini-v2-vib-4.7.1-dev1-20261224",
+      "build_version": "1.0.0",
+      "tag": "myboxh743-mini-v2-vib-4.7.1-dev1.0.0",
       "files": [
         {
-          "name": "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.bin",
+          "name": "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.bin",
           "size": 20276,
-          "sha256": "2e98473638821dd76cfcc6d37d0e6f105f2fc362e7cf7ddee94d3b96ae06091a",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.bin",
+          "sha256": "bb827794c3947421f844a33a2a50ed80b0678902fbae64b5ea4e00c239c81b0f",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.bin",
           "format": "bin",
           "component": "bootloader",
           "vehicle": null,
           "with_bootloader": false
         },
         {
-          "name": "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.hex",
+          "name": "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.hex",
           "size": 55796,
-          "sha256": "73cd6e74f07ac57bbf56a8b05d02a82a3f695edf7d635bc64db44386184c2d96",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.hex",
+          "sha256": "edb93cc1fa2454b3044cc289b5b95a44afe93bc51799dcba9644a74272dffd43",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.hex",
           "format": "hex",
           "component": "bootloader",
           "vehicle": null,
           "with_bootloader": false
         },
         {
-          "name": "MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-dev1-20261224-with-bootloader.hex",
-          "size": 4567268,
-          "sha256": "9752de776556381932ce9b898a56b28e524c8f2b56754db792338313af316235",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-dev1-20261224-with-bootloader.hex",
+          "name": "MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-with-bootloader.hex",
+          "size": 4569996,
+          "sha256": "c5bf38a5045c3959689bf769b34d756c8d5f62ac48f6cfb72b1df417c2b4d4b4",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-with-bootloader.hex",
           "format": "hex",
           "component": "vehicle",
           "vehicle": "copter",
           "with_bootloader": true
         },
         {
-          "name": "MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.apj",
-          "size": 1366073,
-          "sha256": "d5dceb8ae39232db165c4151903f5ea15ae9d3f970d07cdf7c106da532ce7d3a",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.apj",
+          "name": "MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.apj",
+          "size": 1367321,
+          "sha256": "ccf799d2d126f9dce8dade61f9e046db0ee602591d30a74d5bc413c9542fb263",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.apj",
           "format": "apj",
           "component": "vehicle",
           "vehicle": "copter",
           "with_bootloader": false
         },
         {
-          "name": "MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.bin",
-          "size": 1529596,
-          "sha256": "1ca9c8bec0da66ec76d35a23938490dac1bb2550d699be9622c9da4daa3959fb",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.bin",
+          "name": "MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.bin",
+          "size": 1530588,
+          "sha256": "f7d593426589f47d532ddc392452838902379dfa6b2cddf7e455e4034785d52b",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.bin",
           "format": "bin",
           "component": "vehicle",
           "vehicle": "copter",
           "with_bootloader": false
         },
         {
-          "name": "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1-20261224-SHA256SUMS.txt",
-          "size": 1745,
-          "sha256": "b632781d92b3062515f15c974cf77ef061367bbc36f72989b7316e4e8b433f41",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1-20261224-SHA256SUMS.txt",
+          "name": "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-SHA256SUMS.txt",
+          "size": 1685,
+          "sha256": "632376792e4b97aec0d1c12b2ed6a4ed0fa45e7ce1484edc11f821b4a9a15fd6",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-SHA256SUMS.txt",
           "format": "txt",
           "component": "metadata",
           "vehicle": null,
           "with_bootloader": false
         },
         {
-          "name": "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1-20261224-manifest.json",
-          "size": 4544,
-          "sha256": "0101aadd501981e6bc71dcee70b9022caaa38db988e6c70a5a05cf82d06b4033",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1-20261224-manifest.json",
+          "name": "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-manifest.json",
+          "size": 7398,
+          "sha256": "6773a99dd433fd89dcb1fd4c2dab6052084eda7dec2f7314a6efbccd1f88e39e",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-manifest.json",
           "format": "json",
           "component": "metadata",
           "vehicle": null,
           "with_bootloader": false
         }
       ],
-      "notes": "DEV 1 — новая сборка, идёт проверка. Полный HEX содержит загрузчик для выбранной платы, APJ предназначен для обновления соответствующего аппарата.",
+      "notes": "Полный HEX содержит загрузчик выбранной платы; APJ обновляет соответствующий аппарат. Приложение с 0x08020000.",
       "hardware_tested": false,
-      "content_sha256": "8677b31b5590259aa2901f59bb2b021099340912a826d2b8853802a7837905ae"
+      "supersedes": {
+        "id": "ardupilot:mini-v2-vib:copter:dev1-20261224",
+        "tag": "myboxh743-mini-v2-vib-4.7.1-dev1-20261224",
+        "content_sha256": "8677b31b5590259aa2901f59bb2b021099340912a826d2b8853802a7837905ae"
+      },
+      "content_sha256": "388c8134c61720f6dbec46afab2363e617236a68f3667dbd113028dbb843df6b"
     },
     {
-      "id": "ardupilot:mini-v2-vib:plane:dev1-20261224",
+      "id": "ardupilot:mini-v2-vib:plane:dev1.0.0",
       "platform": "ardupilot",
       "board": "mini-v2-vib",
       "vehicle": "plane",
@@ -365,87 +371,93 @@
       "hardware_revision": "Mini 1.2 Vib",
       "status": "DEV",
       "history": [],
-      "source_commit": "63d51dda8f8abdcb9bfdaadbba3e12e5682cf6fc",
+      "source_commit": "df1f5756a23a70649bc96cf2a6ceb4ff2d813e67",
       "version": "4.7.1",
-      "tag": "myboxh743-mini-v2-vib-4.7.1-dev1-20261224",
+      "build_version": "1.0.0",
+      "tag": "myboxh743-mini-v2-vib-4.7.1-dev1.0.0",
       "files": [
         {
-          "name": "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.bin",
+          "name": "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.bin",
           "size": 20276,
-          "sha256": "2e98473638821dd76cfcc6d37d0e6f105f2fc362e7cf7ddee94d3b96ae06091a",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.bin",
+          "sha256": "bb827794c3947421f844a33a2a50ed80b0678902fbae64b5ea4e00c239c81b0f",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.bin",
           "format": "bin",
           "component": "bootloader",
           "vehicle": null,
           "with_bootloader": false
         },
         {
-          "name": "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.hex",
+          "name": "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.hex",
           "size": 55796,
-          "sha256": "73cd6e74f07ac57bbf56a8b05d02a82a3f695edf7d635bc64db44386184c2d96",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.hex",
+          "sha256": "edb93cc1fa2454b3044cc289b5b95a44afe93bc51799dcba9644a74272dffd43",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.hex",
           "format": "hex",
           "component": "bootloader",
           "vehicle": null,
           "with_bootloader": false
         },
         {
-          "name": "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1-20261224-SHA256SUMS.txt",
-          "size": 1745,
-          "sha256": "b632781d92b3062515f15c974cf77ef061367bbc36f72989b7316e4e8b433f41",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1-20261224-SHA256SUMS.txt",
+          "name": "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-SHA256SUMS.txt",
+          "size": 1685,
+          "sha256": "632376792e4b97aec0d1c12b2ed6a4ed0fa45e7ce1484edc11f821b4a9a15fd6",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-SHA256SUMS.txt",
           "format": "txt",
           "component": "metadata",
           "vehicle": null,
           "with_bootloader": false
         },
         {
-          "name": "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1-20261224-manifest.json",
-          "size": 4544,
-          "sha256": "0101aadd501981e6bc71dcee70b9022caaa38db988e6c70a5a05cf82d06b4033",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1-20261224-manifest.json",
+          "name": "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-manifest.json",
+          "size": 7398,
+          "sha256": "6773a99dd433fd89dcb1fd4c2dab6052084eda7dec2f7314a6efbccd1f88e39e",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-manifest.json",
           "format": "json",
           "component": "metadata",
           "vehicle": null,
           "with_bootloader": false
         },
         {
-          "name": "MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-dev1-20261224-with-bootloader.hex",
-          "size": 4552140,
-          "sha256": "4bd9d0cb8e2bc31fde625983db6d4e9859fdd0e7c9bcc37c086fc2c58f3cb982",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-dev1-20261224-with-bootloader.hex",
+          "name": "MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-with-bootloader.hex",
+          "size": 4554764,
+          "sha256": "a15c158de3a6d4aa6f9d4b09a8d5c4d0edac0c51a0c594aaae84b96c65b77a11",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-with-bootloader.hex",
           "format": "hex",
           "component": "vehicle",
           "vehicle": "plane",
           "with_bootloader": true
         },
         {
-          "name": "MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.apj",
-          "size": 1367745,
-          "sha256": "34ba79c112f0fd453606d3e421aa3a8c00068954ee37cb98d48ddc422647d918",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.apj",
+          "name": "MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.apj",
+          "size": 1369313,
+          "sha256": "58a95979872d47e4f5edd18980584f580a204890705f071268d513266416562b",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.apj",
           "format": "apj",
           "component": "vehicle",
           "vehicle": "plane",
           "with_bootloader": false
         },
         {
-          "name": "MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.bin",
-          "size": 1524096,
-          "sha256": "28c007fc551d37671000036dbb84218e21db16d4ca2cbcd0b761f7ef8ac4e620",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.bin",
+          "name": "MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.bin",
+          "size": 1525048,
+          "sha256": "8eb9c017309bbeebd2f4f8b1f6364489957cf6a1b2bc3a43762f70ec506dfdbe",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.bin",
           "format": "bin",
           "component": "vehicle",
           "vehicle": "plane",
           "with_bootloader": false
         }
       ],
-      "notes": "DEV 1 — новая сборка, идёт проверка. Полный HEX содержит загрузчик для выбранной платы, APJ предназначен для обновления соответствующего аппарата.",
+      "notes": "Полный HEX содержит загрузчик выбранной платы; APJ обновляет соответствующий аппарат. Приложение с 0x08020000.",
       "hardware_tested": false,
-      "content_sha256": "f182f7624ed49a0f8fbec984859ae42b5ba7acf08d813dc47b80c0e2d64f034f"
+      "supersedes": {
+        "id": "ardupilot:mini-v2-vib:plane:dev1-20261224",
+        "tag": "myboxh743-mini-v2-vib-4.7.1-dev1-20261224",
+        "content_sha256": "f182f7624ed49a0f8fbec984859ae42b5ba7acf08d813dc47b80c0e2d64f034f"
+      },
+      "content_sha256": "1de54194d3dc87da7e0efde04ab78dd38a77a0bad2d9b7b5125f68f5aee0ff43"
     },
     {
-      "id": "ardupilot:mini-v2-vib:rover:dev1-20261224",
+      "id": "ardupilot:mini-v2-vib:rover:dev1.0.0",
       "platform": "ardupilot",
       "board": "mini-v2-vib",
       "vehicle": "rover",
@@ -453,84 +465,90 @@
       "hardware_revision": "Mini 1.2 Vib",
       "status": "DEV",
       "history": [],
-      "source_commit": "63d51dda8f8abdcb9bfdaadbba3e12e5682cf6fc",
+      "source_commit": "df1f5756a23a70649bc96cf2a6ceb4ff2d813e67",
       "version": "4.7.1",
-      "tag": "myboxh743-mini-v2-vib-4.7.1-dev1-20261224",
+      "build_version": "1.0.0",
+      "tag": "myboxh743-mini-v2-vib-4.7.1-dev1.0.0",
       "files": [
         {
-          "name": "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.bin",
+          "name": "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.bin",
           "size": 20276,
-          "sha256": "2e98473638821dd76cfcc6d37d0e6f105f2fc362e7cf7ddee94d3b96ae06091a",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.bin",
+          "sha256": "bb827794c3947421f844a33a2a50ed80b0678902fbae64b5ea4e00c239c81b0f",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.bin",
           "format": "bin",
           "component": "bootloader",
           "vehicle": null,
           "with_bootloader": false
         },
         {
-          "name": "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.hex",
+          "name": "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.hex",
           "size": 55796,
-          "sha256": "73cd6e74f07ac57bbf56a8b05d02a82a3f695edf7d635bc64db44386184c2d96",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.hex",
+          "sha256": "edb93cc1fa2454b3044cc289b5b95a44afe93bc51799dcba9644a74272dffd43",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.hex",
           "format": "hex",
           "component": "bootloader",
           "vehicle": null,
           "with_bootloader": false
         },
         {
-          "name": "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1-20261224-SHA256SUMS.txt",
-          "size": 1745,
-          "sha256": "b632781d92b3062515f15c974cf77ef061367bbc36f72989b7316e4e8b433f41",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1-20261224-SHA256SUMS.txt",
+          "name": "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-SHA256SUMS.txt",
+          "size": 1685,
+          "sha256": "632376792e4b97aec0d1c12b2ed6a4ed0fa45e7ce1484edc11f821b4a9a15fd6",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-SHA256SUMS.txt",
           "format": "txt",
           "component": "metadata",
           "vehicle": null,
           "with_bootloader": false
         },
         {
-          "name": "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1-20261224-manifest.json",
-          "size": 4544,
-          "sha256": "0101aadd501981e6bc71dcee70b9022caaa38db988e6c70a5a05cf82d06b4033",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1-20261224-manifest.json",
+          "name": "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-manifest.json",
+          "size": 7398,
+          "sha256": "6773a99dd433fd89dcb1fd4c2dab6052084eda7dec2f7314a6efbccd1f88e39e",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-manifest.json",
           "format": "json",
           "component": "metadata",
           "vehicle": null,
           "with_bootloader": false
         },
         {
-          "name": "MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-dev1-20261224-with-bootloader.hex",
-          "size": 4185404,
-          "sha256": "faeb04fe89c96a2597ba64dbb08e488d5d1381bfc59a1404064c3e8742e7a502",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-dev1-20261224-with-bootloader.hex",
+          "name": "MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-with-bootloader.hex",
+          "size": 4188160,
+          "sha256": "f34bd63efba8cb718e4d959ecc788e75bdd17d56802953549cadb8fddf24bbb8",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-with-bootloader.hex",
           "format": "hex",
           "component": "vehicle",
           "vehicle": "rover",
           "with_bootloader": true
         },
         {
-          "name": "MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.apj",
-          "size": 1256945,
-          "sha256": "2bf8ad5ecead11855a331ee6cb1027c24e757383ee05642f8bcf7a852013db4c",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.apj",
+          "name": "MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.apj",
+          "size": 1257901,
+          "sha256": "7614ec7f5f2f2c0c61f1b8c2c4c8d56e1ee92452bfd467e355bffeda066ec7fb",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.apj",
           "format": "apj",
           "component": "vehicle",
           "vehicle": "rover",
           "with_bootloader": false
         },
         {
-          "name": "MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.bin",
-          "size": 1390748,
-          "sha256": "50593513ed091dc47b5bf43c445c58b270c6167f3ee5b42a5cef230a1f023275",
-          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1-20261224/MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-dev1-20261224.bin",
+          "name": "MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.bin",
+          "size": 1391748,
+          "sha256": "a47ca773fc67e1b8c917384e57d63211cdb6955ff50c3d50f83ba730e2ce6b74",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-dev1.0.0/MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.bin",
           "format": "bin",
           "component": "vehicle",
           "vehicle": "rover",
           "with_bootloader": false
         }
       ],
-      "notes": "DEV 1 — новая сборка, идёт проверка. Полный HEX содержит загрузчик для выбранной платы, APJ предназначен для обновления соответствующего аппарата.",
+      "notes": "Полный HEX содержит загрузчик выбранной платы; APJ обновляет соответствующий аппарат. Приложение с 0x08020000.",
       "hardware_tested": false,
-      "content_sha256": "f3a15c760fdfe12cb1ad11989b61c77a7c0447bcc383b8fbe940b77dc368353e"
+      "supersedes": {
+        "id": "ardupilot:mini-v2-vib:rover:dev1-20261224",
+        "tag": "myboxh743-mini-v2-vib-4.7.1-dev1-20261224",
+        "content_sha256": "f3a15c760fdfe12cb1ad11989b61c77a7c0447bcc383b8fbe940b77dc368353e"
+      },
+      "content_sha256": "f747aba0edc64ef5dd5b5b49f351db5aff81073aaf7eb9af0e64848b781ba423"
     },
     {
       "id": "inav9:mini-v2:inav:dev1.0.0",
@@ -594,7 +612,7 @@
       }
     },
     {
-      "id": "inav9:mini-v2-vib:inav:dev1.0.0",
+      "id": "inav9:mini-v2-vib:inav:dev1.0.0-axes1",
       "platform": "inav9",
       "board": "mini-v2-vib",
       "vehicle": "inav",
@@ -602,16 +620,16 @@
       "hardware_revision": "Mini 1.2 Vib",
       "status": "DEV",
       "history": [],
-      "source_commit": "24353865250d9eeea8e0314ceb0f1be99b2c2e4a",
+      "source_commit": "dac0265ecd67d672b96ee83ec07088b983f4aa67",
       "version": "9.1.0",
-      "upstream_version": "9.1.0",
-      "tag": "myboxh743-mini-v2-vib-9.1.0-dev1.0.0",
+      "build_version": "1.0.0",
+      "tag": "myboxh743-mini-v2-vib-9.1.0-dev1.0.0-axes1",
       "files": [
         {
           "name": "SHA256SUMS.txt",
-          "size": 106,
-          "sha256": "6472a9ed692751ce4a248390f2a9d2863dc9995a070276c404f215584d443f63",
-          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-dev1.0.0/SHA256SUMS.txt",
+          "size": 186,
+          "sha256": "6894ff04d8f9bb3e280c4b4764cd8ac55d0b4440f94285b07f6bf143f7c767f9",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-dev1.0.0-axes1/SHA256SUMS.txt",
           "format": "txt",
           "component": "metadata",
           "vehicle": null,
@@ -620,8 +638,8 @@
         {
           "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
           "size": 1832061,
-          "sha256": "a3413338a58b6578db7fd7372aeb0156d00f7fd9012308d4b489f0405bc99501",
-          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-dev1.0.0/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "sha256": "9bb41f863868d35a2a46f9b81a9c6768cf2bb17f4fc7c24cc8e0f41ebacd6b9d",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-dev1.0.0-axes1/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
           "format": "hex",
           "component": "firmware",
           "vehicle": null,
@@ -629,30 +647,31 @@
         },
         {
           "name": "manifest.json",
-          "size": 1369,
-          "sha256": "339b0a321dbdbf417a3e759be2b44b15bd580dfd3380f81845ae2cf88ce9664f",
-          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-dev1.0.0/manifest.json",
+          "size": 3823,
+          "sha256": "eaaef9b7c84564caf7cbc681080ade80ad222b111892121fbbce4338bfa5c04a",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-dev1.0.0-axes1/manifest.json",
           "format": "json",
           "component": "metadata",
           "vehicle": null,
           "with_bootloader": false
         }
       ],
-      "notes": "Configurator 9.1. Самозапускаемый INAV с 0x08000000, без отдельного загрузчика ArduPilot; запись заменяет его. Сектор конфигурации 0x08020000–0x0803FFFF исключён из HEX.",
+      "notes": "Configurator 9.1. Самозапускаемый INAV с 0x08000000 заменяет отдельный загрузчик ArduPilot; сектор конфигурации исключён из HEX.",
       "hardware_tested": false,
+      "supersedes": {
+        "id": "inav9:mini-v2-vib:inav:dev1.0.0",
+        "tag": "myboxh743-mini-v2-vib-9.1.0-dev1.0.0",
+        "content_sha256": "0c8d80e6694a55c9512f2683187c8561bc0e268e7ab15b1dab265043cb499670"
+      },
+      "upstream_version": "9.1.0",
       "capabilities": {
         "can": false,
         "dshot": true,
         "escTelemetry": true,
         "imuReserve": true
       },
-      "content_sha256": "0c8d80e6694a55c9512f2683187c8561bc0e268e7ab15b1dab265043cb499670",
-      "build_version": "1.0.0",
-      "supersedes": {
-        "id": "inav9:mini-v2-vib:inav:dev1-20261224",
-        "tag": "myboxh743-mini-v2-vib-9.1.0-dev1-20261224",
-        "content_sha256": "00b905621b18123cb19dcf0cce660b34e8ac803d8932432dc2d6c3323912c111"
-      }
+      "artifact_revision": "axes1",
+      "content_sha256": "99262a4ba9647325e326123bdc1688d4c5631955ae0fca550ccc2f3c1d771007"
     },
     {
       "id": "inav10:mini-v2:inav:dev1.0.0",
@@ -716,7 +735,7 @@
       }
     },
     {
-      "id": "inav10:mini-v2-vib:inav:dev1.0.0",
+      "id": "inav10:mini-v2-vib:inav:dev1.0.0-axes1",
       "platform": "inav10",
       "board": "mini-v2-vib",
       "vehicle": "inav",
@@ -724,16 +743,16 @@
       "hardware_revision": "Mini 1.2 Vib",
       "status": "DEV",
       "history": [],
-      "source_commit": "baccf610acd210de035770ac2d6ce8e9fceb3c8a",
+      "source_commit": "0a13be075849e32b757e011c59aa3d792c8c2f0f",
       "version": "10.0.0",
-      "upstream_version": "10.0.0-rc2",
-      "tag": "myboxh743-mini-v2-vib-10.0.0-dev1.0.0",
+      "build_version": "1.0.0",
+      "tag": "myboxh743-mini-v2-vib-10.0.0-dev1.0.0-axes1",
       "files": [
         {
           "name": "SHA256SUMS.txt",
-          "size": 107,
-          "sha256": "949376b79231a4016b32456dd24752d767c296bbbad75f529c99bafdda2dc366",
-          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-dev1.0.0/SHA256SUMS.txt",
+          "size": 187,
+          "sha256": "a03ecbf9792e46591dafefaf1e4f69a4aa5191d61cd5fe93b067414a74b43b70",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-dev1.0.0-axes1/SHA256SUMS.txt",
           "format": "txt",
           "component": "metadata",
           "vehicle": null,
@@ -742,8 +761,8 @@
         {
           "name": "inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex",
           "size": 2211318,
-          "sha256": "0584334b6b6a59e56ca6627bdeac5709fbfaa75ef3cb7c233db9e02efa8eb846",
-          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-dev1.0.0/inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "sha256": "80210ed88cb99ab5786daeab7cc9e814f16f6378edde239c98542ef0d7214d31",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-dev1.0.0-axes1/inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex",
           "format": "hex",
           "component": "firmware",
           "vehicle": null,
@@ -751,30 +770,31 @@
         },
         {
           "name": "manifest.json",
-          "size": 1386,
-          "sha256": "1e98cf4cadac324be12c1135a8c02a3f2148fed38a024f479cbf0527443b7d62",
-          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-dev1.0.0/manifest.json",
+          "size": 3839,
+          "sha256": "7974840959501d5c355e04f442969fee6159d64637567a45166683d793c501f5",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-dev1.0.0-axes1/manifest.json",
           "format": "json",
           "component": "metadata",
           "vehicle": null,
           "with_bootloader": false
         }
       ],
-      "notes": "Configurator 10.0. Самозапускаемый INAV с 0x08000000, без отдельного загрузчика ArduPilot; запись заменяет его. Сектор конфигурации 0x08020000–0x0803FFFF исключён из HEX.",
+      "notes": "Configurator 10.0. Самозапускаемый INAV с 0x08000000 заменяет отдельный загрузчик ArduPilot; сектор конфигурации исключён из HEX.",
       "hardware_tested": false,
+      "supersedes": {
+        "id": "inav10:mini-v2-vib:inav:dev1.0.0",
+        "tag": "myboxh743-mini-v2-vib-10.0.0-dev1.0.0",
+        "content_sha256": "a1ce9f8095ee11bfa4e8118b1d8bbaddfc3099a4d1bdcf500063063bea779280"
+      },
+      "upstream_version": "10.0.0-rc2",
       "capabilities": {
         "can": true,
         "dshot": true,
         "escTelemetry": true,
         "imuReserve": true
       },
-      "content_sha256": "a1ce9f8095ee11bfa4e8118b1d8bbaddfc3099a4d1bdcf500063063bea779280",
-      "build_version": "1.0.0",
-      "supersedes": {
-        "id": "inav10:mini-v2-vib:inav:dev1-20261224",
-        "tag": "myboxh743-mini-v2-vib-10.0.0-dev1-20261224",
-        "content_sha256": "068ed6231efc4b304ff3596f18ebad00bbe26e2e54015555044d97651fdbb01b"
-      }
+      "artifact_revision": "axes1",
+      "content_sha256": "f5f594d7c8568e914f0faf06065fceb242c9ba6f912633e7e9e3870d70fe3565"
     }
   ]
 }

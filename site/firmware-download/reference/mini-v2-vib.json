@@ -14,8 +14,8 @@
       "spi": "SPI1",
       "device": "imu_isolated",
       "cs": "PA4",
-      "rotation": "ROTATION_NONE",
-      "rotation_source": "hardware_profile",
+      "rotation": "ROTATION_PITCH_180",
+      "rotation_source": "flight_hwdef",
       "irq": null
     },
     {

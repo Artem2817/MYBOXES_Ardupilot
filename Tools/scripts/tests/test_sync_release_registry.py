@@ -80,11 +80,13 @@ class FakeGitHub:
             return 'static bool managedGyroRead(gyroDev_t *device);'
         raise AssertionError(path)
 
-    def release(self, platform='inav9', board='mini-v2-vib', version='1.0.1', change=None):
+    def release(self, platform='inav9', board='mini-v2-vib', version='1.0.1', change=None, artifact_revision=None):
         major = int(platform[4:]) if platform != 'ardupilot' else 4
         upstream = '9.1.0' if major == 9 else '10.0.0' if major == 10 else '4.7.1'
         repo = sync.REPOS[0] if platform == 'ardupilot' else sync.REPOS[1]
         tag = f'myboxh743-{board}-{upstream}-dev{version}'
+        if artifact_revision:
+            tag += '-' + artifact_revision
         hwdef = 'MyboxH743_' + board.replace('-', '_')
         self.line = dict(branch=f'inav-{major}', inav_major=major, upstream_tag=upstream + ('-rc2' if major == 10 else ''), upstream_commit=UPSTREAM, build_version='1.0.0', configurator='9.1' if major == 9 else '10.0')
         data = {}
@@ -114,6 +116,8 @@ class FakeGitHub:
                 git_commit=COMMIT, build_version=version, capabilities=sync.capabilities(major, board),
                 build=dict(source_state='clean', commit=COMMIT, release='DEV ' + version, build_version=version,
                            line=f'inav-{major}', branch=f'inav-{major}', upstream_release=self.line['upstream_tag'], upstream_commit=UPSTREAM))
+        if artifact_revision:
+            m['artifact_revision'] = artifact_revision
         m['files'] = [dict(name=name, size=len(value), sha256=sha(value)) for name, value in data.items()]
         m['changes'] = change or 'Исправлено поведение только этой платы; сохранены остальные функции. Программные проверки не являются аппаратной приёмкой.'
         release = dict(tag_name=tag, draft=False, prerelease=True, assets=[])
@@ -142,6 +146,7 @@ class RegistrySyncTests(unittest.TestCase):
         # the future-version tests depend on today's published version or status.
         self.notes = {'schema': 1, 'entries': {}}
         for row in self.registry['variants']:
+            row.pop('artifact_revision', None)
             row.update(status='DEV', history=[], index=1)
             platform, board, vehicle = row['platform'], row['board'], row['vehicle']
             row['version'] = {'ardupilot': '4.7.1', 'inav9': '9.1.0', 'inav10': '10.0.0'}[platform]
@@ -172,7 +177,7 @@ class RegistrySyncTests(unittest.TestCase):
                 self.client.line = self.client.manifests[tag][-1]
             return original_api(path)
         with patch.object(self.client, 'api', side_effect=api), patch.object(self.client, 'source', side_effect=source):
-            return sync.synchronize(self.registry, self.notes, self.client)
+            return sync.synchronize(self.registry, self.notes, self.client, corrections=getattr(self, "corrections", []))
 
     def assert_preserved(self):
         result, notes, warnings = self.run_sync()
@@ -347,6 +352,100 @@ class RegistrySyncTests(unittest.TestCase):
             self.assertIn('group: release-registry-write', value)
             self.assertIn('fetch-depth: 1', value)
         self.assertIn("if: needs.build.outputs.should_deploy == 'true'", workflow)
+
+
+class ApprovedCorrectionTests(unittest.TestCase):
+    setUp = RegistrySyncTests.setUp
+    run_sync = RegistrySyncTests.run_sync
+    assert_preserved = RegistrySyncTests.assert_preserved
+
+    def approval(self, platform='inav9'):
+        release, manifest = self.client.release(platform, 'mini-v2-vib', '1.0.0',
+            artifact_revision='axes1' if platform != 'ardupilot' else None)
+        previous = [r for r in self.registry['variants'] if r['platform'] == platform and r['board'] == 'mini-v2-vib']
+        expected = {}
+        for file in release['assets']:
+            data = self.client.data[file['browser_download_url']]
+            expected[file['name']] = dict(size=len(data), sha256=sha(data))
+        approval = dict(platform=platform, board='mini-v2-vib', new_tag=release['tag_name'],
+            new_source_commit=COMMIT, supersedes=[{k:r[k] for k in ('id','tag','content_sha256')} for r in previous],
+            expected_files=expected)
+        return approval, release, manifest
+
+    def test_exact_five_variant_correction_is_atomic_and_idempotent(self):
+        self.corrections = [self.approval(p)[0] for p in ('ardupilot','inav9','inav10')]
+        result, notes, warnings = self.run_sync()
+        self.assertFalse(warnings)
+        changed = [r for r in result['variants'] if r not in self.registry['variants']]
+        self.assertEqual(len(changed), 5)
+        self.assertTrue(all(r['status']=='DEV' and not r['history'] for r in changed))
+        self.assertEqual(len(result['variants']), 10)
+        for row in changed:
+            if row['platform'] != 'ardupilot':
+                self.assertEqual(row['artifact_revision'], 'axes1')
+                self.assertTrue(row['id'].endswith('-axes1'))
+        self.registry, self.notes = result, notes
+        again, annotations, warnings = self.run_sync()
+        self.assertFalse(warnings); self.assertEqual(again,result); self.assertEqual(annotations,notes)
+
+    def test_approval_wrong_source_or_hash_preserves_predecessor(self):
+        for bad in ('source','hash'):
+            with self.subTest(bad=bad):
+                self.setUp(); approval,_,_=self.approval()
+                if bad == 'source': approval['new_source_commit']='f'*40
+                else: next(iter(approval['expected_files'].values()))['sha256']='f'*64
+                self.corrections=[approval]
+                self.assert_preserved()
+
+    def test_predecessor_digest_must_match_exactly(self):
+        approval,_,_=self.approval()
+        approval['supersedes'][0]['content_sha256']='f'*64
+        self.corrections=[approval]
+        result,notes,_=self.run_sync()
+        self.assertEqual(result,self.registry);self.assertEqual(notes,self.notes)
+
+    def test_promoted_predecessor_cannot_be_replaced(self):
+        approval,_,_=self.approval()
+        row=next(r for r in self.registry['variants'] if r['id']==approval['supersedes'][0]['id'])
+        status.promote(self.registry,row['id'],'DEV','BETA',row['content_sha256'],'Подтверждённая проверка','Artem2817',verify=lambda _:None)
+        self.corrections=[approval]
+        self.assert_preserved()
+
+    def test_revision_requires_the_exact_approval(self):
+        self.approval()
+        result,notes,warnings=self.run_sync()
+        self.assertEqual(result,self.registry);self.assertEqual(notes,self.notes);self.assertFalse(warnings)
+
+    def test_missing_one_ap_file_preserves_all_three(self):
+        approval,release,_=self.approval('ardupilot')
+        release['assets'].pop()
+        self.corrections=[approval]
+        self.assert_preserved()
+
+    def test_corrected_variant_promotion_preserves_files_and_repeated_sync(self):
+        approval,_,_=self.approval()
+        self.corrections=[approval]
+        result,notes,warnings=self.run_sync()
+        self.assertFalse(warnings)
+        row=next(r for r in result['variants'] if r.get('artifact_revision')=='axes1')
+        before=copy.deepcopy(row)
+        status.promote(result,row['id'],'DEV','BETA',row['content_sha256'],'Проверка на копии','Artem2817',verify=lambda _:None)
+        status.promote(result,row['id'],'BETA','STABLE',row['content_sha256'],'Проверка на копии','Artem2817',verify=lambda _:None)
+        for key in ('id','tag','files','content_sha256','build_version','artifact_revision'):
+            self.assertEqual(row[key],before[key])
+        self.registry,self.notes=result,notes
+        again,_,warnings=self.run_sync()
+        self.assertFalse(warnings);self.assertEqual(again,result)
+
+    def test_unapproved_revision_identity_is_rejected(self):
+        approval,_,_=self.approval()
+        self.corrections=[approval]
+        result,_,_=self.run_sync()
+        row=next(r for r in result['variants'] if r.get('artifact_revision')=='axes1')
+        row['artifact_revision']='axes2'
+        row['content_sha256']=status.content_digest(row)
+        with self.assertRaises(ValueError):
+            status.validate(result)
 
 
 if __name__ == '__main__':

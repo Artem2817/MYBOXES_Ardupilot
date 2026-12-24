@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "purpose": "Owner-approved one-time physical Vib IMU/heater/axes corrections within DEV 1.0.0; immutable predecessor and complete new asset proofs",
+  "corrections": [
+    {
+      "platform": "ardupilot",
+      "board": "mini-v2-vib",
+      "new_tag": "myboxh743-mini-v2-vib-4.7.1-dev1.0.0",
+      "new_source_commit": "df1f5756a23a70649bc96cf2a6ceb4ff2d813e67",
+      "supersedes": [
+        {
+          "id": "ardupilot:mini-v2-vib:copter:dev1-20261224",
+          "tag": "myboxh743-mini-v2-vib-4.7.1-dev1-20261224",
+          "content_sha256": "8677b31b5590259aa2901f59bb2b021099340912a826d2b8853802a7837905ae"
+        },
+        {
+          "id": "ardupilot:mini-v2-vib:plane:dev1-20261224",
+          "tag": "myboxh743-mini-v2-vib-4.7.1-dev1-20261224",
+          "content_sha256": "f182f7624ed49a0f8fbec984859ae42b5ba7acf08d813dc47b80c0e2d64f034f"
+        },
+        {
+          "id": "ardupilot:mini-v2-vib:rover:dev1-20261224",
+          "tag": "myboxh743-mini-v2-vib-4.7.1-dev1-20261224",
+          "content_sha256": "f3a15c760fdfe12cb1ad11989b61c77a7c0447bcc383b8fbe940b77dc368353e"
+        }
+      ],
+      "expected_files": {
+        "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.bin": {
+          "size": 20276,
+          "sha256": "bb827794c3947421f844a33a2a50ed80b0678902fbae64b5ea4e00c239c81b0f"
+        },
+        "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.hex": {
+          "size": 55796,
+          "sha256": "edb93cc1fa2454b3044cc289b5b95a44afe93bc51799dcba9644a74272dffd43"
+        },
+        "MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-with-bootloader.hex": {
+          "size": 4569996,
+          "sha256": "c5bf38a5045c3959689bf769b34d756c8d5f62ac48f6cfb72b1df417c2b4d4b4"
+        },
+        "MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.apj": {
+          "size": 1367321,
+          "sha256": "ccf799d2d126f9dce8dade61f9e046db0ee602591d30a74d5bc413c9542fb263"
+        },
+        "MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.bin": {
+          "size": 1530588,
+          "sha256": "f7d593426589f47d532ddc392452838902379dfa6b2cddf7e455e4034785d52b"
+        },
+        "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-SHA256SUMS.txt": {
+          "size": 1685,
+          "sha256": "632376792e4b97aec0d1c12b2ed6a4ed0fa45e7ce1484edc11f821b4a9a15fd6"
+        },
+        "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-manifest.json": {
+          "size": 7398,
+          "sha256": "6773a99dd433fd89dcb1fd4c2dab6052084eda7dec2f7314a6efbccd1f88e39e"
+        },
+        "MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-with-bootloader.hex": {
+          "size": 4554764,
+          "sha256": "a15c158de3a6d4aa6f9d4b09a8d5c4d0edac0c51a0c594aaae84b96c65b77a11"
+        },
+        "MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.apj": {
+          "size": 1369313,
+          "sha256": "58a95979872d47e4f5edd18980584f580a204890705f071268d513266416562b"
+        },
+        "MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.bin": {
+          "size": 1525048,
+          "sha256": "8eb9c017309bbeebd2f4f8b1f6364489957cf6a1b2bc3a43762f70ec506dfdbe"
+        },
+        "MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-dev1.0.0-with-bootloader.hex": {
+          "size": 4188160,
+          "sha256": "f34bd63efba8cb718e4d959ecc788e75bdd17d56802953549cadb8fddf24bbb8"
+        },
+        "MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.apj": {
+          "size": 1257901,
+          "sha256": "7614ec7f5f2f2c0c61f1b8c2c4c8d56e1ee92452bfd467e355bffeda066ec7fb"
+        },
+        "MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-dev1.0.0.bin": {
+          "size": 1391748,
+          "sha256": "a47ca773fc67e1b8c917384e57d63211cdb6955ff50c3d50f83ba730e2ce6b74"
+        }
+      }
+    },
+    {
+      "platform": "inav9",
+      "board": "mini-v2-vib",
+      "new_tag": "myboxh743-mini-v2-vib-9.1.0-dev1.0.0-axes1",
+      "new_source_commit": "dac0265ecd67d672b96ee83ec07088b983f4aa67",
+      "supersedes": [
+        {
+          "id": "inav9:mini-v2-vib:inav:dev1.0.0",
+          "tag": "myboxh743-mini-v2-vib-9.1.0-dev1.0.0",
+          "content_sha256": "0c8d80e6694a55c9512f2683187c8561bc0e268e7ab15b1dab265043cb499670"
+        }
+      ],
+      "expected_files": {
+        "SHA256SUMS.txt": {
+          "size": 186,
+          "sha256": "6894ff04d8f9bb3e280c4b4764cd8ac55d0b4440f94285b07f6bf143f7c767f9"
+        },
+        "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex": {
+          "size": 1832061,
+          "sha256": "9bb41f863868d35a2a46f9b81a9c6768cf2bb17f4fc7c24cc8e0f41ebacd6b9d"
+        },
+        "manifest.json": {
+          "size": 3823,
+          "sha256": "eaaef9b7c84564caf7cbc681080ade80ad222b111892121fbbce4338bfa5c04a"
+        }
+      }
+    },
+    {
+      "platform": "inav10",
+      "board": "mini-v2-vib",
+      "new_tag": "myboxh743-mini-v2-vib-10.0.0-dev1.0.0-axes1",
+      "new_source_commit": "0a13be075849e32b757e011c59aa3d792c8c2f0f",
+      "supersedes": [
+        {
+          "id": "inav10:mini-v2-vib:inav:dev1.0.0",
+          "tag": "myboxh743-mini-v2-vib-10.0.0-dev1.0.0",
+          "content_sha256": "a1ce9f8095ee11bfa4e8118b1d8bbaddfc3099a4d1bdcf500063063bea779280"
+        }
+      ],
+      "expected_files": {
+        "SHA256SUMS.txt": {
+          "size": 187,
+          "sha256": "a03ecbf9792e46591dafefaf1e4f69a4aa5191d61cd5fe93b067414a74b43b70"
+        },
+        "inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex": {
+          "size": 2211318,
+          "sha256": "80210ed88cb99ab5786daeab7cc9e814f16f6378edde239c98542ef0d7214d31"
+        },
+        "manifest.json": {
+          "size": 3839,
+          "sha256": "7974840959501d5c355e04f442969fee6159d64637567a45166683d793c501f5"
+        }
+      }
+    }
+  ]
+}

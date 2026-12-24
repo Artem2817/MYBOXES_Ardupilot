@@ -19,6 +19,8 @@ from release_status import content_digest, validate
 
 SEMVER = r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)'
 TAG = re.compile(r'^myboxh743-(mini-v2(?:-vib)?)-([0-9]+\.[0-9]+\.[0-9]+)-dev(' + SEMVER + r')$')
+AXES_TAG = re.compile(TAG.pattern[:-1] + r'-axes1$')
+CORRECTIONS = Path(__file__).with_name('approved-vib-dev1-corrections.json')
 REPOS = ('Artem2817/MYBOXES_Ardupilot', 'Artem2817/MYBOXES_INAV')
 MAX_ASSET = 16 * 1024 * 1024
 TARGETS = {'mini-v2': ('MYBOXH743MINIV2', 'MBM2', 1479),
@@ -180,9 +182,10 @@ def verify_ap_binaries(data, hwdef, tag, board, commit):
         reset_vector(image, occupied, 0x20000)
 
 
-def candidate(client, repo, release, current):
+def candidate(client, repo, release, current, expected_files=None, expected_commit=None):
     tag = release['tag_name']
-    match = TAG.fullmatch(tag)
+    match = TAG.fullmatch(tag) or AXES_TAG.fullmatch(tag)
+    artifact_revision = "axes1" if tag.endswith("-axes1") else None
     if not match or release.get('draft'):
         raise ValueError('not a supported published semantic release')
     board, upstream, version = match.groups()
@@ -190,8 +193,12 @@ def candidate(client, repo, release, current):
     platform = 'ardupilot' if repo == REPOS[0] else 'inav' + upstream.split('.')[0]
     if platform not in ('ardupilot', 'inav9', 'inav10'):
         raise ValueError('unsupported platform')
+    if artifact_revision and (platform not in ('inav9', 'inav10') or board != 'mini-v2-vib' or version != '1.0.0'):
+        raise ValueError('unsupported immutable correction')
     branch = 'main' if platform == 'ardupilot' else 'inav-' + platform[4:]
     commit = source_commit(client, repo, tag, branch)
+    if expected_commit is not None and commit != expected_commit:
+        raise ValueError('approved correction source differs from the tag')
     hwdef = 'MyboxH743_' + board.replace('-', '_')
     manifest_name = f'{hwdef}-{tag}-manifest.json' if platform == 'ardupilot' else 'manifest.json'
     checksum_name = f'{hwdef}-{tag}-SHA256SUMS.txt' if platform == 'ardupilot' else 'SHA256SUMS.txt'
@@ -221,6 +228,8 @@ def candidate(client, repo, release, current):
     manifest = json.loads(download(manifest_name))
     if manifest.get('release') != tag or manifest.get('build_version') != version or manifest.get('git_commit') != commit:
         raise ValueError('manifest release/source mismatch')
+    if manifest.get('artifact_revision') != artifact_revision:
+        raise ValueError('artifact revision differs from the immutable tag')
     changes = changes_text(manifest.get('changes'))
     if platform == 'ardupilot':
         if manifest.get('board') != hwdef or set(manifest.get('vehicles', [])) != {'copter', 'plane', 'rover'} or manifest.get('source_version') != upstream or manifest.get('git_dirty') is not False:
@@ -275,6 +284,10 @@ def candidate(client, repo, release, current):
         sums[name] = digest
     if set(sums) != firmware_names | {manifest_name} or any(hashlib.sha256(download(name)).hexdigest() != digest for name, digest in sums.items()):
         raise ValueError('checksum list must verify firmware and manifest')
+    if expected_files is not None:
+        actual = {name: dict(size=len(value), sha256=hashlib.sha256(value).hexdigest()) for name, value in data.items()}
+        if actual != expected_files:
+            raise ValueError('approved correction asset set/checksums differ')
     if platform == 'ardupilot':
         verify_ap_binaries(data, hwdef, tag, board, commit)
     else:
@@ -291,7 +304,8 @@ def candidate(client, repo, release, current):
             files.append(dict(name=name, size=len(data[name]), sha256=hashlib.sha256(data[name]).hexdigest(), url=base + name,
                 format=name.rsplit('.', 1)[1], component=component, vehicle=vehicle if component == 'vehicle' else None,
                 with_bootloader=platform == 'ardupilot' and component == 'vehicle' and name.endswith('.hex')))
-        row = dict(id=f'{platform}:{board}:{vehicle}:dev{version}', platform=platform, board=board, vehicle=vehicle,
+        suffix = 'dev' + version + ('-' + artifact_revision if artifact_revision else '')
+        row = dict(id=f'{platform}:{board}:{vehicle}:{suffix}', platform=platform, board=board, vehicle=vehicle,
             index=max(1, semver(version)[0]), hardware_revision='Mini 1.2 Vib' if board.endswith('vib') else 'Mini 1.2',
             status='DEV', history=[], source_commit=commit, version=upstream, build_version=version, tag=tag, files=files,
             notes='Полный HEX содержит загрузчик выбранной платы; APJ обновляет соответствующий аппарат. Приложение с 0x08020000.', hardware_tested=False,
@@ -299,15 +313,58 @@ def candidate(client, repo, release, current):
         if platform != 'ardupilot':
             row.update(upstream_version=manifest['upstream_release'], capabilities=capabilities(int(platform[4:]), board))
             row['notes'] = f'Configurator {line["configurator"]}. Самозапускаемый INAV с 0x08000000 заменяет отдельный загрузчик ArduPilot; сектор конфигурации исключён из HEX.'
+        if artifact_revision:
+            row['artifact_revision'] = artifact_revision
         row['content_sha256'] = content_digest(row)
         rows.append(row)
     return rows, changes
 
 
-def synchronize(registry, notes, client):
+def approved_corrections(registry, notes, client, approvals):
+    """One-time exact old -> new proofs; never a general equal-version override."""
+    updated, annotations, warnings = copy.deepcopy(registry), copy.deepcopy(notes), []
+    for approval in approvals:
+        platform, board = approval['platform'], approval['board']
+        repo = REPOS[0] if platform == 'ardupilot' else REPOS[1]
+        previous = [r for r in updated['variants'] if r['platform'] == platform and r['board'] == board]
+        if previous and all(r['tag'] == approval['new_tag'] and r['source_commit'] == approval['new_source_commit'] for r in previous):
+            continue  # Do not change later status/history on an already applied correction.
+        if board != 'mini-v2-vib' or platform not in ('ardupilot', 'inav9', 'inav10'):
+            raise ValueError('correction approval is outside its board/platform scope')
+        old = [{k: r[k] for k in ('id', 'tag', 'content_sha256')} for r in previous]
+        if sorted(old, key=lambda r:r['id']) != sorted(approval['supersedes'], key=lambda r:r['id']):
+            continue  # Current content/status or a newer release wins; never force it back.
+        try:
+            release = next((r for r in client.releases(repo) if r.get('tag_name') == approval['new_tag'] and not r.get('draft')), None)
+            if release is None:
+                continue
+            rows, description = candidate(client, repo, release, updated['variants'],
+                expected_files=approval['expected_files'], expected_commit=approval['new_source_commit'])
+            if ({(r['platform'], r['board'], r['vehicle']) for r in rows} !=
+                    {(r['platform'], r['board'], r['vehicle']) for r in previous}
+                    or any(r.get('build_version') != '1.0.0' for r in rows)
+                    or any(r['status'] != 'DEV' or r['history'] for r in previous)):
+                raise ValueError('correction scope or predecessor status changed')
+            trial = copy.deepcopy(updated)
+            trial['variants'] = [next((n for n in rows if n['vehicle'] == r['vehicle']), r)
+                if r['platform'] == platform and r['board'] == board else r for r in trial['variants']]
+            validate(trial)
+            for row in previous:
+                annotations['entries'].pop(row['id'], None)
+            for row in rows:
+                text = (row['vehicle'].capitalize() + '. ' if platform == 'ardupilot' else '') + description
+                annotations['entries'][row['id']] = dict(content_sha256=row['content_sha256'], source_commit=row['source_commit'], text=text)
+            updated = trial
+        except (ValueError, OSError, KeyError, TypeError, UnicodeError, zlib.error) as error:
+            warnings.append(f'{approval["new_tag"]}: approved correction rejected ({type(error).__name__}: {str(error)[:160]})')
+    return updated, annotations, warnings
+
+
+def synchronize(registry, notes, client, corrections=None):
     validate(registry)
-    updated, annotations = copy.deepcopy(registry), copy.deepcopy(notes)
-    warnings = []
+    if corrections is None:
+        corrections = json.loads(CORRECTIONS.read_text())['corrections'] if CORRECTIONS.exists() else []
+    updated, annotations, warnings = approved_corrections(registry, notes, client, corrections)
     candidates = []
     for repo in REPOS:
         try:
