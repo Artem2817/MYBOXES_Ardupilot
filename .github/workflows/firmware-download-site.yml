@@ -9,6 +9,9 @@ on:
       - .github/workflows/firmware-download-site.yml
       - Tools/scripts/build_firmware_site.py
       - Tools/scripts/sync_release_registry.py
+      - Tools/scripts/approved-vib-dev1-corrections.json
+      - Tools/scripts/request_main_catalog_refresh.py
+      - Tools/scripts/tests/test_main_catalog_refresh.py
       - Tools/scripts/release_status.py
       - Tools/scripts/tests/test_sync_release_registry.py
       - Tools/scripts/build_mybox_reference.py
@@ -43,11 +46,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  release_refresh:
+    name: Request main catalog refresh
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Check out the main publication entry point
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Request publication from the allowed main branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Tools/scripts/request_main_catalog_refresh.py
+
   build:
     name: Build firmware catalog
     outputs:
       should_deploy: ${{ steps.sync.outputs.deploy }}
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'release' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
       - name: Check out the latest main branch
