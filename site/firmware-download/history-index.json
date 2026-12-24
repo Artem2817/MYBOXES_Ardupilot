@@ -1,0 +1,2815 @@
+{
+  "schema": 1,
+  "release_count": 75,
+  "file_count": 318,
+  "releases": [
+    {
+      "tag": "myboxh743-mini-v2-vib-10.0.0-r22-dev",
+      "platform": "inav10",
+      "board": "mini-v2-vib",
+      "published_at": "2026-12-10T22:35:34Z",
+      "source_commit": "9fad486010a63053f678553a7e076f90a3ff4bd9",
+      "upstream_commit": "f1cd5c6f68838227ee4d23e97a44c017849cbb14",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-10.0.0-r22-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/9fad486010a63053f678553a7e076f90a3ff4bd9",
+      "files": [
+        {
+          "name": "inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 2210537,
+          "sha256": "c1039745208ead4d55ce81d5fd7172293c12bb7fa0499de3851750ba057164b2",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r22-dev/inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 1333,
+          "sha256": "bb4d3ec518e6a6176a33bdc3f4baf9bbc142398e60370ca0b4b4bae29110fff5",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r22-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 107,
+          "sha256": "2ad797b113c4f107610252a6d014b2039f7652f87575fb79db1e2c63d73ea878",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r22-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-10.0.0-r22-dev",
+      "platform": "inav10",
+      "board": "mini-v2",
+      "published_at": "2026-12-10T22:35:32Z",
+      "source_commit": "9fad486010a63053f678553a7e076f90a3ff4bd9",
+      "upstream_commit": "f1cd5c6f68838227ee4d23e97a44c017849cbb14",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-10.0.0-r22-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/9fad486010a63053f678553a7e076f90a3ff4bd9",
+      "files": [
+        {
+          "name": "inav_10.0.0_MYBOXH743MINIV2.hex",
+          "size": 2194107,
+          "sha256": "c683f9d713527a00b0517e1a7139e9f0c7e06c2c73112e3910f12363538d8726",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r22-dev/inav_10.0.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 1303,
+          "sha256": "820a2a7073f894f3ca1590aedc6c8aa3aab8c24a37f62e0fa3a2a712d183c43d",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r22-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 98,
+          "sha256": "3f8d4ec64069f124d0480ab59ee7fcc65749d992939911dc12737cdacfda3eee",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r22-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-10.0.0-r22-dev",
+      "platform": "inav10",
+      "board": "mini",
+      "published_at": "2026-12-10T22:35:29Z",
+      "source_commit": "9fad486010a63053f678553a7e076f90a3ff4bd9",
+      "upstream_commit": "f1cd5c6f68838227ee4d23e97a44c017849cbb14",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-10.0.0-r22-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/9fad486010a63053f678553a7e076f90a3ff4bd9",
+      "files": [
+        {
+          "name": "inav_10.0.0_MYBOXH743MINI.hex",
+          "size": 2188429,
+          "sha256": "ad31b13e121c1c17021f38e4fb845063f24c7982793d8aab224c81689830958d",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r22-dev/inav_10.0.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 1290,
+          "sha256": "8aa3b921bc501f81939187900ea1591175caa7e8dfd927ea11216fd77ae0568b",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r22-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 96,
+          "sha256": "01877826b6e0aa5a3e4778160192a9cb7f529f6f543392a908c01a0d8b88d10a",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r22-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-9.1.0-r20-dev",
+      "platform": "inav9",
+      "board": "mini-v2-vib",
+      "published_at": "2026-12-10T22:35:26Z",
+      "source_commit": "6bdd752f056f1817a3797676ed44e73fb599803e",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-9.1.0-r20-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/6bdd752f056f1817a3797676ed44e73fb599803e",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 1831550,
+          "sha256": "a993a70ff532f8ffa1fc6c3ff83af0fe85e651feaa8a9aae10e8bf1519c787ed",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r20-dev/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 1316,
+          "sha256": "136964db877d1a8c4a51cd15f859de2ca8dbd894be428fc99dee062201755681",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r20-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 106,
+          "sha256": "82ca59325171f2a6fbb6acb2b3f23dd4c8c2f720e144a3ec4cc3dc5fe655b22c",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r20-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-9.1.0-r20-dev",
+      "platform": "inav9",
+      "board": "mini-v2",
+      "published_at": "2026-12-10T22:35:24Z",
+      "source_commit": "6bdd752f056f1817a3797676ed44e73fb599803e",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-9.1.0-r20-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/6bdd752f056f1817a3797676ed44e73fb599803e",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2.hex",
+          "size": 1816380,
+          "sha256": "b948bc939d6a4e381bc7a8957f801e0479f8f43b8dc705e3b05db14ad43d075c",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r20-dev/inav_9.1.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 1286,
+          "sha256": "4d93dc057c1f1c8b26c2fa01f165473f5da16ddf709482de3b8fd9f97e700a94",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r20-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 97,
+          "sha256": "06b12aa712a2a8cdc7a133ab835a33157af8d59c1cdc5046cf0c9ae07d3e9c6c",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r20-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-9.1.0-r20-dev",
+      "platform": "inav9",
+      "board": "mini",
+      "published_at": "2026-12-10T22:35:21Z",
+      "source_commit": "6bdd752f056f1817a3797676ed44e73fb599803e",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-9.1.0-r20-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/6bdd752f056f1817a3797676ed44e73fb599803e",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINI.hex",
+          "size": 1812396,
+          "sha256": "3c3e3e7154a5c7a9dccf88b5e18ac773454a3d9aaaa6ec031d6f77418f29eff8",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r20-dev/inav_9.1.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 1273,
+          "sha256": "3f71f2e1ff5fd67f3a26dcf3954214037e7ee64d8b55b1af5464c8feb0dee3cb",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r20-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 95,
+          "sha256": "b0d14b64a6b2afd945350db38e9c07be6f61479d5b480829bc9d28c519228c5e",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r20-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-10.0.0-r21-dev",
+      "platform": "inav10",
+      "board": "mini-v2-vib",
+      "published_at": "2026-12-10T21:38:47Z",
+      "source_commit": "1f4679bea1e3ed855134c174dcd8c62dc7f17750",
+      "upstream_commit": "f1cd5c6f68838227ee4d23e97a44c017849cbb14",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-10.0.0-r21-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/1f4679bea1e3ed855134c174dcd8c62dc7f17750",
+      "files": [
+        {
+          "name": "inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 2208438,
+          "sha256": "73f1824914e8988f7d44c7a539d9160683eac1cdd7c2bfef6bf54c1e55793b1d",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r21-dev/inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 742,
+          "sha256": "c5cb5493ddb121c9190a6e33c5ac352c2bedb9df3a092c27463d4ad54b8498cd",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r21-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 107,
+          "sha256": "0bb4761fa7d278334d40d3799ec5b85b258cf0c8a5eabc9bac6fa11ad4567635",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r21-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-10.0.0-r21-dev",
+      "platform": "inav10",
+      "board": "mini-v2",
+      "published_at": "2026-12-10T21:38:45Z",
+      "source_commit": "1f4679bea1e3ed855134c174dcd8c62dc7f17750",
+      "upstream_commit": "f1cd5c6f68838227ee4d23e97a44c017849cbb14",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-10.0.0-r21-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/1f4679bea1e3ed855134c174dcd8c62dc7f17750",
+      "files": [
+        {
+          "name": "inav_10.0.0_MYBOXH743MINIV2.hex",
+          "size": 2191976,
+          "sha256": "044fb1454c45c96f9dbb3a92ff42910b186bc3848e342628ba3956510a3773c9",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r21-dev/inav_10.0.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 712,
+          "sha256": "723cb206a46798c7c58d7f3cfa17ff0468fb871b200278721e0b02d850fa446f",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r21-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 98,
+          "sha256": "d249642a148f30a864f035dad34bca4b178039a7e2c293442451df40c0b0fcc6",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r21-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-10.0.0-r21-dev",
+      "platform": "inav10",
+      "board": "mini",
+      "published_at": "2026-12-10T21:38:42Z",
+      "source_commit": "1f4679bea1e3ed855134c174dcd8c62dc7f17750",
+      "upstream_commit": "f1cd5c6f68838227ee4d23e97a44c017849cbb14",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-10.0.0-r21-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/1f4679bea1e3ed855134c174dcd8c62dc7f17750",
+      "files": [
+        {
+          "name": "inav_10.0.0_MYBOXH743MINI.hex",
+          "size": 2186298,
+          "sha256": "beae3710764060e7c854df550470cc74755942708ce35e3df9e87e32c15c17df",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r21-dev/inav_10.0.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 699,
+          "sha256": "33c4b3e56b26aff48b3b2bd9933b6882d8fe89b470020b0d1e94533a6e849b07",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r21-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 96,
+          "sha256": "436b8260afeed16efd38ddfb141917046ef85fb04f1a4d04cb39a341d475d114",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r21-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-9.1.0-r19-dev",
+      "platform": "inav9",
+      "board": "mini-v2-vib",
+      "published_at": "2026-12-10T21:38:39Z",
+      "source_commit": "023bf2cc7b63c9bccb3fa922a9247bbbe1354b4d",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-9.1.0-r19-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/023bf2cc7b63c9bccb3fa922a9247bbbe1354b4d",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 1829406,
+          "sha256": "bf02f9198c8ba382f3736a9547725bcbdcc00317f5dffcb46cee21aefdafd3eb",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r19-dev/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 732,
+          "sha256": "b9777edd4e0f0ae873624dc1acbf9a0bef36c3adf64604d3e3ad3f69706a7da1",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r19-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 106,
+          "sha256": "ef462599247a74d129e648b551e01677da07d347de6cdcf45c0461d72058cf94",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r19-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-9.1.0-r19-dev",
+      "platform": "inav9",
+      "board": "mini-v2",
+      "published_at": "2026-12-10T21:38:37Z",
+      "source_commit": "023bf2cc7b63c9bccb3fa922a9247bbbe1354b4d",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-9.1.0-r19-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/023bf2cc7b63c9bccb3fa922a9247bbbe1354b4d",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2.hex",
+          "size": 1814236,
+          "sha256": "705a6d9a2d696e2432d0e15f7155283f2e5e76c666ea53e3bceceaf7f2191f58",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r19-dev/inav_9.1.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 702,
+          "sha256": "f3e42cf8a9bc7b006921cab9b5d1444350663123a0d3c85b8a63d5345280b910",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r19-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 97,
+          "sha256": "e46f5fd59201a94d6a1fb00f444429c16934abea1c58c89ab72c30a0433ba1f9",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r19-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-9.1.0-r19-dev",
+      "platform": "inav9",
+      "board": "mini",
+      "published_at": "2026-12-10T21:38:34Z",
+      "source_commit": "023bf2cc7b63c9bccb3fa922a9247bbbe1354b4d",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-9.1.0-r19-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/023bf2cc7b63c9bccb3fa922a9247bbbe1354b4d",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINI.hex",
+          "size": 1810265,
+          "sha256": "ac784f32f0a03522a2f71d57cfbe3fc92405fba5d374824fe73c751c069aa39f",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r19-dev/inav_9.1.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 689,
+          "sha256": "8a4a903aa6cd780fa8da8ffdf947c9885c33ff4466e1e2b92f4ac920c8d93101",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r19-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 95,
+          "sha256": "ec48e63d01e5e86bb27a9b967fe31887efadbc4340e12e2a328fc69308c00a6e",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r19-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-4.7.1-r2-dev",
+      "platform": "ardupilot",
+      "board": "mini",
+      "published_at": "2026-12-03T08:33:35Z",
+      "source_commit": "00e026be06516c7e4aaac3360e9d12023a08bee4",
+      "upstream_commit": null,
+      "release_url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/tag/myboxh743-mini-4.7.1-r2-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_Ardupilot/commit/00e026be06516c7e4aaac3360e9d12023a08bee4",
+      "files": [
+        {
+          "name": "MyboxH743_mini-bootloader-myboxh743-mini-4.7.1-r2-dev.bin",
+          "size": 23636,
+          "sha256": "152a5f107b16778b3682b6a9ecb5fa0d4c6affcfc361ae8b0cab067809ce1865",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r2-dev/MyboxH743_mini-bootloader-myboxh743-mini-4.7.1-r2-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini-bootloader-myboxh743-mini-4.7.1-r2-dev.hex",
+          "size": 65036,
+          "sha256": "fa685e7df755ca889170122084c22e5339e758cfceae761e2eca0fe4219ab3b8",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r2-dev/MyboxH743_mini-bootloader-myboxh743-mini-4.7.1-r2-dev.hex"
+        },
+        {
+          "name": "MyboxH743_mini-copter-myboxh743-mini-4.7.1-r2-dev-with-bootloader.hex",
+          "size": 4557896,
+          "sha256": "d274aca86d24b705c6c09a1c27de597087d11c52658d08f714afee2ac6a19ca6",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r2-dev/MyboxH743_mini-copter-myboxh743-mini-4.7.1-r2-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini-copter-myboxh743-mini-4.7.1-r2-dev.apj",
+          "size": 1364190,
+          "sha256": "46c913d013646834e2109c8030bf79b307ebe151290b9da4b770ff253f7abbdc",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r2-dev/MyboxH743_mini-copter-myboxh743-mini-4.7.1-r2-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini-copter-myboxh743-mini-4.7.1-r2-dev.bin",
+          "size": 1526188,
+          "sha256": "60b4ca648772fb6c614d05781857d214cda2d5e41e13fa748e17bad2df4f9bd6",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r2-dev/MyboxH743_mini-copter-myboxh743-mini-4.7.1-r2-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini-myboxh743-mini-4.7.1-r2-dev-manifest.json",
+          "size": 4571,
+          "sha256": "c70914b931b8db34866da2492b1d556500e207eac9db7ddb886dd47c58bc2903",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r2-dev/MyboxH743_mini-myboxh743-mini-4.7.1-r2-dev-manifest.json"
+        },
+        {
+          "name": "MyboxH743_mini-myboxh743-mini-4.7.1-r2-dev-SHA256SUMS.txt",
+          "size": 1493,
+          "sha256": "47c0643bae2b384cb3b80a3919b363b122e6ec115e581512886f294085dd7135",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r2-dev/MyboxH743_mini-myboxh743-mini-4.7.1-r2-dev-SHA256SUMS.txt"
+        },
+        {
+          "name": "MyboxH743_mini-plane-myboxh743-mini-4.7.1-r2-dev-with-bootloader.hex",
+          "size": 4543032,
+          "sha256": "f32ff7ae1a87c21b690faa65c1957f3c6548491311ec6f6d07c043feb27ddf37",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r2-dev/MyboxH743_mini-plane-myboxh743-mini-4.7.1-r2-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini-plane-myboxh743-mini-4.7.1-r2-dev.apj",
+          "size": 1365810,
+          "sha256": "f4211bcca203ae60ec16b71176863ba2bb80cb9f005cc8f4bd9d371fae13809f",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r2-dev/MyboxH743_mini-plane-myboxh743-mini-4.7.1-r2-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini-plane-myboxh743-mini-4.7.1-r2-dev.bin",
+          "size": 1520784,
+          "sha256": "661a3facbbc4b736e13a2286e0b9e3dadf8246f994b6e92f1600b0ac68226fe2",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r2-dev/MyboxH743_mini-plane-myboxh743-mini-4.7.1-r2-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini-rover-myboxh743-mini-4.7.1-r2-dev-with-bootloader.hex",
+          "size": 4176192,
+          "sha256": "d72a984200b3d70ac6444f6f582ec6b721820794a0ebbc7e37f39e68f91e4122",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r2-dev/MyboxH743_mini-rover-myboxh743-mini-4.7.1-r2-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini-rover-myboxh743-mini-4.7.1-r2-dev.apj",
+          "size": 1254586,
+          "sha256": "07a5b3246b0d96b01df215b09d55a82cb62d11e39e147350070f914d0e48f984",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r2-dev/MyboxH743_mini-rover-myboxh743-mini-4.7.1-r2-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini-rover-myboxh743-mini-4.7.1-r2-dev.bin",
+          "size": 1387396,
+          "sha256": "24c49f1002acfcc3d0509855f1fe15383f7bfb729b693434e431073ceb786f59",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r2-dev/MyboxH743_mini-rover-myboxh743-mini-4.7.1-r2-dev.bin"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-4.7.1-r3-dev",
+      "platform": "ardupilot",
+      "board": "mini-v2-vib",
+      "published_at": "2026-12-03T08:29:03Z",
+      "source_commit": "00e026be06516c7e4aaac3360e9d12023a08bee4",
+      "upstream_commit": null,
+      "release_url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/tag/myboxh743-mini-v2-vib-4.7.1-r3-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_Ardupilot/commit/00e026be06516c7e4aaac3360e9d12023a08bee4",
+      "files": [
+        {
+          "name": "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-r3-dev.bin",
+          "size": 20276,
+          "sha256": "2a85f8d34dc3d453c28c3490275918a5e3ed12f605d5fdfb22828629d076da7b",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r3-dev/MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-r3-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-r3-dev.hex",
+          "size": 55796,
+          "sha256": "08bc04f910ad9e8f1f4fa22d3c847e27cac3c5e3fa5c8018fad79d44e9c2687b",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r3-dev/MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-r3-dev.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-r3-dev-with-bootloader.hex",
+          "size": 4567296,
+          "sha256": "1df6a13f747ad8e3547acedf9672cec97baf758d8d7620c2ea70ab29f8654b5d",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r3-dev/MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-r3-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-r3-dev.apj",
+          "size": 1366125,
+          "sha256": "a3c7f810acb5b314bf2a61b302f09222f8d4801e7bb6008c397ff62212c93f1e",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r3-dev/MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-r3-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-r3-dev.bin",
+          "size": 1529604,
+          "sha256": "f68e6264204732c0dec54edfb51d3a0440c1d036e33b1254a1c406ad2833ee7e",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r3-dev/MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-r3-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-r3-dev-manifest.json",
+          "size": 4739,
+          "sha256": "951111e13b77ab1b8d97709a45c7a0d698544221d36fcaf0099963ca5481d207",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r3-dev/MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-r3-dev-manifest.json"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-r3-dev-SHA256SUMS.txt",
+          "size": 1661,
+          "sha256": "46d3ad229d128e696607924864bcc17fc6082830f6bc79dc43c5072754c0e88a",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r3-dev/MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-r3-dev-SHA256SUMS.txt"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-r3-dev-with-bootloader.hex",
+          "size": 4552140,
+          "sha256": "ace1b120ccd322af81c36e32633666bfe618b7eb629c78752baed61dfd6da3ae",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r3-dev/MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-r3-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-r3-dev.apj",
+          "size": 1367709,
+          "sha256": "4ca90c5947d623689eff13abab91603c893def177569ec9518a8088297f271c8",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r3-dev/MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-r3-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-r3-dev.bin",
+          "size": 1524096,
+          "sha256": "f0e915cc428b9166f9bab901e928ef7ca88698cd1499ac9114d4f0e7fca8ea76",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r3-dev/MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-r3-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r3-dev-with-bootloader.hex",
+          "size": 4185432,
+          "sha256": "3cd8abef2958fbe97626a1536f6bbd0edc25bbf2edfdd690903348c94500f5fa",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r3-dev/MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r3-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r3-dev.apj",
+          "size": 1256893,
+          "sha256": "4fe0c1a7f86dd901c471e243f93f0b90f0258250ad957eecd57f9b5fb4eb4bdd",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r3-dev/MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r3-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r3-dev.bin",
+          "size": 1390756,
+          "sha256": "1473991f698d2dc27f61afd4f3edee3fd004ee1d632a124d5723312bf3895d5d",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r3-dev/MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r3-dev.bin"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-4.7.1-r3-dev",
+      "platform": "ardupilot",
+      "board": "mini-v2",
+      "published_at": "2026-12-03T08:26:32Z",
+      "source_commit": "00e026be06516c7e4aaac3360e9d12023a08bee4",
+      "upstream_commit": null,
+      "release_url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/tag/myboxh743-mini-v2-4.7.1-r3-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_Ardupilot/commit/00e026be06516c7e4aaac3360e9d12023a08bee4",
+      "files": [
+        {
+          "name": "MyboxH743_mini_v2-bootloader-myboxh743-mini-v2-4.7.1-r3-dev.bin",
+          "size": 20268,
+          "sha256": "8891270a26f1edfbd97b61e345bebd947c800a1bed37a8fdad3ecb4af453153e",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r3-dev/MyboxH743_mini_v2-bootloader-myboxh743-mini-v2-4.7.1-r3-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini_v2-bootloader-myboxh743-mini-v2-4.7.1-r3-dev.hex",
+          "size": 55768,
+          "sha256": "b4c7a77383070fa523fb5e3514281e4e30c04f1796e6c782d4e8cde29e5d2169",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r3-dev/MyboxH743_mini_v2-bootloader-myboxh743-mini-v2-4.7.1-r3-dev.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2-copter-myboxh743-mini-v2-4.7.1-r3-dev-with-bootloader.hex",
+          "size": 4556224,
+          "sha256": "c3cc5e88b000db3db0a0f52f678e63f2c6b43146c3f33ec9447b8247223bd301",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r3-dev/MyboxH743_mini_v2-copter-myboxh743-mini-v2-4.7.1-r3-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2-copter-myboxh743-mini-v2-4.7.1-r3-dev.apj",
+          "size": 1362729,
+          "sha256": "ed84bb562b4fb276568060790dd2fab563abb1f116bd108796db454425eb3293",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r3-dev/MyboxH743_mini_v2-copter-myboxh743-mini-v2-4.7.1-r3-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini_v2-copter-myboxh743-mini-v2-4.7.1-r3-dev.bin",
+          "size": 1525580,
+          "sha256": "df9b483e0d42a0332e55a271404fe23d9c1cf83bb4f30699a1a31dd13c820336",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r3-dev/MyboxH743_mini_v2-copter-myboxh743-mini-v2-4.7.1-r3-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini_v2-myboxh743-mini-v2-4.7.1-r3-dev-manifest.json",
+          "size": 4643,
+          "sha256": "0d3f3270c180f6ea78c936f9989b10bab4ce138cc3c8753c424524def15c935d",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r3-dev/MyboxH743_mini_v2-myboxh743-mini-v2-4.7.1-r3-dev-manifest.json"
+        },
+        {
+          "name": "MyboxH743_mini_v2-myboxh743-mini-v2-4.7.1-r3-dev-SHA256SUMS.txt",
+          "size": 1565,
+          "sha256": "2779318f95cd99f23e9657f2ef41a7c7354b2d15d7354ee74beec6e8f667add1",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r3-dev/MyboxH743_mini_v2-myboxh743-mini-v2-4.7.1-r3-dev-SHA256SUMS.txt"
+        },
+        {
+          "name": "MyboxH743_mini_v2-plane-myboxh743-mini-v2-4.7.1-r3-dev-with-bootloader.hex",
+          "size": 4541272,
+          "sha256": "e1f057df03c360ee48ffc2e7c7e62b7ff7b396089309a5b0d518555b3c4037e4",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r3-dev/MyboxH743_mini_v2-plane-myboxh743-mini-v2-4.7.1-r3-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2-plane-myboxh743-mini-v2-4.7.1-r3-dev.apj",
+          "size": 1364313,
+          "sha256": "ddb113398af966da86c1513347f58b6646476dcdfab634c74fc332c7b537af48",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r3-dev/MyboxH743_mini_v2-plane-myboxh743-mini-v2-4.7.1-r3-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini_v2-plane-myboxh743-mini-v2-4.7.1-r3-dev.bin",
+          "size": 1520144,
+          "sha256": "b9f1c73781794bf2de3d6edd42a6730c5089d788a18809f44f7b8f136b1e2c95",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r3-dev/MyboxH743_mini_v2-plane-myboxh743-mini-v2-4.7.1-r3-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r3-dev-with-bootloader.hex",
+          "size": 4174360,
+          "sha256": "742fc7be4c1cfec1799749d77a3f017cbb459bcb569a1e222d4070a561c9e642",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r3-dev/MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r3-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r3-dev.apj",
+          "size": 1252869,
+          "sha256": "a80f48368f9431705cb5aaba9130d396dcd9d9e90b3026366f701801d1cd3bae",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r3-dev/MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r3-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r3-dev.bin",
+          "size": 1386732,
+          "sha256": "c948193d1d39b7cf7e9d0548749706187581fb830d14ad030258b53f6842f803",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r3-dev/MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r3-dev.bin"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-10.0.0-r20-dev",
+      "platform": "inav10",
+      "board": "mini-v2-vib",
+      "published_at": "2026-12-02T19:13:34Z",
+      "source_commit": "b5fcdc04e38f816ac50dbc0e60a382ee1d9a9a69",
+      "upstream_commit": "f1cd5c6f68838227ee4d23e97a44c017849cbb14",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-10.0.0-r20-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/b5fcdc04e38f816ac50dbc0e60a382ee1d9a9a69",
+      "files": [
+        {
+          "name": "inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 2208213,
+          "sha256": "73f17a26107467f992c6779881e3e35d159334ca016874b65799169075c3838c",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r20-dev/inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 742,
+          "sha256": "273946ed1a2091faf235c408a7ada01255ca59c93549cee3e91b76c111e5aa5f",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r20-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 107,
+          "sha256": "3d9e11e14571234684d8cf691e9b7613e253e3ce9573b4727d2f5e762a24b47a",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r20-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-10.0.0-r20-dev",
+      "platform": "inav10",
+      "board": "mini-v2",
+      "published_at": "2026-12-02T19:13:32Z",
+      "source_commit": "b5fcdc04e38f816ac50dbc0e60a382ee1d9a9a69",
+      "upstream_commit": "f1cd5c6f68838227ee4d23e97a44c017849cbb14",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-10.0.0-r20-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/b5fcdc04e38f816ac50dbc0e60a382ee1d9a9a69",
+      "files": [
+        {
+          "name": "inav_10.0.0_MYBOXH743MINIV2.hex",
+          "size": 2191751,
+          "sha256": "c92e30376b872ff01e71fc0ffc7ec2abd73c7b187dcec3706369559e977d9fad",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r20-dev/inav_10.0.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 712,
+          "sha256": "aa6e3507f2d15c94a4f16969fe423c6f0731f17e29b9a219151a982cbd1ce4ce",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r20-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 98,
+          "sha256": "00a0e48bb0e5cf59f86a7ce8f0dc7e3bd463a944654069ace27630b3b1b01b82",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r20-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-9.1.0-r18-dev",
+      "platform": "inav9",
+      "board": "mini-v2-vib",
+      "published_at": "2026-12-02T19:13:30Z",
+      "source_commit": "1eb899f1a604ea58d0521acf30a86f8e972af906",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-9.1.0-r18-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/1eb899f1a604ea58d0521acf30a86f8e972af906",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 1829181,
+          "sha256": "149676281369ea1b6557fff42377499c55020a9b64f634f0a2f8aedd1e864ce0",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r18-dev/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 732,
+          "sha256": "a58ce8effb7fe5079469f17f91858dc0506369a7bb3bf2c73a965173b7571b8b",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r18-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 106,
+          "sha256": "ba3933d229a522af043a46f6426da4c7d4614e804213c90794fa7714f8c25f02",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r18-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-9.1.0-r18-dev",
+      "platform": "inav9",
+      "board": "mini-v2",
+      "published_at": "2026-12-02T19:13:28Z",
+      "source_commit": "1eb899f1a604ea58d0521acf30a86f8e972af906",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-9.1.0-r18-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/1eb899f1a604ea58d0521acf30a86f8e972af906",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2.hex",
+          "size": 1814011,
+          "sha256": "afc3b6b9c908cc91d8939e2931fed2e7e0b17ff51be639337a417485e4d60f88",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r18-dev/inav_9.1.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 702,
+          "sha256": "333c68ef27f2a2d85427df85d72d232fce195a2562d5c2791abc4062e97eb054",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r18-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 97,
+          "sha256": "3b2151900f1640a2e7d35c8144a2297750206e1a050d5d9edf60841101ec440d",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r18-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-10.0.0-r19-dev",
+      "platform": "inav10",
+      "board": "mini-v2-vib",
+      "published_at": "2026-12-02T18:36:22Z",
+      "source_commit": "e1fafdbbb164b60ec2c14f5ace2be165396f7dd8",
+      "upstream_commit": "f1cd5c6f68838227ee4d23e97a44c017849cbb14",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-10.0.0-r19-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/e1fafdbbb164b60ec2c14f5ace2be165396f7dd8",
+      "files": [
+        {
+          "name": "inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 2208213,
+          "sha256": "73f17a26107467f992c6779881e3e35d159334ca016874b65799169075c3838c",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r19-dev/inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 742,
+          "sha256": "dbbff91e3707d35d11da50c1a145f7b4a1689933ef5d608297855d5a661a576b",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r19-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 107,
+          "sha256": "3d9e11e14571234684d8cf691e9b7613e253e3ce9573b4727d2f5e762a24b47a",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r19-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-10.0.0-r19-dev",
+      "platform": "inav10",
+      "board": "mini-v2",
+      "published_at": "2026-12-02T18:36:21Z",
+      "source_commit": "e1fafdbbb164b60ec2c14f5ace2be165396f7dd8",
+      "upstream_commit": "f1cd5c6f68838227ee4d23e97a44c017849cbb14",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-10.0.0-r19-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/e1fafdbbb164b60ec2c14f5ace2be165396f7dd8",
+      "files": [
+        {
+          "name": "inav_10.0.0_MYBOXH743MINIV2.hex",
+          "size": 2191751,
+          "sha256": "c92e30376b872ff01e71fc0ffc7ec2abd73c7b187dcec3706369559e977d9fad",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r19-dev/inav_10.0.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 712,
+          "sha256": "023dfc8262dc76d062e22f61099d0b66fb06dbfbc9e4262724fe8397900e628a",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r19-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 98,
+          "sha256": "00a0e48bb0e5cf59f86a7ce8f0dc7e3bd463a944654069ace27630b3b1b01b82",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r19-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-10.0.0-r19-dev",
+      "platform": "inav10",
+      "board": "mini",
+      "published_at": "2026-12-02T18:36:19Z",
+      "source_commit": "e1fafdbbb164b60ec2c14f5ace2be165396f7dd8",
+      "upstream_commit": "f1cd5c6f68838227ee4d23e97a44c017849cbb14",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-10.0.0-r19-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/e1fafdbbb164b60ec2c14f5ace2be165396f7dd8",
+      "files": [
+        {
+          "name": "inav_10.0.0_MYBOXH743MINI.hex",
+          "size": 2186028,
+          "sha256": "0011a52aab4bd776c7cb0c17f3a3139da001017b5840a1850b951fada63c55a0",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r19-dev/inav_10.0.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 699,
+          "sha256": "4b5f99ba343203fcf095f2f151c02f10cb1dd37fcc83542d24a755b20ba98d3a",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r19-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 96,
+          "sha256": "6fb7e847a1a3017bb2c497a1caffa0ddee61542cd50e15a0e1da2c15f4806ec0",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r19-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-9.1.0-r17-dev",
+      "platform": "inav9",
+      "board": "mini-v2-vib",
+      "published_at": "2026-12-02T18:36:17Z",
+      "source_commit": "67d612850ea08fcf189abca9f0078cf7e1b45a28",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-9.1.0-r17-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/67d612850ea08fcf189abca9f0078cf7e1b45a28",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 1829181,
+          "sha256": "149676281369ea1b6557fff42377499c55020a9b64f634f0a2f8aedd1e864ce0",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r17-dev/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 732,
+          "sha256": "75fc6b6212a93a85e9f84c230ee6f534c8272f35a38cde72f300b040162f89e6",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r17-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 106,
+          "sha256": "ba3933d229a522af043a46f6426da4c7d4614e804213c90794fa7714f8c25f02",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r17-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-9.1.0-r17-dev",
+      "platform": "inav9",
+      "board": "mini-v2",
+      "published_at": "2026-12-02T18:36:16Z",
+      "source_commit": "67d612850ea08fcf189abca9f0078cf7e1b45a28",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-9.1.0-r17-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/67d612850ea08fcf189abca9f0078cf7e1b45a28",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2.hex",
+          "size": 1814011,
+          "sha256": "afc3b6b9c908cc91d8939e2931fed2e7e0b17ff51be639337a417485e4d60f88",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r17-dev/inav_9.1.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 702,
+          "sha256": "43c130988308b75c1c1cc22b25bcc59ce68e8422302331bcafc5491568bdcaaf",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r17-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 97,
+          "sha256": "3b2151900f1640a2e7d35c8144a2297750206e1a050d5d9edf60841101ec440d",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r17-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-9.1.0-r17-dev",
+      "platform": "inav9",
+      "board": "mini",
+      "published_at": "2026-12-02T18:36:14Z",
+      "source_commit": "67d612850ea08fcf189abca9f0078cf7e1b45a28",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-9.1.0-r17-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/67d612850ea08fcf189abca9f0078cf7e1b45a28",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINI.hex",
+          "size": 1809995,
+          "sha256": "a5477dd17d1e71ebccbe67fa88fdff59cf4e283e091382d654dad30e44685a23",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r17-dev/inav_9.1.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 689,
+          "sha256": "61289165567e95bad8fc471294e6ad01a625e1923d34b83cb66334351c106db4",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r17-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 95,
+          "sha256": "5d6eea2db18bd6528c424642580dda029fc7ee9dbb5c8e7390631dd51afd5656",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r17-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-10.0.0-r18-dev",
+      "platform": "inav10",
+      "board": "mini-v2-vib",
+      "published_at": "2026-11-25T16:26:14Z",
+      "source_commit": "3e5a8afe178332d98f8eb7add01290684392e4a9",
+      "upstream_commit": "f1cd5c6f68838227ee4d23e97a44c017849cbb14",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-10.0.0-r18-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/3e5a8afe178332d98f8eb7add01290684392e4a9",
+      "files": [
+        {
+          "name": "inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 2206458,
+          "sha256": "2ede4efa2f68a59218576f031a1ab331e2476af671c3922437984a0faa3c8013",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r18-dev/inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 742,
+          "sha256": "64bc9296ba645fe0eeeda1e28b6224ac5b059ac0af244ae40fa38da9b5dd3789",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r18-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 107,
+          "sha256": "5e39adb57dab81f001f437e93df05746a43aa11c9f4e9c30a1c15a1b0b1f595e",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r18-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-9.1.0-r16-dev",
+      "platform": "inav9",
+      "board": "mini-v2-vib",
+      "published_at": "2026-11-25T16:26:13Z",
+      "source_commit": "94f9e2b03b32bba7dc51ea730235102d9f46181d",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-9.1.0-r16-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/94f9e2b03b32bba7dc51ea730235102d9f46181d",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 1827426,
+          "sha256": "03d035eb3c80b37971a83e02c26756ca8fc975d453cb08c506aa52ebed35b8dd",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r16-dev/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 732,
+          "sha256": "c8d3e9df79051ae952c041b619493caaeeda669146f087009c0bce20ac608b2b",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r16-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 106,
+          "sha256": "686c99578b6ae36065ed6f216e29f120aef1e86f48a6a0e49efe4b5bf7c5201c",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r16-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-10.0.0-r17-dev",
+      "platform": "inav10",
+      "board": "mini-v2-vib",
+      "published_at": "2026-11-25T13:37:41Z",
+      "source_commit": "6e1ae7839b3e6c9ac2f0fbd89b7be1bb5ce816ea",
+      "upstream_commit": "f1cd5c6f68838227ee4d23e97a44c017849cbb14",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-10.0.0-r17-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/6e1ae7839b3e6c9ac2f0fbd89b7be1bb5ce816ea",
+      "files": [
+        {
+          "name": "inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 2198419,
+          "sha256": "2d4a55d1331240699b83c0f4bb2e35608b8b5a68e40526f23706205bb05d856d",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r17-dev/inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 742,
+          "sha256": "38b1eb803ac46b9ae955fd482662dc83c66c41df17119a2eb8a8a1508bf7febf",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r17-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 107,
+          "sha256": "e8193cd33e50c4cca071d40691eea2ae1b2d3e88e73d20e98ce3df40746be398",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r17-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-10.0.0-r17-dev",
+      "platform": "inav10",
+      "board": "mini-v2",
+      "published_at": "2026-11-25T13:37:40Z",
+      "source_commit": "6e1ae7839b3e6c9ac2f0fbd89b7be1bb5ce816ea",
+      "upstream_commit": "f1cd5c6f68838227ee4d23e97a44c017849cbb14",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-10.0.0-r17-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/6e1ae7839b3e6c9ac2f0fbd89b7be1bb5ce816ea",
+      "files": [
+        {
+          "name": "inav_10.0.0_MYBOXH743MINIV2.hex",
+          "size": 2190123,
+          "sha256": "eff772dd41d59d8014c9663f4b83dcad45af7e8a8dc919caa6a5d83e8c588bac",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r17-dev/inav_10.0.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 712,
+          "sha256": "799690e0d0636e478d001633f05d40cc3460223683b6c7d9e4ec704e7f6be1ef",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r17-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 98,
+          "sha256": "920e86209c1f0a24695b346aa36d1305456b874b15e2804bc7904e4c5e095100",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r17-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-10.0.0-r17-dev",
+      "platform": "inav10",
+      "board": "mini",
+      "published_at": "2026-11-25T13:37:39Z",
+      "source_commit": "6e1ae7839b3e6c9ac2f0fbd89b7be1bb5ce816ea",
+      "upstream_commit": "f1cd5c6f68838227ee4d23e97a44c017849cbb14",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-10.0.0-r17-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/6e1ae7839b3e6c9ac2f0fbd89b7be1bb5ce816ea",
+      "files": [
+        {
+          "name": "inav_10.0.0_MYBOXH743MINI.hex",
+          "size": 2186028,
+          "sha256": "18dcfea3431660c591c9d0a65bdb820980180308ed2228f187ca635a88f9a3d6",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r17-dev/inav_10.0.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 699,
+          "sha256": "495bdab039cd1fb50bca1dc05562b4ffe057d5c214b04d9b8375052a07ad5365",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r17-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 96,
+          "sha256": "0ecdfd90cafcb0e623fcf96a801c05c2528b881e6c2846c253f7b03f3a03675a",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r17-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-9.1.0-r15",
+      "platform": "inav9",
+      "board": "mini-v2-vib",
+      "published_at": "2026-11-25T09:52:28Z",
+      "source_commit": "4e48b19dd50e26a1529e65d4f85d00a030acca59",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-9.1.0-r15",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/4e48b19dd50e26a1529e65d4f85d00a030acca59",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 1818675,
+          "sha256": "4c0db4b68d0a12280b73479afe1da7296b911bcef34cc93096a94b78bc361243",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r15/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 711,
+          "sha256": "9775be8543e1b96e3f90042462271801aeedd66bc316b0614204d8276ee06af8",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r15/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 106,
+          "sha256": "b29f25ea7abf3ceebdf5067d03b2c2fadbaa9e106538b82ed070ea4c72dcb82c",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r15/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-9.1.0-r15",
+      "platform": "inav9",
+      "board": "mini-v2",
+      "published_at": "2026-11-25T09:52:25Z",
+      "source_commit": "4e48b19dd50e26a1529e65d4f85d00a030acca59",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-9.1.0-r15",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/4e48b19dd50e26a1529e65d4f85d00a030acca59",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2.hex",
+          "size": 1812121,
+          "sha256": "d68a6a468ec0decb3f47d23a5874860f84709ef21613f17cc5c03fded26ad8cf",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r15/inav_9.1.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 677,
+          "sha256": "dadd71125d9ff7d91c029522f0c611d5024aac5163e2e8e342f4d6be227f5592",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r15/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 97,
+          "sha256": "12574f02df273582eb0acce0682540ddbe05f1c24fed1e3fbc4be33cdf74b82d",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r15/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-9.1.0-r15",
+      "platform": "inav9",
+      "board": "mini",
+      "published_at": "2026-11-25T09:52:22Z",
+      "source_commit": "4e48b19dd50e26a1529e65d4f85d00a030acca59",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-9.1.0-r15",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/4e48b19dd50e26a1529e65d4f85d00a030acca59",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINI.hex",
+          "size": 1809770,
+          "sha256": "27fe2034aa67d26645a9042f05b8d5a63dc67a0dbde006a9e88115ef06e4b47e",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r15/inav_9.1.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 661,
+          "sha256": "bc5bf537c301d39d9de323c35b4ec26c77decf608fd94428e23bd68ac9e83a27",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r15/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 95,
+          "sha256": "a4c007e56c0a0cacb599a19ff689073a5059a41c4c06acddf358a98e8fabfaac",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r15/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-10.0.0-r16-dev",
+      "platform": "inav10",
+      "board": "mini-v2-vib",
+      "published_at": "2026-11-25T09:48:25Z",
+      "source_commit": "088b2610a4bbcf6a71b9fe1f45393a95dbc9d314",
+      "upstream_commit": "f1cd5c6f68838227ee4d23e97a44c017849cbb14",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-10.0.0-r16-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/088b2610a4bbcf6a71b9fe1f45393a95dbc9d314",
+      "files": [
+        {
+          "name": "inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 2194009,
+          "sha256": "505d14de197ae8451e7a8ee32bf1735fdc95aa8726ad7e7b1b37de95f00ce462",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r16-dev/inav_10.0.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 692,
+          "sha256": "6502d84439574be825e433cab9f863bb61c92194870449651f6e2ade0ad68fc3",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r16-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 107,
+          "sha256": "16c4954d4cae61a7911489bb5c6483e468d4b3fd4c7e0f97dbec64cc1c2b4749",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-10.0.0-r16-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-10.0.0-r16-dev",
+      "platform": "inav10",
+      "board": "mini-v2",
+      "published_at": "2026-11-25T09:48:22Z",
+      "source_commit": "088b2610a4bbcf6a71b9fe1f45393a95dbc9d314",
+      "upstream_commit": "f1cd5c6f68838227ee4d23e97a44c017849cbb14",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-10.0.0-r16-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/088b2610a4bbcf6a71b9fe1f45393a95dbc9d314",
+      "files": [
+        {
+          "name": "inav_10.0.0_MYBOXH743MINIV2.hex",
+          "size": 2185263,
+          "sha256": "d94ee197a32a4b11fd83eb726a62d7b658c56d292901f08dbde38f6c686bcc6c",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r16-dev/inav_10.0.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 662,
+          "sha256": "cf2f4096872def9efff1d82a2f134b185d312d1bef9932a7d229a1f3dc86c155",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r16-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 98,
+          "sha256": "c189faeb4fc7576148db9aa3f4d4d56f8fe024c69845e8557a15b671b97fd13a",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-10.0.0-r16-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-10.0.0-r16-dev",
+      "platform": "inav10",
+      "board": "mini",
+      "published_at": "2026-11-25T09:48:20Z",
+      "source_commit": "088b2610a4bbcf6a71b9fe1f45393a95dbc9d314",
+      "upstream_commit": "f1cd5c6f68838227ee4d23e97a44c017849cbb14",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-10.0.0-r16-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/088b2610a4bbcf6a71b9fe1f45393a95dbc9d314",
+      "files": [
+        {
+          "name": "inav_10.0.0_MYBOXH743MINI.hex",
+          "size": 2181663,
+          "sha256": "e57c273468076ac340ead4dda9e975e7b8e89c00fc3f012bef9a650bd32078dc",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r16-dev/inav_10.0.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 649,
+          "sha256": "3067d1a152b558627f3be4eb1d2fb2be13021a0e44d2e97da11f05cfc8693e0d",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r16-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 96,
+          "sha256": "763d00d62b531ca1ed54c0a50b8e56a2765be7f6872615beee69d65cf821cc63",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-10.0.0-r16-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-9.1.0-r15-dev",
+      "platform": "inav9",
+      "board": "mini-v2-vib",
+      "published_at": "2026-11-19T16:42:43Z",
+      "source_commit": "4e48b19dd50e26a1529e65d4f85d00a030acca59",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-9.1.0-r15-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/4e48b19dd50e26a1529e65d4f85d00a030acca59",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 1818675,
+          "sha256": "4c0db4b68d0a12280b73479afe1da7296b911bcef34cc93096a94b78bc361243",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r15-dev/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 653,
+          "sha256": "5b636c4112a10473904ec2a58dd7c2b6377d44f1c0c1b8705f24b83ca05d6bb2",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r15-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 106,
+          "sha256": "b29f25ea7abf3ceebdf5067d03b2c2fadbaa9e106538b82ed070ea4c72dcb82c",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r15-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-9.1.0-r15-dev",
+      "platform": "inav9",
+      "board": "mini-v2",
+      "published_at": "2026-11-19T16:42:40Z",
+      "source_commit": "4e48b19dd50e26a1529e65d4f85d00a030acca59",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-9.1.0-r15-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/4e48b19dd50e26a1529e65d4f85d00a030acca59",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2.hex",
+          "size": 1812121,
+          "sha256": "d68a6a468ec0decb3f47d23a5874860f84709ef21613f17cc5c03fded26ad8cf",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r15-dev/inav_9.1.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 623,
+          "sha256": "5028d7c74350c8518621c97668c654d0a24b849b561d370e149c43b0a196c10d",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r15-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 97,
+          "sha256": "12574f02df273582eb0acce0682540ddbe05f1c24fed1e3fbc4be33cdf74b82d",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r15-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-9.1.0-r15-dev",
+      "platform": "inav9",
+      "board": "mini",
+      "published_at": "2026-11-19T16:42:38Z",
+      "source_commit": "4e48b19dd50e26a1529e65d4f85d00a030acca59",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-9.1.0-r15-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/4e48b19dd50e26a1529e65d4f85d00a030acca59",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINI.hex",
+          "size": 1809770,
+          "sha256": "27fe2034aa67d26645a9042f05b8d5a63dc67a0dbde006a9e88115ef06e4b47e",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r15-dev/inav_9.1.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 610,
+          "sha256": "3369f749450d40bbb120b8fb55202bdb7976843a0f863d64f7e03c6930d7313d",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r15-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 95,
+          "sha256": "a4c007e56c0a0cacb599a19ff689073a5059a41c4c06acddf358a98e8fabfaac",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r15-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-9.1.0-r14-dev",
+      "platform": "inav9",
+      "board": "mini-v2-vib",
+      "published_at": "2026-11-19T15:55:35Z",
+      "source_commit": "3af5fc5d43d87da7e66b29e6819b5a13d8265f11",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-9.1.0-r14-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/3af5fc5d43d87da7e66b29e6819b5a13d8265f11",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 1818675,
+          "sha256": "7c22bbca99dcce954c387f6fa4a3df7630e3101a3d034ab05f861db1bad004ab",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r14-dev/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 653,
+          "sha256": "560e9ecd1cc4353344215aea4bc9dff040b849963487d9a2da0b16de7d6c1c34",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r14-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 106,
+          "sha256": "4e32c4cda57a8f62f813e6c1906dabe02d050164b062954a9d2e09d2751746a8",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r14-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-9.1.0-r14-dev",
+      "platform": "inav9",
+      "board": "mini-v2",
+      "published_at": "2026-11-19T15:55:31Z",
+      "source_commit": "3af5fc5d43d87da7e66b29e6819b5a13d8265f11",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-9.1.0-r14-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/3af5fc5d43d87da7e66b29e6819b5a13d8265f11",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2.hex",
+          "size": 1812121,
+          "sha256": "139f109610ef9f3e976bd80029923bf8352603afa15d9d4dc10ae4ba1c6b53a7",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r14-dev/inav_9.1.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 623,
+          "sha256": "fc541a408c0f8954705ddda3b0215e57c7773274b63a2d14de6fb0d9ba44d250",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r14-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 97,
+          "sha256": "e24326981099d8fbdac407fca056ca8f0bd17172f1f9a97e6098b33db62e41ed",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r14-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-9.1.0-r14-dev",
+      "platform": "inav9",
+      "board": "mini",
+      "published_at": "2026-11-19T15:55:27Z",
+      "source_commit": "3af5fc5d43d87da7e66b29e6819b5a13d8265f11",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-9.1.0-r14-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/3af5fc5d43d87da7e66b29e6819b5a13d8265f11",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINI.hex",
+          "size": 1809770,
+          "sha256": "1eddf9922f7cd016d68aae2df5cf0802d66b4bca87d29a0a5f8fed763493116d",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r14-dev/inav_9.1.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 610,
+          "sha256": "07913d4d2c577cb1f7bfa58fb51e301e57d8f6dc732e75244d0f379bcba0504a",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r14-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 95,
+          "sha256": "0da0402e896876b32e2987281331f6bac9cc16c2c3cae5119e725c6d3f1e07da",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r14-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-9.1.0-r11-dev",
+      "platform": "inav9",
+      "board": "mini-v2-vib",
+      "published_at": "2026-11-17T15:20:53Z",
+      "source_commit": "f4b5b6905c57122469a076ce1ff56a676fd1114b",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-9.1.0-r11-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/f4b5b6905c57122469a076ce1ff56a676fd1114b",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 1807205,
+          "sha256": "a9aa063680d78c8c7657599fa96b8a8c97b222cfc485457b3a7e950caa14c1f9",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r11-dev/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 653,
+          "sha256": "d74a01714af6534359dd319e1236fda5221062c8715792585d4bdeea7017a6f3",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r11-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 106,
+          "sha256": "7d9d2a931261049ccfbf59886901c6a7499605a1a21e55b0bf71c8ed3b83ca37",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r11-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-9.1.0-r11-dev",
+      "platform": "inav9",
+      "board": "mini-v2",
+      "published_at": "2026-11-17T15:20:50Z",
+      "source_commit": "f4b5b6905c57122469a076ce1ff56a676fd1114b",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-9.1.0-r11-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/f4b5b6905c57122469a076ce1ff56a676fd1114b",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2.hex",
+          "size": 1800990,
+          "sha256": "9192a550d3fb183e5ca94a9cd7a9f321ac1c2bc41b5f6ca2743ca2c06537ec87",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r11-dev/inav_9.1.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 623,
+          "sha256": "7b10f9eb62c1726fc166698682066e046a516a061de41e51201562ea1723d3dc",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r11-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 97,
+          "sha256": "db980001967f9efcf4587f410a820ba2575447221fc378c7acb2bf9fb41d0d60",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r11-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-9.1.0-r11-dev",
+      "platform": "inav9",
+      "board": "mini",
+      "published_at": "2026-11-17T15:20:47Z",
+      "source_commit": "f4b5b6905c57122469a076ce1ff56a676fd1114b",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-9.1.0-r11-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/f4b5b6905c57122469a076ce1ff56a676fd1114b",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINI.hex",
+          "size": 1798356,
+          "sha256": "9d69614853528fe97813f2b240ce4105673e6202135375d49ae0998c252ad52b",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r11-dev/inav_9.1.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 610,
+          "sha256": "211721329cfd62b63462fb4d585cf79af6685c5f91a9f970952b67e07d64533c",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r11-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 95,
+          "sha256": "d3b35cfc79425a565f9f44bd2acf37fcd6b4ac7e0890117ceb762f6cbec49ce6",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r11-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-9.1.0-r10-dev",
+      "platform": "inav9",
+      "board": "mini-v2-vib",
+      "published_at": "2026-11-17T14:26:21Z",
+      "source_commit": "ed22bb58872204deb38b1d5bed4e5866862aa5c1",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-9.1.0-r10-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/ed22bb58872204deb38b1d5bed4e5866862aa5c1",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 1806231,
+          "sha256": "f96a173d0a719ab7c9b14008fb7d54867da08393880c043f4fb8288f10649d36",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r10-dev/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 653,
+          "sha256": "14bb7bcd909bf84be67936ad1298672344000799314f11d0bc246af90e3f2ecc",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r10-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 106,
+          "sha256": "ca8443e16108cb0c43ed1e900d66d722508705a132067df78e1d7ac171bfdb9b",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r10-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-9.1.0-r10-dev",
+      "platform": "inav9",
+      "board": "mini-v2",
+      "published_at": "2026-11-17T14:26:19Z",
+      "source_commit": "ed22bb58872204deb38b1d5bed4e5866862aa5c1",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-9.1.0-r10-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/ed22bb58872204deb38b1d5bed4e5866862aa5c1",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2.hex",
+          "size": 1800045,
+          "sha256": "c6fb307d48ea9cfe67326b996c0daa2b622139fdab62b3c27f1500bbb7061e70",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r10-dev/inav_9.1.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 623,
+          "sha256": "3d100e295ff22f4f8e84cff2fbf0f44bbd6673184296fc99e70a78725ffea29d",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r10-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 97,
+          "sha256": "c296fa66b74935d432fc0456c7df397a1f9ab10708bca738269950ee10a01f9e",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r10-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-9.1.0-r10-dev",
+      "platform": "inav9",
+      "board": "mini",
+      "published_at": "2026-11-17T14:26:17Z",
+      "source_commit": "ed22bb58872204deb38b1d5bed4e5866862aa5c1",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-9.1.0-r10-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/ed22bb58872204deb38b1d5bed4e5866862aa5c1",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINI.hex",
+          "size": 1797366,
+          "sha256": "29eb4069204982855afafc831b6cf68f259870ed245607f4c5ab0642e01f984f",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r10-dev/inav_9.1.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 610,
+          "sha256": "173d544f855a5e21603f969a136e67f27d9c189364bc179ff05fd226fbbc64c3",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r10-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 95,
+          "sha256": "f2fc205afe05db64b09e5698e2bb203d6df18ed1cf0beb12f2b1fff49704221c",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r10-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-9.1.0-r7-dev",
+      "platform": "inav9",
+      "board": "mini-v2-vib",
+      "published_at": "2026-11-11T17:23:28Z",
+      "source_commit": "c9682c8a153e15d698261f622fc3a1af24ac9066",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-9.1.0-r7-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/c9682c8a153e15d698261f622fc3a1af24ac9066",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 1785711,
+          "sha256": "9e8f68e04f975c3ff0380f3cb8cfbc42cb697756d239fdf7f5cc2d945b19a291",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r7-dev/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 651,
+          "sha256": "f1bc467fc3c1e6da794f5ff9441edcc6c6a02e554c6987008408f82cf31d65e4",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r7-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 106,
+          "sha256": "9e303effeff263cc5fc241040756c486edcaf561bee17bd2d31e2a5efaad54d8",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r7-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-9.1.0-r7-dev",
+      "platform": "inav9",
+      "board": "mini-v2",
+      "published_at": "2026-11-11T17:23:25Z",
+      "source_commit": "c9682c8a153e15d698261f622fc3a1af24ac9066",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-9.1.0-r7-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/c9682c8a153e15d698261f622fc3a1af24ac9066",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2.hex",
+          "size": 1779337,
+          "sha256": "582e0f4114b4a0e387d96a337f9ef30db629cc89199018a61b476ae134b05ff9",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r7-dev/inav_9.1.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 621,
+          "sha256": "d039d963196f7336ffe76bb07d5a516592181b1d12ed4dafcb3cee30226d70c2",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r7-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 97,
+          "sha256": "8321811d7734654f8ba8660501a88495b6ab6cd62dcfcd79cf31446051262447",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r7-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-9.1.0-r7-dev",
+      "platform": "inav9",
+      "board": "mini",
+      "published_at": "2026-11-11T17:23:23Z",
+      "source_commit": "c9682c8a153e15d698261f622fc3a1af24ac9066",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-9.1.0-r7-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/c9682c8a153e15d698261f622fc3a1af24ac9066",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINI.hex",
+          "size": 1776400,
+          "sha256": "600ae9fc878a445216790ca0dc8f61f4aa778ac66599d6b4d7b4f6ed468ad229",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r7-dev/inav_9.1.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 608,
+          "sha256": "46e1e4bb51ecfb325429271c8df8d694eb0759d1b0532196d04d86338e1c9d71",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r7-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 95,
+          "sha256": "63697533bb0fb805aa9b6e37745c36f2a977fad4c72608964e2ee0aee8c9d36b",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r7-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-9.1.0-r6-dev",
+      "platform": "inav9",
+      "board": "mini-v2-vib",
+      "published_at": "2026-11-11T17:01:47Z",
+      "source_commit": "326e921c612434e0739bac74c9e3a216a80ed81b",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-9.1.0-r6-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/326e921c612434e0739bac74c9e3a216a80ed81b",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 1783040,
+          "sha256": "2f0859b25522aacb02e1fea5c0664bfd17e08690aad816c7cf8b61e9bf9ff0c6",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r6-dev/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 651,
+          "sha256": "1297895d0e8da389a7323a20bf3fd14c21a4b2e636fca2620be4a79f147f1390",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r6-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 106,
+          "sha256": "63540fbd9a98c8d46932a1680ec08c8ce98a0aedf45fd82913b1b1d3058e7574",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r6-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-9.1.0-r6-dev",
+      "platform": "inav9",
+      "board": "mini-v2",
+      "published_at": "2026-11-11T17:01:45Z",
+      "source_commit": "326e921c612434e0739bac74c9e3a216a80ed81b",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-9.1.0-r6-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/326e921c612434e0739bac74c9e3a216a80ed81b",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2.hex",
+          "size": 1776682,
+          "sha256": "08108692b8350c1151d511db59c41f917aa8119dadc61f6919863d37a2788f1d",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r6-dev/inav_9.1.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 621,
+          "sha256": "222f26284881291fda1f618f2ad31115bb1d859253c586f89d4116f55a249777",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r6-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 97,
+          "sha256": "3d5c369cc4e9a1afc488e5ff9aef0195a9149dddf53a652d411612820b852594",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r6-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-9.1.0-r6-dev",
+      "platform": "inav9",
+      "board": "mini",
+      "published_at": "2026-11-11T17:01:42Z",
+      "source_commit": "326e921c612434e0739bac74c9e3a216a80ed81b",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-9.1.0-r6-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/326e921c612434e0739bac74c9e3a216a80ed81b",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINI.hex",
+          "size": 1773986,
+          "sha256": "2cd5283056a29dfea5dce476cf6e93c889590943a21798388c013bf4b4262fad",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r6-dev/inav_9.1.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 608,
+          "sha256": "f6c008efe487dfb906826a89ceae383580791b505f5107e3761c822d8f37da88",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r6-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 95,
+          "sha256": "b9963e4f82d9c2454e3eac3fbe3c8ffb349f78c1093f76332004047dad187a1f",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r6-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-9.1.0-r5-dev",
+      "platform": "inav9",
+      "board": "mini-v2-vib",
+      "published_at": "2026-11-11T16:21:12Z",
+      "source_commit": "fde8d0dfc22dc2549cc24bff32c707101e5d1c7c",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-9.1.0-r5-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/fde8d0dfc22dc2549cc24bff32c707101e5d1c7c",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 1781661,
+          "sha256": "cf67c1e8e0b35962de81c53a92eadb2e894446a4b39fe4f125a9fecea30bc316",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r5-dev/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 651,
+          "sha256": "22915c8f7154d5592510f45f5c0ba33f4ab0a73569ae00ef95885c20e4390df6",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r5-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 106,
+          "sha256": "042cac0850b87eac5920d9000d1d9132b0fa4c8c1647377ddf77ba13963b91c7",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r5-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-9.1.0-r5-dev",
+      "platform": "inav9",
+      "board": "mini-v2",
+      "published_at": "2026-11-11T16:21:09Z",
+      "source_commit": "fde8d0dfc22dc2549cc24bff32c707101e5d1c7c",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-9.1.0-r5-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/fde8d0dfc22dc2549cc24bff32c707101e5d1c7c",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2.hex",
+          "size": 1775287,
+          "sha256": "38d04a1d8d4ea9120ecea3196cd4053e10b7897260842a9a84fef433045f854b",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r5-dev/inav_9.1.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 621,
+          "sha256": "6fccfa00f36b755de0c94cdb233155af06976f79d51a923a2cefc1078dd90d48",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r5-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 97,
+          "sha256": "bca9cf9a59d1babeaf4932b6e8863a8050fe4a3849407ac5287da5414ff2f996",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r5-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-9.1.0-r5-dev",
+      "platform": "inav9",
+      "board": "mini",
+      "published_at": "2026-11-11T16:21:06Z",
+      "source_commit": "fde8d0dfc22dc2549cc24bff32c707101e5d1c7c",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-9.1.0-r5-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/fde8d0dfc22dc2549cc24bff32c707101e5d1c7c",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINI.hex",
+          "size": 1772604,
+          "sha256": "a805d8f2044049b503e688419da016ebebc230b7d2af166241356d1e3358e648",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r5-dev/inav_9.1.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 608,
+          "sha256": "de470f9472131b68fe059ec3d17417b3a10684518da3fa75efc92c81292082ff",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r5-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 95,
+          "sha256": "c2b6130b08cfc84a5bbe36be573c392cdcf9db358769f3d517781241d7c1a768",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r5-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-9.1.0-r4-dev",
+      "platform": "inav9",
+      "board": "mini-v2-vib",
+      "published_at": "2026-11-11T16:13:45Z",
+      "source_commit": "b47f4923186f327169c2955a5d6b922816e5e244",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-9.1.0-r4-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/b47f4923186f327169c2955a5d6b922816e5e244",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 1781497,
+          "sha256": "8cfbe759a36e22bef5f6966dc9c1b45f0e4d8a254ae991f54a009b0dfd354ae1",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r4-dev/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 651,
+          "sha256": "1f545cfc92c20923f9277c5f4b5082d95d9b00229214fc8142ac2922cfe45bf0",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r4-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 106,
+          "sha256": "d1cd4de74e6b827d1de28304de38906e8a13961cb3253e09cad0a37233f7dc71",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r4-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-9.1.0-r4-dev",
+      "platform": "inav9",
+      "board": "mini-v2",
+      "published_at": "2026-11-11T16:13:42Z",
+      "source_commit": "b47f4923186f327169c2955a5d6b922816e5e244",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-9.1.0-r4-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/b47f4923186f327169c2955a5d6b922816e5e244",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2.hex",
+          "size": 1775136,
+          "sha256": "fbfc5819c78559114c46b8859938a180289b0348b6f112b787fdbd019438296f",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r4-dev/inav_9.1.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 621,
+          "sha256": "e6b32fe7b8dfe15fbeeca311e53e1e7e339e5a3ab7c14098f447608f69beade4",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r4-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 97,
+          "sha256": "9213e07ed920b0a6e78eb5c606707b09fc97d6d09a505835284862eac86bd73a",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r4-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-9.1.0-r4-dev",
+      "platform": "inav9",
+      "board": "mini",
+      "published_at": "2026-11-11T16:13:39Z",
+      "source_commit": "b47f4923186f327169c2955a5d6b922816e5e244",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-9.1.0-r4-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/b47f4923186f327169c2955a5d6b922816e5e244",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINI.hex",
+          "size": 1772432,
+          "sha256": "0cfb1946f310207a93c30b9023a879d36e9c888f6da4b900655cfc035142d89d",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r4-dev/inav_9.1.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 608,
+          "sha256": "ee31c2278291c6c9ace920cd40f234b57c93e464cb47ed30e3e44cf864a1b2b0",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r4-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 95,
+          "sha256": "9857fc1399aa1bcbdc13b7f676ba7c2f7be5469590eb103eee98d7d08b950c53",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r4-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-4.7.1-r2-dev",
+      "platform": "ardupilot",
+      "board": "mini-v2",
+      "published_at": "2026-11-10T13:24:32Z",
+      "source_commit": "6777f57367e9db08e6addb1f1473f89a8efce79e",
+      "upstream_commit": null,
+      "release_url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/tag/myboxh743-mini-v2-4.7.1-r2-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_Ardupilot/commit/6777f57367e9db08e6addb1f1473f89a8efce79e",
+      "files": [
+        {
+          "name": "MyboxH743_mini_v2-bootloader-myboxh743-mini-v2-4.7.1-r2-dev.bin",
+          "size": 20268,
+          "sha256": "ca71cbda1d89782929cfb1e66d195175175a5c77f337b874ae7e6dccbeadf9b8",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r2-dev/MyboxH743_mini_v2-bootloader-myboxh743-mini-v2-4.7.1-r2-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini_v2-bootloader-myboxh743-mini-v2-4.7.1-r2-dev.hex",
+          "size": 55768,
+          "sha256": "cd889b73e63ed37cfc2a96aeb4c3eab1b1978ad06bacd40025f192cdfce86b7a",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r2-dev/MyboxH743_mini_v2-bootloader-myboxh743-mini-v2-4.7.1-r2-dev.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2-copter-myboxh743-mini-v2-4.7.1-r2-dev-with-bootloader.hex",
+          "size": 4553920,
+          "sha256": "294a6b468d4cd5b8b8d78eab3bdf209dabdcb54f7eb111754dc4462a807744bf",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r2-dev/MyboxH743_mini_v2-copter-myboxh743-mini-v2-4.7.1-r2-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2-copter-myboxh743-mini-v2-4.7.1-r2-dev.apj",
+          "size": 1362097,
+          "sha256": "1ea2189e54af02127988428a1e492a93826046e239bebb67828247055e685e90",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r2-dev/MyboxH743_mini_v2-copter-myboxh743-mini-v2-4.7.1-r2-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini_v2-copter-myboxh743-mini-v2-4.7.1-r2-dev.bin",
+          "size": 1524740,
+          "sha256": "7199c62300702aa5c67c125482e6bf96f4959397524c6340626a379c15171923",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r2-dev/MyboxH743_mini_v2-copter-myboxh743-mini-v2-4.7.1-r2-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini_v2-myboxh743-mini-v2-4.7.1-r2-dev-manifest.json",
+          "size": 2558,
+          "sha256": "4d6e7f424b688a41ed103a084e93c6e930dcdf1194257081fdba2373a9be74d2",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r2-dev/MyboxH743_mini_v2-myboxh743-mini-v2-4.7.1-r2-dev-manifest.json"
+        },
+        {
+          "name": "MyboxH743_mini_v2-myboxh743-mini-v2-4.7.1-r2-dev-SHA256SUMS.txt",
+          "size": 1565,
+          "sha256": "9b2f2fa482b5b71e4f9040b92b4ee2f92abdb616052405a07540cf4e5724cff6",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r2-dev/MyboxH743_mini_v2-myboxh743-mini-v2-4.7.1-r2-dev-SHA256SUMS.txt"
+        },
+        {
+          "name": "MyboxH743_mini_v2-plane-myboxh743-mini-v2-4.7.1-r2-dev-with-bootloader.hex",
+          "size": 4538968,
+          "sha256": "d25bcad115b21f603526eff924b733ae5049bfc8115e2b27ebcd3920a0c34465",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r2-dev/MyboxH743_mini_v2-plane-myboxh743-mini-v2-4.7.1-r2-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2-plane-myboxh743-mini-v2-4.7.1-r2-dev.apj",
+          "size": 1363581,
+          "sha256": "07e952af060e9163d575b8a5cceaf1e4669e3c4efcc13dd62d676e22c2589c4c",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r2-dev/MyboxH743_mini_v2-plane-myboxh743-mini-v2-4.7.1-r2-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini_v2-plane-myboxh743-mini-v2-4.7.1-r2-dev.bin",
+          "size": 1519304,
+          "sha256": "53600cff1d4e4425b89f302b6d11c38eb703607b9ced459e55d4806618528bec",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r2-dev/MyboxH743_mini_v2-plane-myboxh743-mini-v2-4.7.1-r2-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r2-dev-with-bootloader.hex",
+          "size": 4172056,
+          "sha256": "a84b82b513ad0551baa6afb585cdd6c5178a164e5033cde5f6b7c9aa1f391f74",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r2-dev/MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r2-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r2-dev.apj",
+          "size": 1252157,
+          "sha256": "dd64520407ace692ae12acc1fd1562b0ac3af8f5c9656aa34418abed78ade053",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r2-dev/MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r2-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r2-dev.bin",
+          "size": 1385892,
+          "sha256": "0cdb941088dd834794ef441593405df9d44914834bd24b92248ab70411ff86f9",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r2-dev/MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r2-dev.bin"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-4.7.1-r2-dev",
+      "platform": "ardupilot",
+      "board": "mini-v2-vib",
+      "published_at": "2026-11-10T13:24:30Z",
+      "source_commit": "6777f57367e9db08e6addb1f1473f89a8efce79e",
+      "upstream_commit": null,
+      "release_url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/tag/myboxh743-mini-v2-vib-4.7.1-r2-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_Ardupilot/commit/6777f57367e9db08e6addb1f1473f89a8efce79e",
+      "files": [
+        {
+          "name": "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-r2-dev.bin",
+          "size": 20276,
+          "sha256": "3d05ae72298063a0a1f2b722eced893a921100ce307269c76b66d7074719d5a9",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r2-dev/MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-r2-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-r2-dev.hex",
+          "size": 55796,
+          "sha256": "4c4cce813fd8fdaeb7843a853935421057a66eed9adc97c27c1435b8fe5816fb",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r2-dev/MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-r2-dev.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-r2-dev-with-bootloader.hex",
+          "size": 4564964,
+          "sha256": "1dbc72ca315d8986dea523c14ed6e01c2f2dfd40351bffc399883f5268f9d882",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r2-dev/MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-r2-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-r2-dev.apj",
+          "size": 1365477,
+          "sha256": "a2a62178fc0183a6245825e486bb029e127fb22562d343264085a1a316c2756b",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r2-dev/MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-r2-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-r2-dev.bin",
+          "size": 1528756,
+          "sha256": "a1b73f6c39980cd1f45caa42b29d513e6f5670457b17b3250af3301cf8212464",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r2-dev/MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-r2-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-r2-dev-manifest.json",
+          "size": 2654,
+          "sha256": "fab0d27ea4e6d62fa47d3f414984800dab421782ef4c0541faf3633ddcacdae0",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r2-dev/MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-r2-dev-manifest.json"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-r2-dev-SHA256SUMS.txt",
+          "size": 1661,
+          "sha256": "02fd1f0391b19e3801f598678a622006656925029182bffd3d80b5c8377f0993",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r2-dev/MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-r2-dev-SHA256SUMS.txt"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-r2-dev-with-bootloader.hex",
+          "size": 4549808,
+          "sha256": "38bae6110f523b84e94bb5737b6e429831cc4dd318fb7c76acd1bb09e18063c0",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r2-dev/MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-r2-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-r2-dev.apj",
+          "size": 1367105,
+          "sha256": "2fcb26af9cb5a90e03d1db8edae1ea7787dd33bbe5cfb7227e926e6f8ad90cde",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r2-dev/MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-r2-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-r2-dev.bin",
+          "size": 1523248,
+          "sha256": "411dcdf6fbaddb851c8800188d939e244e7c18eb8bfadade9fb4bc054229bd96",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r2-dev/MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-r2-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r2-dev-with-bootloader.hex",
+          "size": 4183100,
+          "sha256": "b87ce427938e3a33b85f8ae7106dc0bbc3316eef446b529bafd9e256e8f5d23a",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r2-dev/MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r2-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r2-dev.apj",
+          "size": 1256189,
+          "sha256": "ce23bcfde28ac45fa5564237798b05a457d218f5bc729b89d2570717222fdaa3",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r2-dev/MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r2-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r2-dev.bin",
+          "size": 1389908,
+          "sha256": "907d3b25028f9a2e11aab99c240454c2b3619b4bae700548b6e3941ede27e26f",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r2-dev/MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r2-dev.bin"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-9.1.0-r3-dev",
+      "platform": "inav9",
+      "board": "mini-v2-vib",
+      "published_at": "2026-11-10T13:17:21Z",
+      "source_commit": "6b79576e2e0760f7768caaa48830e0305baa877a",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-9.1.0-r3-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/6b79576e2e0760f7768caaa48830e0305baa877a",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 1781497,
+          "sha256": "5cdf4f7d5668275c41cfd672a3c492fb80c1f71a3b1cdebe29abc2379cc489a3",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r3-dev/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 651,
+          "sha256": "f1f7fe91b905700b118db21db5c1102193dccaa14d6dfff0e9eca713c39d0447",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r3-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 106,
+          "sha256": "abb0a2b05331a060ff87110f5eac811d03649eaf7a17fd435232cb6a25457ce3",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r3-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-9.1.0-r3-dev",
+      "platform": "inav9",
+      "board": "mini-v2",
+      "published_at": "2026-11-10T13:17:18Z",
+      "source_commit": "6b79576e2e0760f7768caaa48830e0305baa877a",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-9.1.0-r3-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/6b79576e2e0760f7768caaa48830e0305baa877a",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2.hex",
+          "size": 1775136,
+          "sha256": "c672cc056ac9a0237ced1d7628de8629e23ae5c1fdf4bb5defc31bcc67bb5b6e",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r3-dev/inav_9.1.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 621,
+          "sha256": "ff7b407c202a6bf0aa65302cfbd6955184db8702c7919f2e0c59a9e30761cba9",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r3-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 97,
+          "sha256": "ba88dc30353f3b391b47385358bbe9465f11c7c20ef37fafed42876d782f60ed",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r3-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-9.1.0-r3-dev",
+      "platform": "inav9",
+      "board": "mini",
+      "published_at": "2026-11-10T13:17:16Z",
+      "source_commit": "6b79576e2e0760f7768caaa48830e0305baa877a",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-9.1.0-r3-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/6b79576e2e0760f7768caaa48830e0305baa877a",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINI.hex",
+          "size": 1772432,
+          "sha256": "3e853d376ab0783619cdac4542a8b91f7a6e4c6ff11663f4fa286d48a5663c25",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r3-dev/inav_9.1.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 608,
+          "sha256": "257064bf1d8a6649b0f3ebe6270c5d41e861ac7e822b139ae37e0a9e9e09dc60",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r3-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 95,
+          "sha256": "3a325b91fb36793dcc7167169fee7a3458b6114c2b640fc694048eb57d5e0b2d",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r3-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-9.1.0-r2-dev",
+      "platform": "inav9",
+      "board": "mini-v2-vib",
+      "published_at": "2026-11-10T11:35:25Z",
+      "source_commit": "154dec6f9c8f2f537baf619dcab0358b81b13166",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-9.1.0-r2-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/154dec6f9c8f2f537baf619dcab0358b81b13166",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 1776093,
+          "sha256": "69ca50d2df7ba3f8d14e062c81426a5ea25d1a3204912232755b0a9d0ea9dfef",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r2-dev/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 651,
+          "sha256": "56b30b8005d66433116ac9f0764fcdb1d5a9187293673c1c7fb4c5f4c0021c13",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r2-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 106,
+          "sha256": "699cf8170a93b331c59d0b54f56241d59c5fa037cc52d9047726d48b7e82ac04",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r2-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-9.1.0-r2-dev",
+      "platform": "inav9",
+      "board": "mini-v2",
+      "published_at": "2026-11-10T11:35:22Z",
+      "source_commit": "154dec6f9c8f2f537baf619dcab0358b81b13166",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-9.1.0-r2-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/154dec6f9c8f2f537baf619dcab0358b81b13166",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2.hex",
+          "size": 1770881,
+          "sha256": "bec65970e83a5cc350aeb5ed834353ce0839b4fd4a3fe49f9fdb06ac6a800b49",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r2-dev/inav_9.1.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 621,
+          "sha256": "a401132bd8a1ea8a8b887021dd2e3af4a7f20367f08b1bba09f4bc5e185e39ef",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r2-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 97,
+          "sha256": "9ab501cdb18ba2878024203f0075568f089daec8b31d84eaa48b4dee28844520",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r2-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-9.1.0-r2-dev",
+      "platform": "inav9",
+      "board": "mini",
+      "published_at": "2026-11-10T11:35:19Z",
+      "source_commit": "154dec6f9c8f2f537baf619dcab0358b81b13166",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-9.1.0-r2-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/154dec6f9c8f2f537baf619dcab0358b81b13166",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINI.hex",
+          "size": 1768611,
+          "sha256": "19a0e1f1dadeb5274eb1012003521481492441d8616b5dfaea875c062e9d5540",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r2-dev/inav_9.1.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 608,
+          "sha256": "7001539a46fd88cbf99d0f145d61f12d34cdd67e6ba119adde3245534ff18006",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r2-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 95,
+          "sha256": "64c80c793d31060ca257ffc17ff3e6b4a9ceff385d7eaecd243740940c79ba61",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r2-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-9.1.0-r1-dev",
+      "platform": "inav9",
+      "board": "mini-v2-vib",
+      "published_at": "2026-11-10T10:39:10Z",
+      "source_commit": "8ed556c5855570334a1130c07a4759e1e72157a9",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-vib-9.1.0-r1-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/8ed556c5855570334a1130c07a4759e1e72157a9",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex",
+          "size": 1770092,
+          "sha256": "947cb96ddffb9f82061e736a4cfb7995c170c3e14bfb625d6b20551a39af0f5e",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r1-dev/inav_9.1.0_MYBOXH743MINIV2VIB_BENCH.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 651,
+          "sha256": "3da4f6d73448bb53ecb9761a90be958d47128153e1bf132f027acfa19382a878",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r1-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 106,
+          "sha256": "1fcb816be25f7595846cd0d52621e71f6c6aa16e3564eb60f0b0b38105a5b0fe",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-vib-9.1.0-r1-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-9.1.0-r1-dev",
+      "platform": "inav9",
+      "board": "mini-v2",
+      "published_at": "2026-11-10T10:39:08Z",
+      "source_commit": "8ed556c5855570334a1130c07a4759e1e72157a9",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-v2-9.1.0-r1-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/8ed556c5855570334a1130c07a4759e1e72157a9",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINIV2.hex",
+          "size": 1770023,
+          "sha256": "e922aedeaa1c0dfc5f3ccc6bfa62abc74ea3fd449768468557dbc645d739dbf7",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r1-dev/inav_9.1.0_MYBOXH743MINIV2.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 621,
+          "sha256": "cecff521cacfd241624342f7c8f5cd2e3d97bc3c7291dd97a2e14055aa7acaee",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r1-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 97,
+          "sha256": "1819c5e00c66acd5da4c4d223afa957201785309945861d30f8f9c8a2f797d5f",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-v2-9.1.0-r1-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-9.1.0-r1-dev",
+      "platform": "inav9",
+      "board": "mini",
+      "published_at": "2026-11-10T10:39:06Z",
+      "source_commit": "8ed556c5855570334a1130c07a4759e1e72157a9",
+      "upstream_commit": "e519b69b02e27c8bdc03b4a0889f1baaae211a54",
+      "release_url": "https://github.com/Artem2817/MYBOXES_INAV/releases/tag/myboxh743-mini-9.1.0-r1-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_INAV/commit/8ed556c5855570334a1130c07a4759e1e72157a9",
+      "files": [
+        {
+          "name": "inav_9.1.0_MYBOXH743MINI.hex",
+          "size": 1768505,
+          "sha256": "6864c0e03f3237b41f3cb98782839e071ff983aae252f0ea3739323fa261d16b",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r1-dev/inav_9.1.0_MYBOXH743MINI.hex"
+        },
+        {
+          "name": "manifest.json",
+          "size": 608,
+          "sha256": "12bdbaf5b178c55985768208c684babdd69a13b01d51599c58a02c3fa8503705",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r1-dev/manifest.json"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 95,
+          "sha256": "2142acb0eb50a63582b75e4e2c6d03acaa4199c5899ca08c56257e7a5146ee35",
+          "url": "https://github.com/Artem2817/MYBOXES_INAV/releases/download/myboxh743-mini-9.1.0-r1-dev/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-4.7.1-r1-dev",
+      "platform": "ardupilot",
+      "board": "mini-v2",
+      "published_at": "2026-11-05T21:21:28Z",
+      "source_commit": "66a0738d4864cf2c953471c83de33ab87a25f67f",
+      "upstream_commit": null,
+      "release_url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/tag/myboxh743-mini-v2-4.7.1-r1-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_Ardupilot/commit/66a0738d4864cf2c953471c83de33ab87a25f67f",
+      "files": [
+        {
+          "name": "MyboxH743_mini_v2-bootloader-myboxh743-mini-v2-4.7.1-r1-dev.bin",
+          "size": 20268,
+          "sha256": "fe94e5c4704528440b046e57d4cbbb0a12fd82b0a7d08bb758b586ff696dd9b1",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r1-dev/MyboxH743_mini_v2-bootloader-myboxh743-mini-v2-4.7.1-r1-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini_v2-bootloader-myboxh743-mini-v2-4.7.1-r1-dev.hex",
+          "size": 55768,
+          "sha256": "63e7f14136bad57fa8342639a2f092b8e6df39aad46880c6f4cbc27b5a874250",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r1-dev/MyboxH743_mini_v2-bootloader-myboxh743-mini-v2-4.7.1-r1-dev.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2-copter-myboxh743-mini-v2-4.7.1-r1-dev-with-bootloader.hex",
+          "size": 4553964,
+          "sha256": "35500a748cfd03d406c03e8d667d48ee7789aaa6b5bef5d83ea8de24af36df91",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r1-dev/MyboxH743_mini_v2-copter-myboxh743-mini-v2-4.7.1-r1-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2-copter-myboxh743-mini-v2-4.7.1-r1-dev.apj",
+          "size": 1362021,
+          "sha256": "7f87c98edc7a1a4d3e0ff0a1c961438227cf3c8c0ff94893bd2146b628fa21be",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r1-dev/MyboxH743_mini_v2-copter-myboxh743-mini-v2-4.7.1-r1-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini_v2-copter-myboxh743-mini-v2-4.7.1-r1-dev.bin",
+          "size": 1524756,
+          "sha256": "0613cceb8adc39b610a29848d3718a470a6b87c264ff4e424279a487ac9a4124",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r1-dev/MyboxH743_mini_v2-copter-myboxh743-mini-v2-4.7.1-r1-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini_v2-myboxh743-mini-v2-4.7.1-r1-dev-manifest.json",
+          "size": 2551,
+          "sha256": "0950718ba90805c3a95f0510150aeafe8030836912b43b79534fb8fc829d9889",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r1-dev/MyboxH743_mini_v2-myboxh743-mini-v2-4.7.1-r1-dev-manifest.json"
+        },
+        {
+          "name": "MyboxH743_mini_v2-myboxh743-mini-v2-4.7.1-r1-dev-SHA256SUMS.txt",
+          "size": 1565,
+          "sha256": "4f6bf6637151a6e7e1acb0b1eac33edbb94ed3bbc5d253e7afa0316f9bc0ef57",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r1-dev/MyboxH743_mini_v2-myboxh743-mini-v2-4.7.1-r1-dev-SHA256SUMS.txt"
+        },
+        {
+          "name": "MyboxH743_mini_v2-plane-myboxh743-mini-v2-4.7.1-r1-dev-with-bootloader.hex",
+          "size": 4539012,
+          "sha256": "c68c080dfec6c72e7eb93a78edba0aa65addde4c9e8cad5c6aea510b3a779a93",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r1-dev/MyboxH743_mini_v2-plane-myboxh743-mini-v2-4.7.1-r1-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2-plane-myboxh743-mini-v2-4.7.1-r1-dev.apj",
+          "size": 1363557,
+          "sha256": "9d7f5fe521f13bb7c692d1948cd5851d3baecc1f41a87444df1a2634ebf432ec",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r1-dev/MyboxH743_mini_v2-plane-myboxh743-mini-v2-4.7.1-r1-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini_v2-plane-myboxh743-mini-v2-4.7.1-r1-dev.bin",
+          "size": 1519320,
+          "sha256": "aaf1f2781884c9d055aac2db02a7dd02caecc352599b6ecf3aba99622f5208f7",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r1-dev/MyboxH743_mini_v2-plane-myboxh743-mini-v2-4.7.1-r1-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r1-dev-with-bootloader.hex",
+          "size": 4172100,
+          "sha256": "c11525b0a880a1fa329f7f1af5a4badcb1f47721bcf934cb81b4eb091d93aa1b",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r1-dev/MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r1-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r1-dev.apj",
+          "size": 1252153,
+          "sha256": "13059282cb6258ff998d71c6f840f0a1135cd5f93a3a8cbc87ff2c25d0c85518",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r1-dev/MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r1-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r1-dev.bin",
+          "size": 1385908,
+          "sha256": "a9f13c99aaf034c1356d273ed5ae93b47aa2eb66357139fbae7afd2ec05dd70d",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-4.7.1-r1-dev/MyboxH743_mini_v2-rover-myboxh743-mini-v2-4.7.1-r1-dev.bin"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-v2-vib-4.7.1-r1-dev",
+      "platform": "ardupilot",
+      "board": "mini-v2-vib",
+      "published_at": "2026-11-05T21:21:26Z",
+      "source_commit": "66a0738d4864cf2c953471c83de33ab87a25f67f",
+      "upstream_commit": null,
+      "release_url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/tag/myboxh743-mini-v2-vib-4.7.1-r1-dev",
+      "source_url": "https://github.com/Artem2817/MYBOXES_Ardupilot/commit/66a0738d4864cf2c953471c83de33ab87a25f67f",
+      "files": [
+        {
+          "name": "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-r1-dev.bin",
+          "size": 20276,
+          "sha256": "6047c057e96f77995a6c339255c734dede98626aa7b1b0c0c8970fe927ff98aa",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r1-dev/MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-r1-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-r1-dev.hex",
+          "size": 55796,
+          "sha256": "ab972c82e545fa4f4b30b33f1b0ad64ecc68ce2873e8aec4cc4417c8ae7433e4",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r1-dev/MyboxH743_mini_v2_vib-bootloader-myboxh743-mini-v2-vib-4.7.1-r1-dev.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-r1-dev-with-bootloader.hex",
+          "size": 4564848,
+          "sha256": "ce10e88da1d372cf54621b09bede2f761c615d63cf0d7ca52b4ca6721cf5b5b9",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r1-dev/MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-r1-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-r1-dev.apj",
+          "size": 1365433,
+          "sha256": "85d105b39207caa2dafbf9352db84aefd2a0827a6425ac476c502c1647cdf384",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r1-dev/MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-r1-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-r1-dev.bin",
+          "size": 1528716,
+          "sha256": "ee74814bcce364ac88c9518bc6de60c54b714342d3a09b1d4210a7a53e7dcee5",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r1-dev/MyboxH743_mini_v2_vib-copter-myboxh743-mini-v2-vib-4.7.1-r1-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-r1-dev-manifest.json",
+          "size": 2647,
+          "sha256": "70ee502b0c42c697d9f8542d9f669d2d98e7074e5551086c2b1cf4f4cfd1ebdd",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r1-dev/MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-r1-dev-manifest.json"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-r1-dev-SHA256SUMS.txt",
+          "size": 1661,
+          "sha256": "41c763f13e0e2e7c10ed2157d2ddfa69b3cf80546df784977af6b39c37f8c116",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r1-dev/MyboxH743_mini_v2_vib-myboxh743-mini-v2-vib-4.7.1-r1-dev-SHA256SUMS.txt"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-r1-dev-with-bootloader.hex",
+          "size": 4549720,
+          "sha256": "1f2a801940d7fda3d2490a4ca7ee9460b66107e0d562272e5fed5bb6c79bbdac",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r1-dev/MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-r1-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-r1-dev.apj",
+          "size": 1367045,
+          "sha256": "4b8d675915ce7847f40fae7281fc3e474540b6ed36eaed9c796b5430f1a3c7b7",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r1-dev/MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-r1-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-r1-dev.bin",
+          "size": 1523216,
+          "sha256": "0db036459adc6805abea18aafe42e95ff9190a10657ad844f2fdbf247c9f2025",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r1-dev/MyboxH743_mini_v2_vib-plane-myboxh743-mini-v2-vib-4.7.1-r1-dev.bin"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r1-dev-with-bootloader.hex",
+          "size": 4182984,
+          "sha256": "361ef1dbdf8db4c1c8bca14ff0991c55a85c16acedba225cebb867e45f94c70a",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r1-dev/MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r1-dev-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r1-dev.apj",
+          "size": 1256165,
+          "sha256": "ae99010714c0c6f5b4d9e9ad11ca453a136354f39e497d9a1d91908aaad144f6",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r1-dev/MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r1-dev.apj"
+        },
+        {
+          "name": "MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r1-dev.bin",
+          "size": 1389868,
+          "sha256": "6a821c7328de1435a5bc4ec8b6b1f71475b8e899322dae698756c575e5e8f23f",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-v2-vib-4.7.1-r1-dev/MyboxH743_mini_v2_vib-rover-myboxh743-mini-v2-vib-4.7.1-r1-dev.bin"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-pro-4.7.1-r1",
+      "platform": "ardupilot",
+      "board": "pro",
+      "published_at": "2026-10-14T09:38:45Z",
+      "source_commit": "8b96bf561e9493ed138c91afb5b5157fcdab6633",
+      "upstream_commit": null,
+      "release_url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/tag/myboxh743-pro-4.7.1-r1",
+      "source_url": "https://github.com/Artem2817/MYBOXES_Ardupilot/commit/8b96bf561e9493ed138c91afb5b5157fcdab6633",
+      "files": [
+        {
+          "name": "MyboxH743_pro-bootloader-myboxh743-pro-4.7.1-r1.bin",
+          "size": 23644,
+          "sha256": "6896b47077372e72a556e9b2db9ddb5acafa6664dbfa8c78b5f81e9726878d83",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-pro-4.7.1-r1/MyboxH743_pro-bootloader-myboxh743-pro-4.7.1-r1.bin"
+        },
+        {
+          "name": "MyboxH743_pro-bootloader-myboxh743-pro-4.7.1-r1.hex",
+          "size": 65052,
+          "sha256": "01ed13894a81081fb0d340ca16fe4f880b3f97442d14f6a1df92f0a46db197df",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-pro-4.7.1-r1/MyboxH743_pro-bootloader-myboxh743-pro-4.7.1-r1.hex"
+        },
+        {
+          "name": "MyboxH743_pro-copter-myboxh743-pro-4.7.1-r1-with-bootloader.hex",
+          "size": 4672500,
+          "sha256": "f9bb24c91616be25bf8afc9e54c181fb3ec505d78f68cf7b691d13d1e143232c",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-pro-4.7.1-r1/MyboxH743_pro-copter-myboxh743-pro-4.7.1-r1-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_pro-copter-myboxh743-pro-4.7.1-r1.apj",
+          "size": 1415173,
+          "sha256": "5d3d361799ee2e7635af51b052ff8c0d21e1ae2d14aa19e57463e6f7b99a0a6b",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-pro-4.7.1-r1/MyboxH743_pro-copter-myboxh743-pro-4.7.1-r1.apj"
+        },
+        {
+          "name": "MyboxH743_pro-copter-myboxh743-pro-4.7.1-r1.bin",
+          "size": 1567860,
+          "sha256": "76a00aa9791441514926c5e204d75320edad7fc5d224bd9d451c3946f4cd7d6b",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-pro-4.7.1-r1/MyboxH743_pro-copter-myboxh743-pro-4.7.1-r1.bin"
+        },
+        {
+          "name": "MyboxH743_pro-iomcu-iomcu_f103_8MHz-highpolh-myboxh743-pro-4.7.1-r1-with-bootloader.hex",
+          "size": 123140,
+          "sha256": "0b93d0b94bb89a42532b4df54771d29aaafe3b01b75bdc5c9c84f7c941a45e45",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-pro-4.7.1-r1/MyboxH743_pro-iomcu-iomcu_f103_8MHz-highpolh-myboxh743-pro-4.7.1-r1-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_pro-iomcu-iomcu_f103_8MHz-highpolh-myboxh743-pro-4.7.1-r1.apj",
+          "size": 39184,
+          "sha256": "9a5d8d54f299ad87963514986c5db7fe21cda964577e10498a6e92d02b48f758",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-pro-4.7.1-r1/MyboxH743_pro-iomcu-iomcu_f103_8MHz-highpolh-myboxh743-pro-4.7.1-r1.apj"
+        },
+        {
+          "name": "MyboxH743_pro-iomcu-iomcu_f103_8MHz-highpolh-myboxh743-pro-4.7.1-r1.bin",
+          "size": 40672,
+          "sha256": "8451b6ae5e880fc986ff1884aaeda640760e9caa4fd8b04459cbdf4b6bf006c4",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-pro-4.7.1-r1/MyboxH743_pro-iomcu-iomcu_f103_8MHz-highpolh-myboxh743-pro-4.7.1-r1.bin"
+        },
+        {
+          "name": "MyboxH743_pro-myboxh743-pro-4.7.1-r1-manifest.json",
+          "size": 3171,
+          "sha256": "3d4570e4b6ada57102e21d5236e57abf0d17f8934537b9ecaf50ec6c745ff6cb",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-pro-4.7.1-r1/MyboxH743_pro-myboxh743-pro-4.7.1-r1-manifest.json"
+        },
+        {
+          "name": "MyboxH743_pro-myboxh743-pro-4.7.1-r1-SHA256SUMS.txt",
+          "size": 1851,
+          "sha256": "306e8e647e2dd10ab2f59b04accd82c70f5bfcb22444accd21a7643136ea4c49",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-pro-4.7.1-r1/MyboxH743_pro-myboxh743-pro-4.7.1-r1-SHA256SUMS.txt"
+        },
+        {
+          "name": "MyboxH743_pro-plane-myboxh743-pro-4.7.1-r1-with-bootloader.hex",
+          "size": 4662124,
+          "sha256": "f708e0564ac166f3158d01d1f7fc1e3c3f65cee8a6fdb47a444f2654736e0033",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-pro-4.7.1-r1/MyboxH743_pro-plane-myboxh743-pro-4.7.1-r1-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_pro-plane-myboxh743-pro-4.7.1-r1.apj",
+          "size": 1418745,
+          "sha256": "5df2c4171bed014397a3a66e10b0cc85777ccdf561db5480e0c619f909d3604c",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-pro-4.7.1-r1/MyboxH743_pro-plane-myboxh743-pro-4.7.1-r1.apj"
+        },
+        {
+          "name": "MyboxH743_pro-plane-myboxh743-pro-4.7.1-r1.bin",
+          "size": 1564088,
+          "sha256": "f8816eda1d030da0ac3fb967f5a903f6b04eeb756586c59519213d1d9ef25b7b",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-pro-4.7.1-r1/MyboxH743_pro-plane-myboxh743-pro-4.7.1-r1.bin"
+        },
+        {
+          "name": "MyboxH743_pro-rover-myboxh743-pro-4.7.1-r1-with-bootloader.hex",
+          "size": 4291428,
+          "sha256": "1cad3dfb9d23e4ecec83eab499e3f7ff1081eaf1c3286b6101bba91cd82249f5",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-pro-4.7.1-r1/MyboxH743_pro-rover-myboxh743-pro-4.7.1-r1-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_pro-rover-myboxh743-pro-4.7.1-r1.apj",
+          "size": 1305269,
+          "sha256": "4bd4948a77b84ba88a809cd0e05bf8dab2803b30765d89c19505aaebdd91f508",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-pro-4.7.1-r1/MyboxH743_pro-rover-myboxh743-pro-4.7.1-r1.apj"
+        },
+        {
+          "name": "MyboxH743_pro-rover-myboxh743-pro-4.7.1-r1.bin",
+          "size": 1429300,
+          "sha256": "38067680850f64e8f2f44ec88b0d3927f2bf3f02c3b80f34cc0b36e40e9ce0b4",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-pro-4.7.1-r1/MyboxH743_pro-rover-myboxh743-pro-4.7.1-r1.bin"
+        }
+      ]
+    },
+    {
+      "tag": "myboxh743-mini-4.7.1-r1",
+      "platform": "ardupilot",
+      "board": "mini",
+      "published_at": "2026-10-14T09:37:44Z",
+      "source_commit": "8b96bf561e9493ed138c91afb5b5157fcdab6633",
+      "upstream_commit": null,
+      "release_url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/tag/myboxh743-mini-4.7.1-r1",
+      "source_url": "https://github.com/Artem2817/MYBOXES_Ardupilot/commit/8b96bf561e9493ed138c91afb5b5157fcdab6633",
+      "files": [
+        {
+          "name": "MyboxH743_mini-bootloader-myboxh743-mini-4.7.1-r1.bin",
+          "size": 23644,
+          "sha256": "4265abc03c6e7cc3ab425c861eb030d8aa422027373250d7121f274e7e63c7a6",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r1/MyboxH743_mini-bootloader-myboxh743-mini-4.7.1-r1.bin"
+        },
+        {
+          "name": "MyboxH743_mini-bootloader-myboxh743-mini-4.7.1-r1.hex",
+          "size": 65052,
+          "sha256": "caeb6fd9ccedb0a435abec6ea6821dd8a2e002f3005e4c6ccec61299efffd889",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r1/MyboxH743_mini-bootloader-myboxh743-mini-4.7.1-r1.hex"
+        },
+        {
+          "name": "MyboxH743_mini-copter-myboxh743-mini-4.7.1-r1-with-bootloader.hex",
+          "size": 4556912,
+          "sha256": "5bba98325586f3746312751d66e47fb8c8b57b7463803dbdf13b1e1b208a624e",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r1/MyboxH743_mini-copter-myboxh743-mini-4.7.1-r1-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini-copter-myboxh743-mini-4.7.1-r1.apj",
+          "size": 1363802,
+          "sha256": "86c502359536e4f61092d3961dbb71132037cde5e420b57203c5bed9b3ca2f9b",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r1/MyboxH743_mini-copter-myboxh743-mini-4.7.1-r1.apj"
+        },
+        {
+          "name": "MyboxH743_mini-copter-myboxh743-mini-4.7.1-r1.bin",
+          "size": 1525828,
+          "sha256": "9c8aecfe71a85ff4444d385dea5328dec2da60cc3d13c5b20f0405a785816fb0",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r1/MyboxH743_mini-copter-myboxh743-mini-4.7.1-r1.bin"
+        },
+        {
+          "name": "MyboxH743_mini-myboxh743-mini-4.7.1-r1-manifest.json",
+          "size": 2425,
+          "sha256": "eb92c8db1f3c48cf4a489334cdbbfa5f48f11d2675499d7cec512257552d8636",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r1/MyboxH743_mini-myboxh743-mini-4.7.1-r1-manifest.json"
+        },
+        {
+          "name": "MyboxH743_mini-myboxh743-mini-4.7.1-r1-SHA256SUMS.txt",
+          "size": 1445,
+          "sha256": "ed712d0cd2384cb8d82c93143e8a3a66ff8f9e93bb97c3071a770edad12579fb",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r1/MyboxH743_mini-myboxh743-mini-4.7.1-r1-SHA256SUMS.txt"
+        },
+        {
+          "name": "MyboxH743_mini-plane-myboxh743-mini-4.7.1-r1-with-bootloader.hex",
+          "size": 4542064,
+          "sha256": "f4602dab92d39a0ba0aa5d0aa80d93d407057eaf44c7a50310906f8354fa30f7",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r1/MyboxH743_mini-plane-myboxh743-mini-4.7.1-r1-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini-plane-myboxh743-mini-4.7.1-r1.apj",
+          "size": 1365554,
+          "sha256": "4308bc60cba2e23b396a96634a3de2d4f311efa2ef0096bee3d5d77cb0a4893d",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r1/MyboxH743_mini-plane-myboxh743-mini-4.7.1-r1.apj"
+        },
+        {
+          "name": "MyboxH743_mini-plane-myboxh743-mini-4.7.1-r1.bin",
+          "size": 1520432,
+          "sha256": "c1dc05aa73c0c7c505bcf25c19a5942d2e7fdab687aadcc57d633e8c2ce71f07",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r1/MyboxH743_mini-plane-myboxh743-mini-4.7.1-r1.bin"
+        },
+        {
+          "name": "MyboxH743_mini-rover-myboxh743-mini-4.7.1-r1-with-bootloader.hex",
+          "size": 4175196,
+          "sha256": "1d6129706da372e4b2b9949c06e0437865b2c83b47f6516adeb5374b697d75ea",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r1/MyboxH743_mini-rover-myboxh743-mini-4.7.1-r1-with-bootloader.hex"
+        },
+        {
+          "name": "MyboxH743_mini-rover-myboxh743-mini-4.7.1-r1.apj",
+          "size": 1254218,
+          "sha256": "7001e1b11e38a0d66acb72f0a62416d8871f7e7c3ce777c065168fe4f6876179",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r1/MyboxH743_mini-rover-myboxh743-mini-4.7.1-r1.apj"
+        },
+        {
+          "name": "MyboxH743_mini-rover-myboxh743-mini-4.7.1-r1.bin",
+          "size": 1387036,
+          "sha256": "d51f5f82451430d6f517e9fa082b65a2d636d468bb12b1ae50bccd1ed77aab4e",
+          "url": "https://github.com/Artem2817/MYBOXES_Ardupilot/releases/download/myboxh743-mini-4.7.1-r1/MyboxH743_mini-rover-myboxh743-mini-4.7.1-r1.bin"
+        }
+      ]
+    }
+  ]
+}

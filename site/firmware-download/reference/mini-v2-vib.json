@@ -5,25 +5,25 @@
   "board_id": 1480,
   "revision_hardware_verified": false,
   "rotation_source": "hardware_profile",
-  "hwdef_sha256": "3cdac26e1f05177c3985eed33b7b5aafe5862378c9e074af63a3ac1793f2f4ce",
+  "hwdef_sha256": "d7df887ce8e9f2f6a15d2af38cceb8ed0b479eadeb1b0bf52c889b7a986829d9",
   "source": "libraries/AP_HAL_ChibiOS/hwdef/MyboxH743_mini_v2_vib/hwdef.dat",
   "imus": [
     {
       "id": "imu0",
       "model": "ICM-45686",
-      "spi": "SPI2",
-      "device": "imu_main",
-      "cs": "PB12",
+      "spi": "SPI1",
+      "device": "imu_isolated",
+      "cs": "PA4",
       "rotation": "ROTATION_NONE",
       "rotation_source": "hardware_profile",
       "irq": null
     },
     {
       "id": "imu1",
-      "model": "ICM-42670-P",
-      "spi": "SPI1",
-      "device": "imu_isolated",
-      "cs": "PA4",
+      "model": "ICM-42670",
+      "spi": "SPI2",
+      "device": "imu_main",
+      "cs": "PB12",
       "rotation": "ROTATION_NONE",
       "rotation_source": "hardware_profile",
       "irq": null

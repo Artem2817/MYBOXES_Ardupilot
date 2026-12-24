@@ -290,6 +290,13 @@ def main() -> None:
         encoding="utf-8",
     )
     (output / ".nojekyll").touch()
+    for diagnostic_page in ("diagnostics.html", "diagnostics/0.3.6.html"):
+        page = output / diagnostic_page
+        if page.exists():
+            html = page.read_text(encoding="utf-8")
+            if 'name="robots"' not in html:
+                page.write_text(html.replace("<head>", '<head>\n  <meta name="robots" content="noindex, nofollow">', 1), encoding="utf-8")
+
     if args.diag_repository:
         try:
             diagnostics = latest_diagnostics(args.diag_repository, token)

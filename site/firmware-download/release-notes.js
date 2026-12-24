@@ -24,7 +24,7 @@ const releaseNotes = (() => {
     return text.length > 240 ? text.slice(0, 237).replace(/\s+\S*$/, "") + "…" : text;
   }
   function summary(release) {
-    if (release.generation) return release.notes || "DEV 1 — новая сборка, идёт проверка.";
+    if (release.generation) return ({dev: "Новая сборка, идёт проверка.", beta: "Частично проверена.", stable: "Полностью отлётана."})[release.channel] || "";
 
     const firmware = release.firmware || "ardupilot";
     const rev = Number(release.revision);

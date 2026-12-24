@@ -13,7 +13,7 @@ from urllib.parse import quote
 from build_myboxes_release import TARGETS_FILE, source_version
 
 
-def release_values(boards, version, revision, channel):
+def release_values(boards, version, revision, channel, generation=None):
     """Validate boards and source versions and form release labels."""
     if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version):
         raise ValueError('Version must look like 4.7.1')
@@ -28,6 +28,10 @@ def release_values(boards, version, revision, channel):
     source_version(vehicles, version)
     suffix = '' if channel == 'stable' else '-' + channel
     label = f'{version}-r{revision}{suffix}'
+    if generation:
+        if not re.fullmatch(r'[0-9]{8}', generation) or channel != 'dev':
+            raise ValueError('The current generation creates DEV releases only')
+        label = f'{version}-dev{revision}-{generation}'
     tags = ['myboxh743-' + board.removeprefix('MyboxH743_').replace('_', '-') + '-' + label
             for board in boards]
     values = {'version_label': label, 'prerelease': str(channel != 'stable').lower()}
@@ -64,10 +68,11 @@ def main():
     parser.add_argument('--boards', nargs='+', required=True)
     parser.add_argument('--version', required=True)
     parser.add_argument('--revision', required=True)
+    parser.add_argument('--generation', help='Independent DEV generation, eight digits')
     parser.add_argument('--channel', choices=('dev', 'beta', 'stable'), default='dev')
     parser.add_argument('--repository', default=os.environ.get('GITHUB_REPOSITORY', ''))
     args = parser.parse_args()
-    tags, values = release_values(args.boards, args.version, args.revision, args.channel)
+    tags, values = release_values(args.boards, args.version, args.revision, args.channel, args.generation)
     check_available(args.repository, tags, os.environ.get('GH_TOKEN', ''))
     if os.environ.get('GITHUB_OUTPUT'):
         with Path(os.environ['GITHUB_OUTPUT']).open('a', encoding='utf-8') as output:

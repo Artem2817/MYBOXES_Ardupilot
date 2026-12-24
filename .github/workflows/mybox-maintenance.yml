@@ -31,6 +31,7 @@ jobs:
           node Tools/scripts/tests/test_firmware_frontend.cjs
           node Tools/scripts/tests/test_hardware_frontend.cjs
           node Tools/scripts/tests/test_diagnostic_frontend.cjs
+          node Tools/scripts/tests/test_history_frontend.cjs
       - name: Check flight hardware reference provenance
         run: python3 Tools/scripts/build_mybox_reference.py --check
 

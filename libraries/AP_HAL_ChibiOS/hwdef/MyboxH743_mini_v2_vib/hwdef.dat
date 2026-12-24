@@ -1,5 +1,5 @@
-# MYBOX H743 Mini, current CAD 2026-11-05. AI-assisted configuration.
-# Main SPI2 ICM-45686; main orientation preserved from the existing Mini.
+# MYBOX H743 Mini, current CAD 2026-11-05.
+# Mini 1.2 Vib: isolated SPI1 ICM-45686 primary, main-board SPI2 ICM-42670 backup.
 MCU STM32H7xx STM32H743xx
 APJ_BOARD_ID AP_HW_MYBOXH743_MINI_V2_VIB
 OSCILLATOR_HZ 8000000
@@ -18,13 +18,13 @@ PA12 OTG_FS_DP OTG1
 PA13 JTMS-SWDIO SWD
 PA14 JTCK-SWCLK SWD
 
-# Main-board ICM-45686, IC9. PC2_C/PC3_C on the LQFP100 package.
+# Main-board backup ICM-42670, IC9 (owner-confirmed Vib population). PC2_C/PC3_C on the LQFP100 package.
 PB13 SPI2_SCK SPI2
 PC2 SPI2_MISO SPI2
 PC3 SPI2_MOSI SPI2
 PB12 IMU1_CS CS
 
-# FFC J19: reserve and deselect the second IMU even when not populated.
+# FFC J19: isolated primary ICM-45686.
 PA5 SPI1_SCK SPI1
 PA6 SPI1_MISO SPI1
 PA7 SPI1_MOSI SPI1
@@ -121,7 +121,7 @@ PA15 HEATER OUTPUT LOW GPIO(80)
 define HAL_HEATER_GPIO_PIN 80
 define HAL_HEATER_GPIO_ON 1
 define HAL_HAVE_IMU_HEATER 1
-define AP_HEATER_IMU_INSTANCE 1
+define AP_HEATER_IMU_INSTANCE 0
 define HAL_IMU_TEMP_DEFAULT 40
 
 PC8 SDMMC1_D0 SDMMC1
@@ -141,11 +141,12 @@ DMA_NOSHARE SPI1* SPI2* TIM*
 
 SPIDEV imu_main SPI2 DEVID1 IMU1_CS MODE3 1*MHZ 8*MHZ
 SPIDEV imu_isolated SPI1 DEVID2 IMU2_CS MODE3 1*MHZ 8*MHZ
-# IMU0: main ICM-45686, existing orientation.
-# IMU1: isolated ICM-42670-P, temporary ROTATION_NONE requested by the user.
-# Heater feedback comes from isolated IMU1; main heater resistors are DNP.
-IMU Invensensev3 SPI:imu_main ROTATION_NONE
+# IMU0: isolated primary ICM-45686, existing temporary ROTATION_NONE.
+# IMU1: main-board backup ICM-42670. Orientations require physical acceptance.
+# Heater feedback is isolated IMU0. Main-board heater resistors are DNP.
 IMU Invensensev3 SPI:imu_isolated ROTATION_NONE
+IMU Invensensev3 SPI:imu_main ROTATION_NONE
+
 define HAL_DEFAULT_INS_FAST_SAMPLE 3
 define HAL_EKF_IMU_MASK_DEFAULT 3
 BARO SPL06 I2C:0:0x76

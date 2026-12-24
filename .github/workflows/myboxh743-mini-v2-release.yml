@@ -1,5 +1,5 @@
 name: Build MyboxH743 Mini v2 release
-run-name: Mini v2 + Vib — ${{ inputs.version }}-r${{ inputs.revision }} (${{ inputs.channel }})
+run-name: Mini 1.2 + Vib — DEV ${{ inputs.revision }} / ${{ inputs.generation }}
 
 on:
   workflow_dispatch:
@@ -14,14 +14,16 @@ on:
         required: true
         type: string
       channel:
-        description: "Release channel"
+        description: Current cycle publishes DEV only
         required: true
-        default: "dev"
+        default: dev
         type: choice
-        options:
-          - dev
-          - beta
-          - stable
+        options: [dev]
+      generation:
+        description: Independent DEV generation
+        required: true
+        default: "20261224"
+        type: string
 
 permissions:
   contents: write
@@ -50,12 +52,14 @@ jobs:
           VERSION: ${{ inputs.version }}
           REVISION: ${{ inputs.revision }}
           CHANNEL: ${{ inputs.channel }}
+          GENERATION: ${{ inputs.generation }}
         run: >-
           python3 Tools/scripts/check_mybox_release.py
           --boards MyboxH743_mini_v2 MyboxH743_mini_v2_vib
           --version "$VERSION"
           --revision "$REVISION"
           --channel "$CHANNEL"
+          --generation "$GENERATION"
 
   build:
     name: Build ${{ matrix.board }} Copter, Plane and Rover
@@ -156,12 +160,12 @@ jobs:
             exit 1
           fi
           cat > release-notes.md <<'NOTES'
-          Current Mini v2 hardware definitions, prepared with AI assistance.
+          Current Mini v2 hardware definitions, for Mini 1.2 and Mini 1.2 Vib.
 
-          - Main IMU: ICM-45686 on SPI2; SPA06-003 barometer; AT7456E OSD.
-          - Vib prefers the isolated ICM-42670-P and SPA06-003 at 0x77.
+          - Mini 1.2 without Vib: ICM-45686 on the main board, SPI2/PB12, SPA06-003 at 0x76; main-board heating.
+          - Mini 1.2 Vib: primary ICM-45686 on the upper isolated module, SPI1/PA4. Backup ICM-42670 is below the main board, SPI2/PB12. Heating is only on the module; main-board heater resistors are not populated. The second SPA06 address must be physically confirmed.
           - SPA06-003 pressure compensation uses the cubic c31 term in both variants.
-          - 13 PWM outputs, I2C4 on GPS2, separate CAN silent controls.
+          - 13 PWM outputs, GPS2 I2C4 requires a confirmed SCL pull-up (R20 is absent on Mini 1.2), separate CAN silent controls.
           - Heater PA15: main IMU feedback on Mini v2, isolated IMU feedback on Vib.
           - Main IMU rotation is preserved. Vib module rotation is temporary ROTATION_NONE.
           - Heater factory target is 40 C (BRD_HEAT_TARG=40); saved parameters are preserved.
@@ -179,4 +183,5 @@ jobs:
             --target "$GITHUB_SHA" \
             --title "$RELEASE_TITLE" \
             --notes-file release-notes.md \
+            --latest=false \
             "${prerelease_args[@]}"

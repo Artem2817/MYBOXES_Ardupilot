@@ -153,5 +153,5 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "$RELEASE_TITLE" \
-            --notes "Pro: H743 with matching STM32F103 IOMCU; Copter, Plane and Rover. APJ for updates; full HEX includes the bootloader. Source version, commit, toolchain and SHA-256 are recorded in the manifest. Prepared with AI assistance." \
+            --notes "Pro: H743 with matching STM32F103 IOMCU; Copter, Plane and Rover. APJ for updates; full HEX includes the bootloader. Source version, commit, toolchain and SHA-256 are recorded in the manifest." \
             "${prerelease_args[@]}"

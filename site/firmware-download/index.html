@@ -108,8 +108,8 @@
         </div>
         <p id="selection-note" class="selection-note"></p>
         <details id="release-archive" class="release-archive">
-          <summary>Архив прошивок</summary>
-          <p>По умолчанию показан последний выпуск для выбранной платы. Для возврата к предыдущей версии выберите её здесь.</p>
+          <summary>Версии текущего цикла</summary>
+          <p>По умолчанию показан последний выпуск для выбранной платы. Другую версию текущего цикла можно выбрать здесь.</p>
           <label for="version-select">Версия прошивки</label>
           <select id="version-select"><option value="latest">Последний подходящий выпуск</option></select>
         </details>
@@ -122,6 +122,21 @@
         </div>
         <div id="error" class="status-card error" hidden></div>
         <div id="release-list"></div>
+      </section>
+
+      <section class="history-area" aria-label="Архив прежних выпусков">
+        <label class="history-toggle"><input id="show-history" type="checkbox"> Показать архив</label>
+        <section id="history-panel" hidden aria-labelledby="history-heading">
+          <h2 id="history-heading">Архив до DEV 1</h2>
+          <p>75 прежних выпусков. Архивные файлы и их исходные теги сохранены отдельно от текущего подбора.</p>
+          <div class="history-filters">
+            <label>Платформа<select id="history-platform"><option value="all">Все платформы</option><option value="ardupilot">ArduPilot</option><option value="inav9">INAV 9</option><option value="inav10">INAV 10</option></select></label>
+            <label>Модель<select id="history-board"><option value="all">Все модели</option><option value="mini">Mini 1.1</option><option value="mini-v2">Mini 1.2</option><option value="mini-v2-vib">Mini 1.2 Vib</option><option value="pro">Pro</option></select></label>
+            <label>Тег или номер выпуска<input id="history-search" type="search" placeholder="Например r22" autocomplete="off"></label>
+          </div>
+          <p id="history-status" role="status"></p>
+          <div id="history-list"></div>
+        </section>
       </section>
 
       <p id="can-unavailable" class="selection-note" hidden></p>
@@ -334,6 +349,7 @@ status</code></pre>
       </article>
     </template>
 
+    <script src="history-panel.js?v=archive1" defer></script>
     <script src="catalog-model.js?v=dev1-20261224" defer></script>
     <script src="release-notes.js?v=dev1-20261224" defer></script>
     <script src="live-catalog.js?v=dev1-20261224" defer></script>

@@ -147,5 +147,5 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "$RELEASE_TITLE" \
-            --notes "Mini: ICM-42688-P, MS5611, 14 PWM outputs; Copter, Plane and Rover. APJ for updates; full HEX includes the bootloader. Source version, commit, toolchain and SHA-256 are recorded in the manifest. Prepared with AI assistance." \
+            --notes "Mini: ICM-42688-P, MS5611, 14 PWM outputs; Copter, Plane and Rover. APJ for updates; full HEX includes the bootloader. Source version, commit, toolchain and SHA-256 are recorded in the manifest." \
             "${prerelease_args[@]}"

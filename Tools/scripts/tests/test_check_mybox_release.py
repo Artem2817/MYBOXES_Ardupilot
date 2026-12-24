@@ -17,6 +17,14 @@ SPEC.loader.exec_module(preflight)
 class ReleasePreflightTests(unittest.TestCase):
     """Exercise pre-build version and immutable-tag checks."""
 
+    def test_current_dev_generation_does_not_reuse_legacy_tags(self):
+        with patch.object(preflight, 'source_version'):
+            tags, values = preflight.release_values(['MyboxH743_mini_v2'], '4.7.1', '2', 'dev', '20261224')
+        self.assertEqual(tags, ['myboxh743-mini-v2-4.7.1-dev2-20261224'])
+        self.assertEqual(values['version_label'], '4.7.1-dev2-20261224')
+        with patch.object(preflight, 'source_version'), self.assertRaises(ValueError):
+            preflight.release_values(['MyboxH743_mini_v2'], '4.7.1', '2', 'stable', '20261224')
+
     def test_board_matrix_source_version_and_channel(self):
         """Verify board matrix source version and channel."""
         boards = ['MyboxH743_mini_v2', 'MyboxH743_mini_v2_vib']
