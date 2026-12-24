@@ -1,7 +1,7 @@
 # Default port protocols. BRD_HEAT_TARG controls the populated heater.
 BRD_HEAT_TARG 40
-# Use the isolated J19 sensors first.
-EK3_PRIMARY 1
+# IMU0 is the isolated ICM-45686; barometer order is independent of IMU order.
+EK3_PRIMARY 0
 BARO_PRIMARY 1
 SERIAL1_PROTOCOL 2
 SERIAL2_PROTOCOL 2

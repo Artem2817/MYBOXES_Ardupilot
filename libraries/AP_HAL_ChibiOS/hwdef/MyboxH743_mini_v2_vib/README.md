@@ -1,18 +1,25 @@
 # MyboxH743_mini_v2_vib
 
-Configuration for current MYBOX H743 Mini CAD, 2026-11-05. AI-assisted preparation.
+Mini 1.2 Vib production main PCB: MYBOX_H743 MINI at cbc62c2a53b8e8c3570b72843d051dba957c19fe.
+Isolated module: KRESTOVAYA_PECHAT_PCB main at 95410672541e15a79947c4002855f85851204b5a.
 
-SPI2 ICM-45686 (IMU0), SPI1 ICM-42670-P (IMU1). IMU1 is on the vibration-isolated module; its ROTATION_NONE is temporary.
+IMU0 is the upper isolated ICM-45686 on SPI1, CS PA4. IMU1 is the lower main-board backup ICM-42670 on SPI2, CS PB12.
 Main IMU orientation is preserved as ROTATION_NONE from the existing Mini configuration.
 SPA06-003 uses the SPL06 driver, main I2C1/0x76 and module I2C1/0x77.
-EK3_PRIMARY=1 and BARO_PRIMARY=1 prefer the J19 module at boot.
+EK3_IMU_MASK=3 enables both IMU lanes; EK3_PRIMARY=0 selects the first enabled lane, isolated IMU0, at startup.
+BARO_PRIMARY=1 is unchanged: barometer 0 is main-board I2C1/0x76; barometer 1 is module I2C1/0x77.
+The module address still requires physical confirmation; IMU order does not determine barometer order.
 Both IMUs remain enabled in EKF3 so normal lane switching is available.
 Verify the isolated IMU orientation before using this configuration in flight.
 AT7456E uses the MAX7456-compatible OSD driver on SPI4.
 
-Do not populate main-board R35-R38. Populate module heater resistors; feedback is IMU1.
+Main-board heater resistors are not populated. Only the module is heated; feedback is IMU0.
 Both versions use PA15, active HIGH. BRD_HEAT_TARG=40 enables the populated IMU heater by default.
 Saved user settings are preserved; an existing -1 must be changed to 40 explicitly.
+Firmware defaults do not overwrite saved EK3_PRIMARY or EK3_IMU_MASK. For an existing board,
+read the actual parameters and IMU identities first; selecting the new factory primary requires
+EK3_PRIMARY=0 and EK3_IMU_MASK=3, a restart, and verification of the active lane/identities.
+Do not reset all parameters or change BARO_PRIMARY by analogy. Orientations and failover require bench acceptance.
 Set BRD_HEAT_TARG=-1 to disable heating. Bootloader heater state is LOW.
 
 ## Ports
