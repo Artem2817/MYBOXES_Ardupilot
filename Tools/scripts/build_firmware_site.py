@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import copy
+import hashlib
 import json
 import os
 import re
@@ -13,7 +15,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 
 RELEASE_TAG = re.compile(
@@ -274,6 +276,97 @@ def validate_technical_notes(notes: dict[str, Any], catalog: dict[str, Any]) -> 
             raise ValueError(f'empty technical notes: {row["id"]}')
 
 
+MANIFEST_LIMIT = 1024 * 1024
+MANIFEST_REPOSITORIES = {"ardupilot": "Artem2817/MYBOXES_Ardupilot",
+                         "inav9": "Artem2817/MYBOXES_INAV", "inav10": "Artem2817/MYBOXES_INAV"}
+MANIFEST_HEADERS = {"User-Agent": "MYBOXES-firmware-site-builder", "Accept": "application/octet-stream"}
+
+
+class ManifestRedirect(urllib.request.HTTPRedirectHandler):
+    """Public release downloads never receive API credentials, including redirects."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urlsplit(newurl)
+        if (target.scheme != "https" or target.hostname not in (
+                "github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com",
+                "github-releases.githubusercontent.com") or target.username or target.password
+                or target.port not in (None, 443)):
+            raise ValueError("Untrusted manifest redirect")
+        return urllib.request.Request(newurl, headers=MANIFEST_HEADERS)
+
+
+def download_manifest(url: str, size: int) -> bytes:
+    """Read only the bounded public asset; GH_TOKEN is deliberately unused."""
+    request = urllib.request.Request(url, headers=MANIFEST_HEADERS)
+    with urllib.request.build_opener(ManifestRedirect()).open(request, timeout=30) as response:
+        return response.read(size + 1)
+
+
+def utc_build_time(value: Any) -> str:
+    """Accept timezone-aware ISO timestamps and publish an unambiguous UTC value."""
+    if not isinstance(value, str) or not re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?"
+            r"(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])", value):
+        raise ValueError("Missing or timezone-less manifest build time")
+    try:
+        date = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return date.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+    except ValueError as error:
+        raise ValueError("Invalid manifest build time") from error
+
+
+def add_build_times(catalog: dict[str, Any], download=None) -> dict[str, Any]:
+    """Enrich only the generated index, using each exact verified manifest once."""
+    result = copy.deepcopy(catalog)
+    cache: dict[str, tuple[int, str, dict[str, Any]]] = {}
+    download = download or download_manifest
+    for row in result["releases"]:
+        platform, board, tag = row["platform"], row["board"], row["tag"]
+        repository = MANIFEST_REPOSITORIES.get(platform)
+        if (repository is None or board not in ("mini-v2", "mini-v2-vib")
+                or not isinstance(tag, str) or not re.fullmatch(r"[A-Za-z0-9_.-]+", tag)):
+            raise ValueError("Unsupported build-time manifest model")
+        hwdef = "MyboxH743_" + board.replace("-", "_")
+        name = f"{hwdef}-{tag}-manifest.json" if platform == "ardupilot" else "manifest.json"
+        matches = [item for item in row["files"] if item["name"] == name and item.get("component") == "metadata"]
+        if len(matches) != 1:
+            raise ValueError("Expected exactly one build manifest for the selected release")
+        item = matches[0]
+        url = f'https://github.com/{repository}/releases/download/{quote(tag, safe="")}/{name}'
+        size, digest = item["size"], item["sha256"]
+        if (item["url"] != url or item.get("format") != "json" or type(size) is not int
+                or not 0 < size <= MANIFEST_LIMIT or not isinstance(digest, str)
+                or not re.fullmatch(r"[a-f0-9]{64}", digest)):
+            raise ValueError("Untrusted manifest path, size or checksum")
+        if url not in cache:
+            content = download(url, size)
+            if len(content) != size or hashlib.sha256(content).hexdigest() != digest:
+                raise ValueError("Build manifest size or SHA-256 mismatch")
+            manifest = json.loads(content)
+            if not isinstance(manifest, dict):
+                raise ValueError("Build manifest must be an object")
+            cache[url] = size, digest, manifest
+        cached_size, cached_digest, manifest = cache[url]
+        if (size, digest) != (cached_size, cached_digest):
+            raise ValueError("Conflicting descriptors for the same manifest")
+        if manifest.get("release") != tag or manifest.get("git_commit") != row["source_commit"]:
+            raise ValueError("Build manifest release or source mismatch")
+        if platform == "ardupilot":
+            if (manifest.get("board") != hwdef or manifest.get("source_version") != row["version"]
+                    or row["vehicle"] not in manifest.get("vehicles", [])):
+                raise ValueError("ArduPilot build manifest model mismatch")
+            value = manifest.get("built_at_utc")
+        else:
+            build = manifest.get("build")
+            if (manifest.get("board") != board or manifest.get("version") != row["version"]
+                    or manifest.get("inav_major") != int(platform[4:]) or not isinstance(build, dict)
+                    or build.get("commit") != row["source_commit"]):
+                raise ValueError("INAV build manifest model or source mismatch")
+            value = build.get("built_at_utc")
+        row["built_at_utc"] = utc_build_time(value)
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--repository", required=True)
@@ -296,6 +389,7 @@ def main() -> None:
         from release_status import catalog as registry_catalog
         catalog = registry_catalog(json.loads(args.registry.read_text(encoding="utf-8")))
         validate_technical_notes(json.loads((source / "technical-notes.json").read_text(encoding="utf-8")), catalog)
+        catalog = add_build_times(catalog)
     else:
         catalog = build_catalog(args.repository, token, args.inav_repository)
 

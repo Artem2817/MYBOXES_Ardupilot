@@ -2,11 +2,19 @@
 """Check release routing for current and legacy firmware download models."""
 # AP_FLAKE8_CLEAN
 import importlib.util
+import copy
+import hashlib
 import unittest
 import json
+import os
+import sys
 import tempfile
+import urllib.request
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
+
+sys.path.insert(0, str(Path(__file__).parents[1]))
+import release_status
 
 SPEC = importlib.util.spec_from_file_location('firmware_site', Path(__file__).parents[1] / 'build_firmware_site.py')
 SITE = importlib.util.module_from_spec(SPEC)
@@ -197,6 +205,193 @@ class FirmwareCatalogTests(unittest.TestCase):
         })
         self.assertEqual({(row['board'], row['firmware']) for row in catalog['releases']},
                          {('mini-v2', 'ardupilot'), ('mini-v2', 'inav')})
+
+
+class ManifestBuildTimeTests(unittest.TestCase):
+    def setUp(self):
+        path = Path(__file__).parents[3] / 'site/firmware-download/release-registry.json'
+        self.registry = json.loads(path.read_text(encoding='utf-8'))
+        self.data, self.calls = {}, []
+        for row in self.registry['variants']:
+            name = ('MyboxH743_' + row['board'].replace('-', '_') + '-' + row['tag'] + '-manifest.json'
+                    if row['platform'] == 'ardupilot' else 'manifest.json')
+            item = next(f for f in row['files'] if f['name'] == name)
+            if item['url'] not in self.data:
+                manifest = dict(release=row['tag'], git_commit=row['source_commit'], version=row['version'])
+                if row['platform'] == 'ardupilot':
+                    manifest.update(board='MyboxH743_' + row['board'].replace('-', '_'),
+                                    source_version=row['version'], vehicles=['copter', 'plane', 'rover'],
+                                    built_at_utc='2026-01-02T03:04:05.123456+03:00')
+                else:
+                    manifest.update(board=row['board'], inav_major=int(row['platform'][4:]),
+                                    built_at_utc='2099-01-01T00:00:00Z',  # Wrong INAV path must be ignored.
+                                    build=dict(commit=row['source_commit'], built_at_utc='2026-02-03T04:05:06Z'))
+                self.data[item['url']] = json.dumps(manifest).encode()
+            item.update(size=len(self.data[item['url']]), sha256=self.sha(self.data[item['url']]))
+            row.update(status='DEV', history=[])
+            row['content_sha256'] = release_status.content_digest(row)
+        self.catalog = release_status.catalog(self.registry)
+
+    @staticmethod
+    def sha(content):
+        return hashlib.sha256(content).hexdigest()
+
+    def download(self, url, size):
+        self.calls.append((url, size))
+        return self.data[url]
+
+    def row(self, platform='ardupilot'):
+        return next(r for r in self.catalog['releases'] if r['platform'] == platform)
+
+    def manifest_item(self, row):
+        return next(f for f in row['files'] if f['name'].endswith('manifest.json'))
+
+    def change_manifest(self, row, change):
+        item = self.manifest_item(row)
+        manifest = json.loads(self.data[item['url']])
+        change(manifest)
+        content = json.dumps(manifest).encode()
+        self.data[item['url']] = content
+        for candidate in self.catalog['releases']:
+            for file in candidate['files']:
+                if file['url'] == item['url']:
+                    file.update(size=len(content), sha256=self.sha(content))
+
+    def test_ten_variants_use_six_verified_manifests_without_mutating_registry(self):
+        before = copy.deepcopy(self.catalog)
+        result = SITE.add_build_times(self.catalog, self.download)
+        self.assertEqual(len(result['releases']), 10)
+        self.assertEqual(len(self.calls), 6)
+        self.assertEqual(len({url for url, _ in self.calls}), 6)
+        self.assertEqual(self.catalog, before)
+        self.assertTrue(all('built_at_utc' not in r for r in self.registry['variants']))
+        for row in result['releases']:
+            expected = '2026-01-02T00:04:05.123456Z' if row['platform'] == 'ardupilot' else '2026-02-03T04:05:06Z'
+            self.assertEqual(row['built_at_utc'], expected)
+            self.assertNotEqual(row['built_at_utc'], row['published_at'])
+
+    def test_timezone_is_mandatory_and_normalized_to_utc(self):
+        self.assertEqual(SITE.utc_build_time('2026-01-02T01:00:00+05:30'), '2026-01-01T19:30:00Z')
+        self.assertEqual(SITE.utc_build_time('2026-01-02T01:00:00-04:00'), '2026-01-02T05:00:00Z')
+        for value in (None, '', '2026-01-01', '2026-01-01T00:00:00', '2026-02-30T00:00:00Z',
+                      '2026-01-01T00:00:00+00:60', '2026-01-01T00:00:00+24:00', '2026-01-01 00:00:00Z'):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                SITE.utc_build_time(value)
+
+    def test_release_source_model_and_nested_inav_identity_are_checked(self):
+        for platform, field, value in [('ardupilot', 'release', 'other-tag'), ('ardupilot', 'git_commit', 'f' * 40),
+                                       ('ardupilot', 'board', 'MyboxH743_mini'), ('ardupilot', 'source_version', '4.8.0'),
+                                       ('inav9', 'board', 'mini'), ('inav10', 'inav_major', 9),
+                                       ('inav10', 'build', {'commit': 'f' * 40, 'built_at_utc': '2026-01-01T00:00:00Z'})]:
+            with self.subTest(platform=platform, field=field):
+                self.setUp()
+                self.change_manifest(self.row(platform), lambda m: m.update({field: value}))
+                with self.assertRaises(ValueError):
+                    SITE.add_build_times(self.catalog, self.download)
+
+    def test_missing_build_date_never_falls_back_to_publication_or_inav_root(self):
+        for platform in ('ardupilot', 'inav9', 'inav10'):
+            self.setUp()
+            self.change_manifest(self.row(platform), lambda m: (m if platform == 'ardupilot' else m['build']).pop('built_at_utc'))
+            with self.subTest(platform=platform), self.assertRaises(ValueError):
+                SITE.add_build_times(self.catalog, self.download)
+
+    def test_untrusted_paths_descriptors_and_duplicate_manifests_are_rejected(self):
+        mutations = [lambda r, f: f.update(url=f['url'].replace('github.com', 'example.com')),
+                     lambda r, f: f.update(url=f['url'].replace('Artem2817/', 'other/')),
+                     lambda r, f: f.update(url=f['url'].replace(r['tag'], 'other-tag')),
+                     lambda r, f: f.update(size=0), lambda r, f: f.update(size=True),
+                     lambda r, f: f.update(size=SITE.MANIFEST_LIMIT + 1), lambda r, f: f.update(sha256='x' * 64),
+                     lambda r, f: r['files'].append(copy.deepcopy(f)), lambda r, f: r['files'].remove(f)]
+        for index, mutation in enumerate(mutations):
+            self.setUp(); row = self.row(); mutation(row, self.manifest_item(row))
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                SITE.add_build_times(self.catalog, self.download)
+            self.assertEqual(self.calls, [])
+
+    def test_size_hash_json_and_conflicting_shared_manifest_are_checked(self):
+        for change in (lambda b: b[:-1], lambda b: b + b'x', lambda b: bytes([b[0] ^ 1]) + b[1:]):
+            self.setUp(); item = self.manifest_item(self.row())
+            self.data[item['url']] = change(self.data[item['url']])
+            with self.assertRaisesRegex(ValueError, 'size or SHA'):
+                SITE.add_build_times(self.catalog, self.download)
+        self.setUp(); item = self.manifest_item(self.row())
+        self.data[item['url']] = b'not-json'
+        for row in self.catalog['releases']:
+            for file in row['files']:
+                if file['url'] == item['url']:
+                    file.update(size=8, sha256=self.sha(b'not-json'))
+        with self.assertRaises(ValueError):
+            SITE.add_build_times(self.catalog, self.download)
+        self.setUp()
+        shared = [r for r in self.catalog['releases'] if r['platform'] == 'ardupilot' and r['board'] == 'mini-v2']
+        self.manifest_item(shared[1])['sha256'] = 'f' * 64
+        with self.assertRaisesRegex(ValueError, 'Conflicting'):
+            SITE.add_build_times(self.catalog, self.download)
+
+    def test_public_download_and_redirects_have_no_token_or_cookie(self):
+        response = MagicMock(); response.read.return_value = b'content'
+        opener = MagicMock(); opener.open.return_value.__enter__.return_value = response
+        url = self.manifest_item(self.row())['url']
+        with patch.dict(os.environ, {'GH_TOKEN': 'private-test-token'}), \
+                patch.object(SITE.urllib.request, 'build_opener', return_value=opener):
+            self.assertEqual(SITE.download_manifest(url, 7), b'content')
+        request = opener.open.call_args.args[0]
+        self.assertFalse(request.has_header('Authorization')); self.assertFalse(request.has_header('Cookie'))
+        response.read.assert_called_once_with(8)
+        original = urllib.request.Request(url, headers={'Authorization': 'private-test-token', 'Cookie': 'private-cookie'})
+        redirect = SITE.ManifestRedirect().redirect_request(original, None, 302, 'Found', {},
+                                                           'https://release-assets.githubusercontent.com/asset?signature=public')
+        self.assertFalse(redirect.has_header('Authorization')); self.assertFalse(redirect.has_header('Cookie'))
+        for target in ('http://github.com/file', 'https://example.com/file', 'https://github.com.example.com/file',
+                       'https://user@github.com/file', 'https://github.com:444/file'):
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                SITE.ManifestRedirect().redirect_request(original, None, 302, 'Found', {}, target)
+
+    def test_status_changes_preserve_build_time_and_next_version_is_fetched_fresh(self):
+        first = SITE.add_build_times(self.catalog, self.download)
+        row = self.registry['variants'][0]
+        release_status.promote(self.registry, row['id'], 'DEV', 'BETA', row['content_sha256'],
+                               'Host fixture', 'Artem2817', verify=lambda _: None)
+        promoted = SITE.add_build_times(release_status.catalog(self.registry), self.download)
+        self.assertEqual(promoted['releases'][0]['built_at_utc'], first['releases'][0]['built_at_utc'])
+        self.assertEqual(promoted['releases'][0]['status'], 'BETA')
+        future = copy.deepcopy(self.row('inav9'))
+        old_base = f'https://github.com/Artem2817/MYBOXES_INAV/releases/download/{future["tag"]}/'
+        future.update(tag=f'myboxh743-{future["board"]}-{future["version"]}-dev9.8.7', source_commit='e' * 40)
+        new_base = f'https://github.com/Artem2817/MYBOXES_INAV/releases/download/{future["tag"]}/'
+        for file in future['files']:
+            file['url'] = file['url'].replace(old_base, new_base)
+        manifest = dict(release=future['tag'], git_commit=future['source_commit'], board=future['board'],
+                        version=future['version'], inav_major=9,
+                        build=dict(commit=future['source_commit'], built_at_utc='2026-12-25T01:02:03+00:00'))
+        item = self.manifest_item(future); content = json.dumps(manifest).encode()
+        item.update(size=len(content), sha256=self.sha(content)); self.data[item['url']] = content
+        result = SITE.add_build_times({'releases': [future]}, self.download)
+        self.assertEqual(result['releases'][0]['built_at_utc'], '2026-12-25T01:02:03Z')
+        self.assertEqual(self.calls[-1][0], item['url'])
+
+    def test_registry_cli_enriches_only_output_and_failure_preserves_previous_output(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name); source = root / 'source'; source.mkdir()
+            (source / 'index.html').write_text('source')
+            notes = {'schema': 1, 'entries': {r['id']: dict(content_sha256=r['content_sha256'],
+                      source_commit=r['source_commit'], text='Fixture annotation') for r in self.registry['variants']}}
+            (source / 'technical-notes.json').write_text(json.dumps(notes))
+            registry = root / 'registry.json'; registry.write_text(json.dumps(self.registry))
+            original = registry.read_bytes(); output = root / 'output'
+            argv = ['build_firmware_site.py', '--repository', 'Artem2817/MYBOXES_Ardupilot',
+                    '--source', str(source), '--output', str(output), '--registry', str(registry)]
+            with patch('sys.argv', argv), patch.object(SITE, 'download_manifest', side_effect=self.download):
+                SITE.main()
+            built = (output / 'firmware-index.json').read_bytes()
+            self.assertTrue(all('built_at_utc' in r for r in json.loads(built)['releases']))
+            self.assertEqual(registry.read_bytes(), original)
+            with patch('sys.argv', argv), patch.object(SITE, 'download_manifest', side_effect=OSError('offline')):
+                with self.assertRaises(OSError):
+                    SITE.main()
+            self.assertEqual((output / 'firmware-index.json').read_bytes(), built)
+            self.assertEqual(registry.read_bytes(), original)
 
 
 if __name__ == "__main__":
